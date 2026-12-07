@@ -1,0 +1,55 @@
+name: iOS build (test simulateur)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Choisir le Xcode le plus recent
+        run: |
+          XC=$(ls -d /Applications/Xcode_*.app 2>/dev/null | sort -V | tail -1)
+          echo "Xcode choisi : $XC"
+          [ -n "$XC" ] && sudo xcode-select -s "$XC"
+          xcodebuild -version
+
+      - name: Installer les dependances
+        run: |
+          npm ci --no-audit --no-fund
+          npm install --no-save @capacitor/ios@8.5.2
+
+      - name: Ajouter la plateforme iOS
+        run: |
+          npx cap add ios
+          npx cap sync ios
+          ls -la ios/App
+
+      - name: Compiler pour le simulateur iPhone (sans signature)
+        run: |
+          cd ios/App
+          if [ -d App.xcworkspace ]; then TARGET="-workspace App.xcworkspace"; else TARGET="-project App.xcodeproj"; fi
+          set -o pipefail
+          xcodebuild $TARGET -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build | tail -200
+
+      - name: Garder le projet iOS genere
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: projet-ios
+          path: |
+            ios/
+            !ios/**/build/**
+            !ios/**/DerivedData/**
+          if-no-files-found: ignore
