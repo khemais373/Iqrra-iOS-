@@ -62,9 +62,9 @@ jobs:
 
       - name: Ajouter l'auto-test (version de test du simulateur seulement)
         run: |
-          cp ios-test/selftest-iqra.js ios/App/App/public/
-          perl -0pi -e 's#</body>#<script src="selftest-iqra.js"></script>\n</body>#' ios/App/App/public/index.html
-          grep -c 'selftest-iqra.js' ios/App/App/public/index.html
+          cp ios-test/selftest-iqra.js ios-test/visite-iqra.js ios/App/App/public/
+          perl -0pi -e 's#</body>#<script src="visite-iqra.js"></script>\n<script src="selftest-iqra.js"></script>\n</body>#' ios/App/App/public/index.html
+          grep -c 'iqra.js' ios/App/App/public/index.html
 
       - name: Compiler pour le simulateur iPhone (sans signature)
         run: |
@@ -75,6 +75,13 @@ jobs:
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath "$RUNNER_TEMP/dd" \
             CODE_SIGNING_ALLOWED=NO build 2>&1 | tee "$RUNNER_TEMP/xcodebuild.log" | grep -E 'error:|warning: .*deprecated|BUILD (SUCCEEDED|FAILED)' | tail -80
+
+      - name: Installer ffmpeg (pour alleger la video)
+        continue-on-error: true
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_CLEANUP: "1"
+        run: command -v ffmpeg || brew install ffmpeg
 
       - name: Lancer l'appli sur le simulateur et faire des captures
         run: bash scripts/ios-simulateur.sh "$RUNNER_TEMP/dd" "$RUNNER_TEMP/sortie"
@@ -95,10 +102,10 @@ jobs:
           SRC="$RUNNER_TEMP/sortie"; [ -d "$SRC" ] || exit 0
           D="$RUNNER_TEMP/pub"; rm -rf "$D"; mkdir -p "$D"; cd "$D"
           git init -q; git checkout -q -b resultats-tests-ios
-          mkdir -p dernier; cp "$SRC"/*.png "$SRC"/resultats.md "$SRC"/tests.txt dernier/ 2>/dev/null || true
-          cp "$SRC"/video-iqra.mp4 dernier/ 2>/dev/null || true
+          mkdir -p dernier; cp "$SRC"/*.png "$SRC"/resultats.md "$SRC"/problemes.md "$SRC"/visite-iqra.json "$SRC"/tests.txt dernier/ 2>/dev/null || true
+          cp "$SRC"/video-iqra*.mp4 dernier/ 2>/dev/null || true
           tail -400 "$SRC/console-appli.txt" > dernier/console-appli.txt 2>/dev/null || true
-          { echo "# Resultats des tests iOS"; echo; echo "Compilation : ${GITHUB_SHA::7} sur ${GITHUB_REF_NAME}, $(date -u '+%d/%m/%Y %H:%M') UTC"; echo; [ -f dernier/video-iqra.mp4 ] && { echo "Video de l'essai : [dernier/video-iqra.mp4](dernier/video-iqra.mp4)"; echo; }; cat dernier/resultats.md 2>/dev/null; echo; for f in dernier/*.png; do echo "![$f]($f)"; done; } > README.md
+          { echo "# Resultats des tests iOS"; echo; echo "Compilation : ${GITHUB_SHA::7} sur ${GITHUB_REF_NAME}, $(date -u '+%d/%m/%Y %H:%M') UTC"; echo; for f in dernier/video-iqra*.mp4; do [ -f "$f" ] && { echo "Video de l'essai : [$f]($f)"; echo; }; done; cat dernier/problemes.md 2>/dev/null; echo; cat dernier/resultats.md 2>/dev/null; echo; for f in dernier/*.png; do echo "![$f]($f)"; done; } > README.md
           git add -A
           git -c user.name="iqra-ci" -c user.email="iqra-ci@users.noreply.github.com" commit -q -m "Resultats tests iOS ${GITHUB_SHA::7}"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" resultats-tests-ios

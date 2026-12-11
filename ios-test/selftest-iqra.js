@@ -115,6 +115,7 @@
     var fin = {total:R.length, reussis:R.filter(function(x){return x.ok===true;}).length, a_verifier_sur_iphone:R.filter(function(x){return x.ok===null;}).length, duree_s:Math.round((Date.now()-t0)/1000), resultats:R};
     console.log('[TEST-IQRA-FIN] ' + JSON.stringify(fin));
     try{ await P('Filesystem').writeFile({path:'test-iqra.json', data:JSON.stringify(fin), directory:'DOCUMENTS', encoding:'utf8'}); }catch(e){ console.log('[TEST-IQRA] ecriture fichier : '+e); }
+    try{ window.dispatchEvent(new Event('iqra-selftest-fin')); }catch(e){}
   }
   if(document.readyState === 'complete') lancer(); else window.addEventListener('load', lancer);
 })();

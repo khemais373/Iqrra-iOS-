@@ -41,37 +41,49 @@ echo "appli lancee apres ${i}s"
 xcrun simctl io "$UDID" recordVideo --codec=h264 --force "$OUT/video-iqra.mp4" > "$OUT/video.log" 2>&1 &
 VIDPID=$!
 
-for t in 5 15 30 45 60 75 90 120; do
-  sleep $(( t - ${prev:-0} )); prev=$t
-  xcrun simctl io "$UDID" screenshot "$OUT/capture-${t}s.png" >/dev/null 2>&1 && echo "capture a ${t}s"
-  grep -q 'TEST-IQRA-FIN' "$OUT/console-appli.txt" 2>/dev/null && break
+# Captures pendant l'auto-test puis pendant la visite complete (25 min au plus)
+debut=$(date +%s); n=0
+while :; do
+  sleep 30; n=$((n+1)); t=$(( $(date +%s) - debut ))
+  if [ $n -le 4 ] || [ $((n % 2)) = 0 ]; then
+    xcrun simctl io "$UDID" screenshot "$OUT/capture-$(printf %04d $t)s.png" >/dev/null 2>&1 && echo "capture a ${t}s"
+  fi
+  grep -q 'VISITE-IQRA-FIN' "$OUT/console-appli.txt" 2>/dev/null && { echo "visite terminee a ${t}s"; break; }
+  kill -0 $LAUNCHPID 2>/dev/null || { echo "l'appli ne tourne plus a ${t}s"; break; }
+  [ $t -ge 1500 ] && { echo "temps maximum atteint"; break; }
 done
-# Laisser le temps a l'ecran du quiz de s'afficher, puis capture finale
-sleep 5; xcrun simctl io "$UDID" screenshot "$OUT/capture-fin.png" >/dev/null 2>&1
+sleep 3; xcrun simctl io "$UDID" screenshot "$OUT/capture-fin.png" >/dev/null 2>&1
 # Arreter la video proprement (SIGINT pour finaliser le fichier)
-sleep 10; kill -INT $VIDPID 2>/dev/null || true
-for i in 1 2 3 4 5 6 7 8 9 10; do kill -0 $VIDPID 2>/dev/null || break; sleep 1; done
+sleep 3; kill -INT $VIDPID 2>/dev/null || true
+for i in $(seq 1 30); do kill -0 $VIDPID 2>/dev/null || break; sleep 1; done
 ls -la "$OUT/video-iqra.mp4" 2>/dev/null || cat "$OUT/video.log"
-# Video plus legere pour la regarder sur un telephone
+# Video plus legere pour la regarder sur un telephone (GitHub refuse les fichiers de plus de 100 Mo)
+taille(){ stat -f %z "$1" 2>/dev/null || stat -c %s "$1"; }
 if [ -f "$OUT/video-iqra.mp4" ] && command -v ffmpeg >/dev/null; then
-  ffmpeg -v error -y -i "$OUT/video-iqra.mp4" -vf "scale=590:-2,fps=30" -c:v libx264 -crf 28 -preset veryfast -pix_fmt yuv420p -movflags +faststart "$OUT/video-legere.mp4" \
-    && mv "$OUT/video-legere.mp4" "$OUT/video-iqra.mp4" && ls -la "$OUT/video-iqra.mp4"
+  for reglage in "540 30" "420 36"; do
+    set -- $reglage
+    ffmpeg -v error -y -i "$OUT/video-iqra.mp4" -vf "scale=$1:-2,fps=24" -c:v libx264 -crf $2 -preset veryfast -pix_fmt yuv420p -movflags +faststart "$OUT/video-legere.mp4" || break
+    [ "$(taille "$OUT/video-legere.mp4")" -lt 95000000 ] && break
+  done
+  [ -f "$OUT/video-legere.mp4" ] && mv "$OUT/video-legere.mp4" "$OUT/video-iqra.mp4"
+  if [ "$(taille "$OUT/video-iqra.mp4")" -ge 95000000 ]; then
+    ffmpeg -v error -y -i "$OUT/video-iqra.mp4" -c copy -f segment -segment_time 400 -reset_timestamps 1 "$OUT/video-iqra-partie%d.mp4" && rm "$OUT/video-iqra.mp4"
+  fi
 elif [ -f "$OUT/video-iqra.mp4" ] && command -v avconvert >/dev/null; then
-  # Outil video fourni avec macOS
   avconvert --preset Preset960x540 --source "$OUT/video-iqra.mp4" --output "$OUT/video-legere.mp4" --replace >/dev/null 2>&1 \
     && mv "$OUT/video-legere.mp4" "$OUT/video-iqra.mp4" || true
-  ls -la "$OUT/video-iqra.mp4"
 fi
+ls -la "$OUT"/video-iqra*.mp4 2>/dev/null
 
 ALIVE=0
 kill -0 $LAUNCHPID 2>/dev/null && ALIVE=1
 grep -qE "terminating due to|Fatal error|EXC_BAD" "$OUT/console-appli.txt" && ALIVE=0
 DATA=$(xcrun simctl get_app_container "$UDID" "$BUNDLE" data 2>/dev/null || true)
-[ -n "$DATA" ] && cp "$DATA/Documents/test-iqra.json" "$OUT/" 2>/dev/null || true
+[ -n "$DATA" ] && cp "$DATA/Documents/test-iqra.json" "$DATA/Documents/visite-iqra.json" "$OUT/" 2>/dev/null || true
 kill $LOGPID $LAUNCHPID 2>/dev/null || true
 find ~/Library/Logs/DiagnosticReports -name 'App*' -newer "$APP" -exec cp {} "$OUT/" \; 2>/dev/null || true
 
-grep -E 'TEST-IQRA|\[AdMob\]|\[error\]|ERROR MESSAGE' "$OUT/console-appli.txt" > "$OUT/tests.txt" 2>/dev/null || true
+grep -E 'TEST-IQRA|VISITE|\[AdMob\]|\[error\]|ERROR MESSAGE' "$OUT/console-appli.txt" > "$OUT/tests.txt" 2>/dev/null || true
 python3 - "$OUT" <<'PY'
 import json,sys,os,re
 out=sys.argv[1]; res=None
@@ -99,6 +111,49 @@ else:
         lines.append(f"| {r['nom']} | {'OK' if r['ok'] is True else ('A VERIFIER SUR IPHONE' if r['ok'] is None else 'A CORRIGER')} | {r['detail'].replace('|','/')} |")
 txt='\n'.join(lines); print(txt)
 open(os.path.join(out,'resultats.md'),'w').write(txt)
+s=os.environ.get('GITHUB_STEP_SUMMARY')
+if s: open(s,'a').write(txt+'\n')
+PY
+
+python3 - "$OUT" <<'PY'
+import json,sys,os,re
+out=sys.argv[1]; v=None
+f=os.path.join(out,'visite-iqra.json')
+if os.path.exists(f): v=json.load(open(f))
+else:
+    et=[];pb=[]
+    for l in open(os.path.join(out,'console-appli.txt'),errors='replace'):
+        m=re.search(r'\[VISITE\] (\{.*\})',l)
+        if not m: continue
+        try: o=json.loads(m.group(1))
+        except Exception: continue
+        if 'probleme' in o: pb.append(o['probleme'])
+        elif 'element' in o: et.append(o)
+    if et or pb: v={'incomplet':True,'etapes':et,'problemes':pb,'non_cliques':[],'boutons_testes':len(et)}
+L=['## Visite complete : chaque bouton touche','']
+if not v: L.append("La visite n'a pas demarre (voir console-appli.txt).")
+else:
+    if v.get('incomplet'): L.append('Visite interrompue avant la fin, resultats partiels.')
+    et=v['etapes']; pb=v['problemes']
+    L.append(f"**{len(et)} essais, {len(pb)} problemes trouves**" + (f", en {v['duree_s']//60} min" if v.get('duree_s') else ''))
+    L+=['','### Problemes trouves','']
+    vus=set()
+    for p in pb:
+        k=(p['ou'],p['quoi'])
+        if k in vus: continue
+        vus.add(k); L.append(f"- **{p['ou']}** : {p['quoi']}" + (f" ({p['detail']})" if p.get('detail') else ''))
+    if not pb: L.append('- Aucun')
+    sans=[e for e in et if e.get('resultat')=='aucun effet visible']
+    if sans:
+        L+=['','### Boutons sans effet visible (a regarder)','']
+        L+=[f"- {e['ou']} > {e['element']}" for e in sans]
+    if v.get('non_cliques'):
+        L+=['','### Non touches volontairement','']
+        L+=[f"- {e['ou']} > {e['element']} : {e['raison']}" for e in v['non_cliques']]
+    L+=['','### Tous les essais','','| Ou | Bouton | Resultat | Effet |','|---|---|---|---|']
+    for e in et: L.append('| '+' | '.join(str(e.get(k,'')).replace('|','/').replace('\n',' ')[:120] for k in ('ou','element','resultat','effet'))+' |')
+txt='\n'.join(L); print('\n'.join(L[:60]))
+open(os.path.join(out,'problemes.md'),'w').write(txt)
 s=os.environ.get('GITHUB_STEP_SUMMARY')
 if s: open(s,'a').write(txt+'\n')
 PY
