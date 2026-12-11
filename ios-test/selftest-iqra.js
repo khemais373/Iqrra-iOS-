@@ -17,6 +17,23 @@
 
   async function lancer(){
     await delai(9000); // laisser l'appli demarrer (ecran d'accueil, pubs, consentement)
+    // Visite filmee : comme un nouveau joueur, toucher "ابدأ الآن" puis repondre a 2 questions
+    function visibles(sel){ return Array.prototype.filter.call(document.querySelectorAll(sel), function(b){ return b.offsetParent !== null && !b.disabled; }); }
+    await essai('Premier lancement : bouton ابدأ الآن et 2 questions', async function(){
+      await delai(3000);
+      var b = document.querySelector('#introOverlay .start-btn');
+      if(b && b.offsetParent !== null) b.click(); else startFirstStage();
+      var rep = 0;
+      for(var q=0; q<2; q++){
+        await delai(5000);
+        var opts = visibles('.option-btn'); if(!opts.length) break;
+        opts[q % opts.length].click(); rep++;
+        await delai(3500);
+        var n = visibles('.next-btn'); if(n.length) n[0].click();
+      }
+      await delai(3000);
+      if(!rep) throw new Error('aucune question affichee apres ابدأ الآن');
+      return rep+' reponses donnees sur l\'ecran du quiz'; });
     await essai('Plateforme iOS native', async function(){
       var p = Capacitor.getPlatform(); if(p !== 'ios') throw new Error('plateforme = '+p); return 'ios, IS_NATIVE='+window.IS_NATIVE; });
     await essai('Modules natifs (9)', async function(){

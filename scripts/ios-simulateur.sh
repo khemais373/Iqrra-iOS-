@@ -52,6 +52,11 @@ sleep 5; xcrun simctl io "$UDID" screenshot "$OUT/capture-fin.png" >/dev/null 2>
 sleep 10; kill -INT $VIDPID 2>/dev/null || true
 for i in 1 2 3 4 5 6 7 8 9 10; do kill -0 $VIDPID 2>/dev/null || break; sleep 1; done
 ls -la "$OUT/video-iqra.mp4" 2>/dev/null || cat "$OUT/video.log"
+# Video plus legere pour la regarder sur un telephone
+if [ -f "$OUT/video-iqra.mp4" ] && command -v ffmpeg >/dev/null; then
+  ffmpeg -v error -y -i "$OUT/video-iqra.mp4" -vf "scale=590:-2,fps=30" -c:v libx264 -crf 28 -preset veryfast -pix_fmt yuv420p -movflags +faststart "$OUT/video-legere.mp4" \
+    && mv "$OUT/video-legere.mp4" "$OUT/video-iqra.mp4" && ls -la "$OUT/video-iqra.mp4"
+fi
 
 ALIVE=0
 kill -0 $LAUNCHPID 2>/dev/null && ALIVE=1
