@@ -44,7 +44,7 @@
       loc = {lat:pos.coords.latitude, lng:pos.coords.longitude};
       return loc.lat.toFixed(3)+', '+loc.lng.toFixed(3); });
     await essai('Horaires de priere (Adhan)', async function(){
-      showPrayerPanel(); await delai(1500);
+      showPrayerPanel(); await delai(4000);
       var txt = (document.getElementById('prayerPanelBody')||{}).innerText || '';
       closePrayerPanel();
       var h = txt.match(/\d{2}:\d{2}/g) || [];
@@ -71,7 +71,7 @@
       var s0 = stars; addStars(5); var s1 = stars; stars = s0; saveEconomy(); updateStarsUI();
       if(s1 !== s0+5) throw new Error('compte faux'); return 'ajout et sauvegarde OK ('+s0+' -> '+s1+' -> '+s0+')'; });
     await essai('Boutique', async function(){
-      showShop(); await delai(800);
+      showShop(); await delai(4000);
       var vis = getComputedStyle(document.getElementById('shopModal')).display;
       closeShop(); if(vis === 'none') throw new Error('la boutique ne s\'ouvre pas'); return 'ouverture et fermeture OK'; });
     await essai('Ligue hebdomadaire', async function(){

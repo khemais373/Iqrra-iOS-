@@ -33,6 +33,10 @@ xcrun simctl privacy "$UDID" grant location "$BUNDLE" || true
 xcrun simctl spawn "$UDID" log stream --level debug --style compact \
   --predicate 'process == "App"' > "$OUT/journal-systeme.txt" 2>&1 &
 LOGPID=$!
+# Video de l'ecran du simulateur pendant tout l'essai
+xcrun simctl io "$UDID" recordVideo --codec=h264 --force "$OUT/video-iqra.mp4" > "$OUT/video.log" 2>&1 &
+VIDPID=$!
+sleep 2
 xcrun simctl launch --console-pty --terminate-running-process "$UDID" "$BUNDLE" > "$OUT/console-appli.txt" 2>&1 &
 LAUNCHPID=$!
 
@@ -43,6 +47,10 @@ for t in 5 15 30 45 60 75 90 120; do
 done
 # Laisser le temps a l'ecran du quiz de s'afficher, puis capture finale
 sleep 5; xcrun simctl io "$UDID" screenshot "$OUT/capture-fin.png" >/dev/null 2>&1
+# Arreter la video proprement (SIGINT pour finaliser le fichier)
+sleep 10; kill -INT $VIDPID 2>/dev/null || true
+for i in 1 2 3 4 5 6 7 8 9 10; do kill -0 $VIDPID 2>/dev/null || break; sleep 1; done
+ls -la "$OUT/video-iqra.mp4" 2>/dev/null || cat "$OUT/video.log"
 
 ALIVE=0
 kill -0 $LAUNCHPID 2>/dev/null && ALIVE=1

@@ -96,8 +96,9 @@ jobs:
           D="$RUNNER_TEMP/pub"; rm -rf "$D"; mkdir -p "$D"; cd "$D"
           git init -q; git checkout -q -b resultats-tests-ios
           mkdir -p dernier; cp "$SRC"/*.png "$SRC"/resultats.md "$SRC"/tests.txt dernier/ 2>/dev/null || true
+          cp "$SRC"/video-iqra.mp4 dernier/ 2>/dev/null || true
           tail -400 "$SRC/console-appli.txt" > dernier/console-appli.txt 2>/dev/null || true
-          { echo "# Resultats des tests iOS"; echo; echo "Compilation : ${GITHUB_SHA::7} sur ${GITHUB_REF_NAME}, $(date -u '+%d/%m/%Y %H:%M') UTC"; echo; cat dernier/resultats.md 2>/dev/null; echo; for f in dernier/*.png; do echo "![$f]($f)"; done; } > README.md
+          { echo "# Resultats des tests iOS"; echo; echo "Compilation : ${GITHUB_SHA::7} sur ${GITHUB_REF_NAME}, $(date -u '+%d/%m/%Y %H:%M') UTC"; echo; [ -f dernier/video-iqra.mp4 ] && { echo "Video de l'essai : [dernier/video-iqra.mp4](dernier/video-iqra.mp4)"; echo; }; cat dernier/resultats.md 2>/dev/null; echo; for f in dernier/*.png; do echo "![$f]($f)"; done; } > README.md
           git add -A
           git -c user.name="iqra-ci" -c user.email="iqra-ci@users.noreply.github.com" commit -q -m "Resultats tests iOS ${GITHUB_SHA::7}"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" resultats-tests-ios
