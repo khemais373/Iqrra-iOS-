@@ -31,7 +31,7 @@ xcrun simctl privacy "$UDID" grant location "$BUNDLE" || true
 xcrun simctl spawn "$UDID" log stream --level debug --style compact \
   --predicate 'process == "App"' > "$OUT/journal-systeme.txt" 2>&1 &
 LOGPID=$!
-xcrun simctl launch --console-pty --terminate-running-process "$UDID" "$BUNDLE" > "$OUT/console-appli.txt" 2>&1 &
+SIMCTL_CHILD_TZ=Africa/Tunis xcrun simctl launch --console-pty --terminate-running-process "$UDID" "$BUNDLE" > "$OUT/console-appli.txt" 2>&1 &
 LAUNCHPID=$!
 
 for t in 5 15 30 45 60 75 90 120; do
@@ -60,13 +60,22 @@ else:
     for l in open(os.path.join(out,'console-appli.txt'),errors='replace'):
         m=re.search(r'\[TEST-IQRA-FIN\] (\{.*\})',l)
         if m: res=json.loads(m.group(1))
+if not res:
+    part=[]
+    for l in open(os.path.join(out,'console-appli.txt'),errors='replace'):
+        m=re.search(r'\[TEST-IQRA\] (\{.*\})',l)
+        if m:
+            try: part.append(json.loads(m.group(1)))
+            except Exception: pass
+    if part: res={'total':len(part),'reussis':sum(1 for r in part if r.get('ok') is True),'duree_s':0,'resultats':part,'incomplet':True}
 lines=['## Auto-test Iqra sur simulateur iPhone','']
 if not res: lines.append('Les tests ne se sont pas termines (voir console-appli.txt).')
 else:
-    lines.append(f"**{res['reussis']} / {res['total']} reussis** en {res['duree_s']} s")
+    if res.get('incomplet'): lines.append('Tests interrompus avant la fin, resultats partiels :')
+    lines.append(f"**{res['reussis']} / {res['total']} reussis**, {res.get('a_verifier_sur_iphone', sum(1 for r in res['resultats'] if r.get('ok') is None))} a verifier sur iPhone")
     lines += ['','| Fonction | Resultat | Detail |','|---|---|---|']
     for r in res['resultats']:
-        lines.append(f"| {r['nom']} | {'OK' if r['ok'] else 'A CORRIGER'} | {r['detail'].replace('|','/')} |")
+        lines.append(f"| {r['nom']} | {'OK' if r['ok'] is True else ('A VERIFIER SUR IPHONE' if r['ok'] is None else 'A CORRIGER')} | {r['detail'].replace('|','/')} |")
 txt='\n'.join(lines); print(txt)
 open(os.path.join(out,'resultats.md'),'w').write(txt)
 s=os.environ.get('GITHUB_STEP_SUMMARY')

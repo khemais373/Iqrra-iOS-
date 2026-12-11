@@ -8,7 +8,10 @@
   function ko(nom, detail){ R.push({nom:nom, ok:false, detail:String(detail&&detail.message||detail||'')}); log(R[R.length-1]); }
   function delai(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
   function avecLimite(p, ms){ return Promise.race([p, delai(ms).then(function(){ throw new Error('delai depasse ('+ms/1000+' s)'); })]); }
-  async function essai(nom, fn){ try{ var d = await fn(); ok(nom, d); }catch(e){ ko(nom, e); } }
+  function nv(nom, detail){ R.push({nom:nom, ok:null, detail:String(detail||'')}); log(R[R.length-1]); }
+  function NonVerifiable(m){ this.message = m; }
+  async function essai(nom, fn){ try{ var d = await fn(); ok(nom, d); }catch(e){ if(e instanceof NonVerifiable) nv(nom, e.message); else ko(nom, e); } }
+  async function notifAccordee(){ var p = await P('LocalNotifications').checkPermissions(); return p.display === 'granted'; }
   var P = function(n){ return window.Capacitor && Capacitor.Plugins && Capacitor.Plugins[n]; };
 
   async function lancer(){
@@ -33,7 +36,7 @@
       var db = firebase.database();
       await avecLimite(new Promise(function(res){ db.ref('.info/connected').on('value', function(s){ if(s.val()===true) res(); }); }), 20000);
       try{ var s = await avecLimite(db.ref('config/adsOn').once('value'), 15000); return 'base joignable, config/adsOn = '+JSON.stringify(s.val()); }
-      catch(e){ if(String(e && (e.code||e.message)).indexOf('permission')>=0) return 'base joignable (lecture reservee aux joueurs connectes, normal)'; throw e; } });
+      catch(e){ if((String(e && e.code)+' '+String(e && e.message)).toLowerCase().indexOf('permission')>=0) return 'base joignable (lecture reservee aux joueurs connectes, normal)'; throw e; } });
     var loc = null;
     await essai('Localisation', async function(){
       var pos = await avecLimite(P('Geolocation').getCurrentPosition({timeout:10000}), 15000);
@@ -45,12 +48,15 @@
       closePrayerPanel();
       var h = txt.match(/\d{2}:\d{2}/g) || [];
       if(h.length < 5) throw new Error('horaires introuvables dans le panneau');
-      return '5 horaires affiches : '+h.slice(0,5).join(' '); });
+      var tz = ''; try{ tz = Intl.DateTimeFormat().resolvedOptions().timeZone; }catch(e){}
+      if(tz === 'Africa/Tunis' && h[1].slice(0,2) !== '12') throw new Error('dhuhr a '+h[1]+' pour Tunis, attendu vers 12 h ('+h.slice(0,5).join(' ')+')');
+      return '5 horaires affiches ('+tz+') : '+h.slice(0,5).join(' '); });
     await essai('Notifications : autorisation', async function(){
       var p = await P('LocalNotifications').checkPermissions(); return 'etat = '+p.display; });
     await essai('Notifications : programmation native', async function(){
       var LN = P('LocalNotifications');
-      await LN.schedule({notifications:[{id:99001, title:'اقرأ — اختبار', body:'اختبار', schedule:{at:new Date(Date.now()+3600e3)}}]});
+      if(!(await notifAccordee())) throw new NonVerifiable('iOS demande d\'abord l\'autorisation au joueur ; personne ne peut toucher Autoriser sur le simulateur : a verifier sur un iPhone');
+      await avecLimite(LN.schedule({notifications:[{id:99001, title:'اقرأ — اختبار', body:'اختبار', schedule:{at:new Date(Date.now()+3600e3)}}]}), 15000);
       var pend = await LN.getPending(); var n = (pend.notifications||[]).filter(function(x){return x.id==99001;}).length;
       await LN.cancel({notifications:[{id:99001}]});
       if(!n) throw new Error('notification non enregistree'); return 'rappel programme puis annule'; });
@@ -82,12 +88,13 @@
       if(!G || !G.qs || !G.qs.length) throw new Error('aucune question chargee'); return 'partie lancee, '+G.qs.length+' questions dans le paquet'; });
 
     await essai('Rappels de priere (activation par le joueur)', async function(){
+      if(!(await notifAccordee())) throw new NonVerifiable('meme raison : autorisation iOS a donner sur un iPhone');
       IqraPrayer.enable(); await delai(10000);
       var pend = await P('LocalNotifications').getPending(); var n = (pend.notifications||[]).length;
       if(!n) throw new Error('aucun rappel programme : la demande d\'autorisation iOS attend une reponse (normal sur simulateur, a valider sur iPhone)');
       return n+' rappels programmes'; });
 
-    var fin = {total:R.length, reussis:R.filter(function(x){return x.ok;}).length, duree_s:Math.round((Date.now()-t0)/1000), resultats:R};
+    var fin = {total:R.length, reussis:R.filter(function(x){return x.ok===true;}).length, a_verifier_sur_iphone:R.filter(function(x){return x.ok===null;}).length, duree_s:Math.round((Date.now()-t0)/1000), resultats:R};
     console.log('[TEST-IQRA-FIN] ' + JSON.stringify(fin));
     try{ await P('Filesystem').writeFile({path:'test-iqra.json', data:JSON.stringify(fin), directory:'DOCUMENTS', encoding:'utf8'}); }catch(e){ console.log('[TEST-IQRA] ecriture fichier : '+e); }
   }
