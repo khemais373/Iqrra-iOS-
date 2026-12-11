@@ -57,6 +57,12 @@ jobs:
           GOOGLE_SERVICE_INFO_PLIST: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST }}
         run: bash scripts/ios-reglages.sh
 
+      - name: Ajouter l'auto-test (version de test du simulateur seulement)
+        run: |
+          cp ios-test/selftest-iqra.js ios/App/App/public/
+          perl -0pi -e 's#</body>#<script src="selftest-iqra.js"></script>\n</body>#' ios/App/App/public/index.html
+          grep -c 'selftest-iqra.js' ios/App/App/public/index.html
+
       - name: Compiler pour le simulateur iPhone (sans signature)
         run: |
           cd ios/App
