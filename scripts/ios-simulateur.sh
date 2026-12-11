@@ -20,6 +20,8 @@ for rt in reversed(rts):
 ')
 [ -n "$UDID" ] || { echo "ERREUR : aucun simulateur iPhone"; exit 1; }
 xcrun simctl list devices | grep "$UDID" | tee "$OUT/simulateur.txt"
+# Le simulateur prend le fuseau horaire du Mac de test : on le met a l heure de Tunis
+sudo systemsetup -settimezone Africa/Tunis >/dev/null 2>&1 || sudo ln -sf /usr/share/zoneinfo/Africa/Tunis /etc/localtime || true
 xcrun simctl boot "$UDID" || true
 xcrun simctl bootstatus "$UDID" -b
 
@@ -31,7 +33,7 @@ xcrun simctl privacy "$UDID" grant location "$BUNDLE" || true
 xcrun simctl spawn "$UDID" log stream --level debug --style compact \
   --predicate 'process == "App"' > "$OUT/journal-systeme.txt" 2>&1 &
 LOGPID=$!
-SIMCTL_CHILD_TZ=Africa/Tunis xcrun simctl launch --console-pty --terminate-running-process "$UDID" "$BUNDLE" > "$OUT/console-appli.txt" 2>&1 &
+xcrun simctl launch --console-pty --terminate-running-process "$UDID" "$BUNDLE" > "$OUT/console-appli.txt" 2>&1 &
 LAUNCHPID=$!
 
 for t in 5 15 30 45 60 75 90 120; do

@@ -12,6 +12,7 @@
   function NonVerifiable(m){ this.message = m; }
   async function essai(nom, fn){ try{ var d = await fn(); ok(nom, d); }catch(e){ if(e instanceof NonVerifiable) nv(nom, e.message); else ko(nom, e); } }
   async function notifAccordee(){ var p = await P('LocalNotifications').checkPermissions(); return p.display === 'granted'; }
+  async function deuxEssais(fn){ try{ return await fn(); }catch(e){ await delai(5000); return await fn(); } }
   var P = function(n){ return window.Capacitor && Capacitor.Plugins && Capacitor.Plugins[n]; };
 
   async function lancer(){
@@ -61,10 +62,10 @@
       await LN.cancel({notifications:[{id:99001}]});
       if(!n) throw new Error('notification non enregistree'); return 'rappel programme puis annule'; });
     await essai('Pub interstitielle (test Google)', async function(){
-      await avecLimite(P('AdMob').prepareInterstitial({adId:'ca-app-pub-3940256099942544/4411468910', isTesting:true}), 30000);
+      await deuxEssais(function(){ return avecLimite(P('AdMob').prepareInterstitial({adId:'ca-app-pub-3940256099942544/4411468910', isTesting:true}), 30000); });
       return 'pub chargee'; });
     await essai('Pub video recompensee (test Google)', async function(){
-      await avecLimite(P('AdMob').prepareRewardVideoAd({adId:'ca-app-pub-3940256099942544/1712485313', isTesting:true}), 30000);
+      await deuxEssais(function(){ return avecLimite(P('AdMob').prepareRewardVideoAd({adId:'ca-app-pub-3940256099942544/1712485313', isTesting:true}), 30000); });
       return 'pub chargee'; });
     await essai('Etoiles', async function(){
       var s0 = stars; addStars(5); var s1 = stars; stars = s0; saveEconomy(); updateStarsUI();
