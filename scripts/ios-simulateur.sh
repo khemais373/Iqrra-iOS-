@@ -56,6 +56,11 @@ ls -la "$OUT/video-iqra.mp4" 2>/dev/null || cat "$OUT/video.log"
 if [ -f "$OUT/video-iqra.mp4" ] && command -v ffmpeg >/dev/null; then
   ffmpeg -v error -y -i "$OUT/video-iqra.mp4" -vf "scale=590:-2,fps=30" -c:v libx264 -crf 28 -preset veryfast -pix_fmt yuv420p -movflags +faststart "$OUT/video-legere.mp4" \
     && mv "$OUT/video-legere.mp4" "$OUT/video-iqra.mp4" && ls -la "$OUT/video-iqra.mp4"
+elif [ -f "$OUT/video-iqra.mp4" ] && command -v avconvert >/dev/null; then
+  # Outil video fourni avec macOS
+  avconvert --preset Preset960x540 --source "$OUT/video-iqra.mp4" --output "$OUT/video-legere.mp4" --replace >/dev/null 2>&1 \
+    && mv "$OUT/video-legere.mp4" "$OUT/video-iqra.mp4" || true
+  ls -la "$OUT/video-iqra.mp4"
 fi
 
 ALIVE=0
