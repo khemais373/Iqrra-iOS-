@@ -33,12 +33,12 @@ xcrun simctl privacy "$UDID" grant location "$BUNDLE" || true
 xcrun simctl spawn "$UDID" log stream --level debug --style compact \
   --predicate 'process == "App"' > "$OUT/journal-systeme.txt" 2>&1 &
 LOGPID=$!
-# Video de l'ecran du simulateur pendant tout l'essai
-xcrun simctl io "$UDID" recordVideo --codec=h264 --force "$OUT/video-iqra.mp4" > "$OUT/video.log" 2>&1 &
-VIDPID=$!
-sleep 2
 xcrun simctl launch --console-pty --terminate-running-process "$UDID" "$BUNDLE" > "$OUT/console-appli.txt" 2>&1 &
 LAUNCHPID=$!
+# Video de l'ecran une fois l'appli lancee (la lancer avant bloquait le demarrage de l'appli)
+sleep 1
+xcrun simctl io "$UDID" recordVideo --codec=h264 --force "$OUT/video-iqra.mp4" > "$OUT/video.log" 2>&1 &
+VIDPID=$!
 
 for t in 5 15 30 45 60 75 90 120; do
   sleep $(( t - ${prev:-0} )); prev=$t
