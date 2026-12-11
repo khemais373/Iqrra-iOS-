@@ -32,26 +32,28 @@
       if(!window.firebase || !firebase.apps.length) throw new Error('Firebase non initialise');
       var db = firebase.database();
       await avecLimite(new Promise(function(res){ db.ref('.info/connected').on('value', function(s){ if(s.val()===true) res(); }); }), 20000);
-      var s = await avecLimite(db.ref('config/adsOn').once('value'), 15000);
-      return 'base joignable, config/adsOn = '+JSON.stringify(s.val()); });
+      try{ var s = await avecLimite(db.ref('config/adsOn').once('value'), 15000); return 'base joignable, config/adsOn = '+JSON.stringify(s.val()); }
+      catch(e){ if(String(e && (e.code||e.message)).indexOf('permission')>=0) return 'base joignable (lecture reservee aux joueurs connectes, normal)'; throw e; } });
     var loc = null;
     await essai('Localisation', async function(){
       var pos = await avecLimite(P('Geolocation').getCurrentPosition({timeout:10000}), 15000);
       loc = {lat:pos.coords.latitude, lng:pos.coords.longitude};
       return loc.lat.toFixed(3)+', '+loc.lng.toFixed(3); });
     await essai('Horaires de priere (Adhan)', async function(){
-      var np = nextPrayer(loc || {lat:36.8065, lng:10.1815});
-      return 'prochaine priere : '+np.key+' a '+np.t.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}); });
+      showPrayerPanel(); await delai(1500);
+      var txt = (document.getElementById('prayerPanelBody')||{}).innerText || '';
+      closePrayerPanel();
+      var h = txt.match(/\d{2}:\d{2}/g) || [];
+      if(h.length < 5) throw new Error('horaires introuvables dans le panneau');
+      return '5 horaires affiches : '+h.slice(0,5).join(' '); });
     await essai('Notifications : autorisation', async function(){
       var p = await P('LocalNotifications').checkPermissions(); return 'etat = '+p.display; });
-    await essai('Notifications de priere programmees', async function(){
+    await essai('Notifications : programmation native', async function(){
       var LN = P('LocalNotifications');
-      refreshPrayerNotifications._force = true; refreshPrayerNotifications();
-      await delai(6000);
-      var pend = await LN.getPending();
-      var n = (pend && pend.notifications || []).length;
-      if(!n) throw new Error('aucune notification programmee');
-      return n+' rappels programmes (5 min avant chaque adhan)'; });
+      await LN.schedule({notifications:[{id:99001, title:'اقرأ — اختبار', body:'اختبار', schedule:{at:new Date(Date.now()+3600e3)}}]});
+      var pend = await LN.getPending(); var n = (pend.notifications||[]).filter(function(x){return x.id==99001;}).length;
+      await LN.cancel({notifications:[{id:99001}]});
+      if(!n) throw new Error('notification non enregistree'); return 'rappel programme puis annule'; });
     await essai('Pub interstitielle (test Google)', async function(){
       await avecLimite(P('AdMob').prepareInterstitial({adId:'ca-app-pub-3940256099942544/4411468910', isTesting:true}), 30000);
       return 'pub chargee'; });
@@ -78,6 +80,12 @@
     await essai('Lancement d\'une partie (quiz)', async function(){
       startGame(); await delai(2500);
       if(!G || !G.qs || !G.qs.length) throw new Error('aucune question chargee'); return 'partie lancee, '+G.qs.length+' questions dans le paquet'; });
+
+    await essai('Rappels de priere (activation par le joueur)', async function(){
+      IqraPrayer.enable(); await delai(10000);
+      var pend = await P('LocalNotifications').getPending(); var n = (pend.notifications||[]).length;
+      if(!n) throw new Error('aucun rappel programme : la demande d\'autorisation iOS attend une reponse (normal sur simulateur, a valider sur iPhone)');
+      return n+' rappels programmes'; });
 
     var fin = {total:R.length, reussis:R.filter(function(x){return x.ok;}).length, duree_s:Math.round((Date.now()-t0)/1000), resultats:R};
     console.log('[TEST-IQRA-FIN] ' + JSON.stringify(fin));

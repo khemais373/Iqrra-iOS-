@@ -25,10 +25,8 @@ xcrun simctl bootstatus "$UDID" -b
 
 # Position : Tunis (pour les horaires de priere), autorisations accordees d'avance
 xcrun simctl location "$UDID" set 36.8065,10.1815 || true
-xcrun simctl privacy "$UDID" grant location "$BUNDLE" 2>/dev/null || true
-xcrun simctl privacy "$UDID" grant location-always "$BUNDLE" 2>/dev/null || true
-
 xcrun simctl install "$UDID" "$APP"
+xcrun simctl privacy "$UDID" grant location "$BUNDLE" || true
 # Journal systeme de l'appli (console JavaScript comprise)
 xcrun simctl spawn "$UDID" log stream --level debug --style compact \
   --predicate 'process == "App"' > "$OUT/journal-systeme.txt" 2>&1 &
@@ -36,16 +34,17 @@ LOGPID=$!
 xcrun simctl launch --console-pty --terminate-running-process "$UDID" "$BUNDLE" > "$OUT/console-appli.txt" 2>&1 &
 LAUNCHPID=$!
 
-for t in 5 15 30 60 90 120; do
+for t in 5 15 30 45 60 75 90 120; do
   sleep $(( t - ${prev:-0} )); prev=$t
   xcrun simctl io "$UDID" screenshot "$OUT/capture-${t}s.png" >/dev/null 2>&1 && echo "capture a ${t}s"
-  grep -q 'TEST-IQRA-FIN' "$OUT/console-appli.txt" 2>/dev/null && [ $t -ge 30 ] && break
+  grep -q 'TEST-IQRA-FIN' "$OUT/console-appli.txt" 2>/dev/null && break
 done
 # Laisser le temps a l'ecran du quiz de s'afficher, puis capture finale
 sleep 5; xcrun simctl io "$UDID" screenshot "$OUT/capture-fin.png" >/dev/null 2>&1
 
 ALIVE=0
-xcrun simctl spawn "$UDID" launchctl list | grep -q "UIKitApplication:$BUNDLE" && ALIVE=1
+kill -0 $LAUNCHPID 2>/dev/null && ALIVE=1
+grep -qE "terminating due to|Fatal error|EXC_BAD" "$OUT/console-appli.txt" && ALIVE=0
 DATA=$(xcrun simctl get_app_container "$UDID" "$BUNDLE" data 2>/dev/null || true)
 [ -n "$DATA" ] && cp "$DATA/Documents/test-iqra.json" "$OUT/" 2>/dev/null || true
 kill $LOGPID $LAUNCHPID 2>/dev/null || true
