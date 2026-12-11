@@ -2,12 +2,30 @@ name: iOS build (test simulateur)
 
 on:
   push:
-    branches: [main]
+    branches: ['**']
+  pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
+  controle:
+    name: Controle rapide (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verifier les fichiers de l'appli
+        run: |
+          test -f www/index.html
+          node -e "JSON.parse(require('fs').readFileSync('capacitor.config.json','utf8'))"
+          grep -o 'v2\.[0-9]\.[0-9]*' www/index.html | head -1
+
   build-ios:
-    runs-on: macos-latest
+    name: Compilation iOS + simulateur
+    needs: controle
+    runs-on: macos-15
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -18,7 +36,7 @@ jobs:
 
       - name: Choisir le Xcode le plus recent
         run: |
-          XC=$(ls -d /Applications/Xcode_*.app 2>/dev/null | sort -V | tail -1)
+          XC=$(ls -d /Applications/Xcode_*.app 2>/dev/null | grep -v beta | sort -V | tail -1)
           echo "Xcode choisi : $XC"
           [ -n "$XC" ] && sudo xcode-select -s "$XC"
           xcodebuild -version
@@ -26,13 +44,18 @@ jobs:
       - name: Installer les dependances
         run: |
           npm ci --no-audit --no-fund
-          npm install --no-save @capacitor/ios@8.5.2
+          npm install --no-save --no-audit --no-fund @capacitor/ios@8.5.2
 
       - name: Ajouter la plateforme iOS
         run: |
           npx cap add ios
           npx cap sync ios
           ls -la ios/App
+
+      - name: Reglages iPhone (Info.plist, Firebase)
+        env:
+          GOOGLE_SERVICE_INFO_PLIST: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST }}
+        run: bash scripts/ios-reglages.sh
 
       - name: Compiler pour le simulateur iPhone (sans signature)
         run: |
@@ -41,15 +64,18 @@ jobs:
           set -o pipefail
           xcodebuild $TARGET -scheme App -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO build | tail -200
+            -derivedDataPath "$RUNNER_TEMP/dd" \
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | tee "$RUNNER_TEMP/xcodebuild.log" | grep -E 'error:|warning: .*deprecated|BUILD (SUCCEEDED|FAILED)' | tail -80
 
-      - name: Garder le projet iOS genere
+      - name: Lancer l'appli sur le simulateur et faire des captures
+        run: bash scripts/ios-simulateur.sh "$RUNNER_TEMP/dd" "$RUNNER_TEMP/sortie"
+
+      - name: Garder les resultats (captures, journaux)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: projet-ios
+          name: resultats-ios
           path: |
-            ios/
-            !ios/**/build/**
-            !ios/**/DerivedData/**
+            ${{ runner.temp }}/sortie/
+            ${{ runner.temp }}/xcodebuild.log
           if-no-files-found: ignore
