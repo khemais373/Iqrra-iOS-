@@ -2,12 +2,33 @@ name: iOS build (test simulateur)
 
 on:
   push:
-    branches: [main]
+    branches: ['**']
+  pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
+  controle:
+    name: Controle rapide (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verifier les fichiers de l'appli
+        run: |
+          test -f www/index.html
+          node -e "JSON.parse(require('fs').readFileSync('capacitor.config.json','utf8'))"
+          grep -o 'v2\.[0-9]\.[0-9]*' www/index.html | head -1
+
   build-ios:
-    runs-on: macos-latest
+    name: Compilation iOS + simulateur
+    needs: controle
+    runs-on: macos-15
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -18,7 +39,7 @@ jobs:
 
       - name: Choisir le Xcode le plus recent
         run: |
-          XC=$(ls -d /Applications/Xcode_*.app 2>/dev/null | sort -V | tail -1)
+          XC=$(ls -d /Applications/Xcode_*.app 2>/dev/null | grep -v beta | sort -V | tail -1)
           echo "Xcode choisi : $XC"
           [ -n "$XC" ] && sudo xcode-select -s "$XC"
           xcodebuild -version
@@ -26,13 +47,27 @@ jobs:
       - name: Installer les dependances
         run: |
           npm ci --no-audit --no-fund
-          npm install --no-save @capacitor/ios@8.5.2
+          # Sur le Mac de GitHub seulement (rien n'est enregistre dans le depot) : plateforme iOS
+          # et status-bar (couleur de l'heure et de la batterie selon le theme), en une seule commande
+          # pour qu'npm ne retire pas l'un en installant l'autre.
+          npm install --no-audit --no-fund @capacitor/ios@8.5.2 @capacitor/status-bar@8.0.4
 
       - name: Ajouter la plateforme iOS
         run: |
           npx cap add ios
           npx cap sync ios
           ls -la ios/App
+
+      - name: Reglages iPhone (Info.plist, Firebase)
+        env:
+          GOOGLE_SERVICE_INFO_PLIST: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST }}
+        run: bash scripts/ios-reglages.sh
+
+      - name: Ajouter l'auto-test (version de test du simulateur seulement)
+        run: |
+          cp ios-test/selftest-iqra.js ios-test/visite-iqra.js ios/App/App/public/
+          perl -0pi -e 's#</body>#<script src="visite-iqra.js"></script>\n<script src="selftest-iqra.js"></script>\n</body>#' ios/App/App/public/index.html
+          grep -c 'iqra.js' ios/App/App/public/index.html
 
       - name: Compiler pour le simulateur iPhone (sans signature)
         run: |
@@ -41,15 +76,39 @@ jobs:
           set -o pipefail
           xcodebuild $TARGET -scheme App -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO build | tail -200
+            -derivedDataPath "$RUNNER_TEMP/dd" \
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | tee "$RUNNER_TEMP/xcodebuild.log" | grep -E 'error:|warning: .*deprecated|BUILD (SUCCEEDED|FAILED)' | tail -80
 
-      - name: Garder le projet iOS genere
+      - name: Installer ffmpeg (pour alleger la video)
+        continue-on-error: true
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_CLEANUP: "1"
+        run: command -v ffmpeg || brew install ffmpeg
+
+      - name: Lancer l'appli sur le simulateur et faire des captures
+        run: bash scripts/ios-simulateur.sh "$RUNNER_TEMP/dd" "$RUNNER_TEMP/sortie"
+
+      - name: Garder les resultats (captures, journaux)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: projet-ios
+          name: resultats-ios
           path: |
-            ios/
-            !ios/**/build/**
-            !ios/**/DerivedData/**
+            ${{ runner.temp }}/sortie/
+            ${{ runner.temp }}/xcodebuild.log
           if-no-files-found: ignore
+
+      - name: Publier captures et resultats sur la branche resultats-tests-ios
+        if: always() && github.event_name != 'pull_request'
+        run: |
+          SRC="$RUNNER_TEMP/sortie"; [ -d "$SRC" ] || exit 0
+          D="$RUNNER_TEMP/pub"; rm -rf "$D"; mkdir -p "$D"; cd "$D"
+          git init -q; git checkout -q -b resultats-tests-ios
+          mkdir -p dernier; cp "$SRC"/*.png "$SRC"/resultats.md "$SRC"/problemes.md "$SRC"/visite-iqra.json "$SRC"/tests.txt dernier/ 2>/dev/null || true
+          find "$SRC" -maxdepth 1 -name 'video-iqra*.mp4' -size -95M -exec cp {} dernier/ \; 2>/dev/null || true
+          tail -400 "$SRC/console-appli.txt" > dernier/console-appli.txt 2>/dev/null || true
+          { echo "# Resultats des tests iOS"; echo; echo "Compilation : ${GITHUB_SHA::7} sur ${GITHUB_REF_NAME}, $(date -u '+%d/%m/%Y %H:%M') UTC"; echo; for f in dernier/video-iqra*.mp4; do [ -f "$f" ] && { echo "Video de l'essai : [$f]($f)"; echo; }; done; cat dernier/problemes.md 2>/dev/null; echo; cat dernier/resultats.md 2>/dev/null; echo; for f in dernier/*.png; do echo "![$f]($f)"; done; } > README.md
+          git add -A
+          git -c user.name="iqra-ci" -c user.email="iqra-ci@users.noreply.github.com" commit -q -m "Resultats tests iOS ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" resultats-tests-ios
