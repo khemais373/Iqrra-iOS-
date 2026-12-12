@@ -1,0 +1,386 @@
+2026-12-12 04:47:06.253 App[16736:53338] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Library/Cookies/com.techniccompo.iqra.binarycookies
+⚡️  Loading app at capacitor://localhost...
+[ FirebaseAuthentication ]  <FirebaseAuthenticationPlugin.RuntimeError: 0x600000272320>
+SplashScreen.hideSplash: SplashScreen was automatically hidden after default timeout. You should call `SplashScreen.hide()` as soon as your web app is loaded (or increase the timeout). Read more at https://capacitorjs.com/docs/apis/splash-screen#hiding-the-splash-screen
+⚡️  To Native ->  App addListener 51280795
+⚡️  [log] - [Firebase] Initialized ✅
+⚡️  To Native ->  StatusBar setStyle 51280796
+⚡️  TO JS {}
+⚡️  WebView loaded
+⚡️  To Native ->  Filesystem readFile 51280797
+ERROR MESSAGE:  {"code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D
+⚡️  [error] - {"code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist."}
+⚡️  To Native ->  Filesystem readFile 51280798
+ERROR MESSAGE:  {"code":"OS-PLUG-FILE-0008","errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D
+⚡️  [error] - {"code":"OS-PLUG-FILE-0008","errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist."}
+⚡️  To Native ->  Filesystem readFile 51280799
+ERROR MESSAGE:  {"message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Docum
+⚡️  [error] - {"message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","code":"OS-PLUG-FILE-0008"}
+⚡️  To Native ->  Filesystem readFile 51280800
+ERROR MESSAGE:  {"code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D
+⚡️  [error] - {"code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist."}
+⚡️  To Native ->  Filesystem readFile 51280801
+ERROR MESSAGE:  {"message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Docum
+⚡️  [error] - {"message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","code":"OS-PLUG-FILE-0008"}
+⚡️  To Native ->  Filesystem readFile 51280802
+ERROR MESSAGE:  {"errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Docum
+⚡️  [error] - {"errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","code":"OS-PLUG-FILE-0008"}
+⚡️  To Native ->  Filesystem readFile 51280803
+ERROR MESSAGE:  {"errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D
+⚡️  [error] - {"errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist."}
+⚡️  To Native ->  Filesystem readFile 51280804
+ERROR MESSAGE:  {"code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D
+⚡️  [error] - {"code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist."}
+⚡️  To Native ->  Filesystem readFile 51280805
+ERROR MESSAGE:  {"code":"OS-PLUG-FILE-0008","errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D
+⚡️  [error] - {"code":"OS-PLUG-FILE-0008","errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist."}
+⚡️  To Native ->  Filesystem readFile 51280806
+ERROR MESSAGE:  {"code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D
+⚡️  [error] - {"code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist."}
+⚡️  To Native ->  Filesystem readFile 51280807
+ERROR MESSAGE:  {"message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Docum
+⚡️  [error] - {"message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","code":"OS-PLUG-FILE-0008"}
+⚡️  To Native ->  Filesystem readFile 51280808
+ERROR MESSAGE:  {"code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D
+⚡️  [error] - {"code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist."}
+⚡️  To Native ->  Filesystem readFile 51280809
+ERROR MESSAGE:  {"errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D
+⚡️  [error] - {"errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist."}
+⚡️  To Native ->  Filesystem readFile 51280810
+ERROR MESSAGE:  {"code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D
+⚡️  [error] - {"code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist."}
+⚡️  To Native ->  Filesystem readFile 51280811
+ERROR MESSAGE:  {"code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D
+⚡️  [error] - {"code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist."}
+⚡️  To Native ->  Filesystem readFile 51280812
+ERROR MESSAGE:  {"errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D
+⚡️  [error] - {"errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist."}
+⚡️  To Native ->  Filesystem readFile 51280813
+ERROR MESSAGE:  {"code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D
+⚡️  [error] - {"code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist."}
+⚡️  To Native ->  Filesystem readFile 51280814
+ERROR MESSAGE:  {"code":"OS-PLUG-FILE-0008","errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D
+⚡️  [error] - {"code":"OS-PLUG-FILE-0008","errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist."}
+⚡️  To Native ->  Filesystem readFile 51280815
+ERROR MESSAGE:  {"errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Docum
+⚡️  [error] - {"errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","code":"OS-PLUG-FILE-0008"}
+⚡️  To Native ->  Filesystem readFile 51280816
+ERROR MESSAGE:  {"code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D
+⚡️  [error] - {"code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist."}
+⚡️  To Native ->  Filesystem readFile 51280817
+ERROR MESSAGE:  {"message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Docum
+⚡️  [error] - {"message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","code":"OS-PLUG-FILE-0008"}
+⚡️  To Native ->  Filesystem readFile 51280818
+ERROR MESSAGE:  {"errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D
+⚡️  [error] - {"errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist."}
+⚡️  To Native ->  Filesystem readFile 51280819
+ERROR MESSAGE:  {"errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Docum
+⚡️  [error] - {"errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","code":"OS-PLUG-FILE-0008"}
+⚡️  To Native ->  Filesystem readFile 51280820
+ERROR MESSAGE:  {"code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D
+⚡️  [error] - {"code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist."}
+⚡️  To Native ->  Filesystem readFile 51280821
+ERROR MESSAGE:  {"message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Docum
+⚡️  [error] - {"message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","code":"OS-PLUG-FILE-0008"}
+⚡️  To Native ->  Filesystem readFile 51280822
+ERROR MESSAGE:  {"message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Docum
+⚡️  [error] - {"message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","code":"OS-PLUG-FILE-0008"}
+⚡️  To Native ->  Filesystem readFile 51280823
+ERROR MESSAGE:  {"message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Docum
+⚡️  [error] - {"message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","code":"OS-PLUG-FILE-0008"}
+⚡️  To Native ->  Filesystem readFile 51280824
+ERROR MESSAGE:  {"code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D
+⚡️  [error] - {"code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist."}
+⚡️  To Native ->  Filesystem readFile 51280825
+ERROR MESSAGE:  {"code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D
+⚡️  [error] - {"code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist."}
+⚡️  To Native ->  Filesystem readFile 51280826
+ERROR MESSAGE:  {"message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Docum
+⚡️  [error] - {"message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","code":"OS-PLUG-FILE-0008"}
+⚡️  To Native ->  Filesystem readFile 51280827
+ERROR MESSAGE:  {"errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Docum
+⚡️  [error] - {"errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","code":"OS-PLUG-FILE-0008"}
+⚡️  To Native ->  Filesystem readFile 51280828
+ERROR MESSAGE:  {"errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Docum
+⚡️  [error] - {"errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","code":"OS-PLUG-FILE-0008"}
+⚡️  To Native ->  Filesystem readFile 51280829
+ERROR MESSAGE:  {"message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Docum
+⚡️  [error] - {"message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","code":"OS-PLUG-FILE-0008"}
+⚡️  To Native ->  Filesystem readFile 51280830
+ERROR MESSAGE:  {"errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Docum
+⚡️  [error] - {"errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","code":"OS-PLUG-FILE-0008"}
+⚡️  To Native ->  Filesystem readFile 51280831
+ERROR MESSAGE:  {"message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Docum
+⚡️  [error] - {"message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","code":"OS-PLUG-FILE-0008"}
+⚡️  To Native ->  Filesystem readFile 51280832
+ERROR MESSAGE:  {"message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Docum
+⚡️  [error] - {"message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","code":"OS-PLUG-FILE-0008"}
+⚡️  To Native ->  Filesystem readFile 51280833
+ERROR MESSAGE:  {"code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D
+⚡️  [error] - {"code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist."}
+⚡️  To Native ->  Filesystem readFile 51280834
+ERROR MESSAGE:  {"errorMessage":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/go-video.txt'  does not exist.","code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D
+⚡️  [error] - {"errorMessage":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist.","code":"OS-PLUG-FILE-0008","message":"'readFile' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559/data/Containers/Data/Application/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E/Documents/go-video.txt'  does not exist."}
+⚡️  To Native ->  Filesystem readFile 51280835
+⚡️  TO JS {"data":"go\n"}
+⚡️  [log] - [TEST-IQRA] {"depart_apres_attente_video_s":76}
+⚡️  To Native ->  FirebaseAnalytics logEvent 51280836
+⚡️  TO JS undefined
+2026-12-12 04:49:06.085 App[16736:56300] ProtocolBuffer message hasn't been initialized. GetArray can't be performed
+2026-12-12 04:49:06.143 App[16736:56300] ProtocolBuffer message hasn't been initialized. GetArray can't be performed
+⚡️  [log] - [TEST-IQRA] {"nom":"Premier lancement : bouton ابدأ الآن et 2 questions","ok":true,"detail":"2 reponses donnees sur l'ecran du quiz"}
+⚡️  [log] - [TEST-IQRA] {"nom":"Plateforme iOS native","ok":true,"detail":"ios, IS_NATIVE=true"}
+⚡️  [log] - [TEST-IQRA] {"nom":"Modules natifs (10)","ok":true,"detail":"10 modules presents"}
+⚡️  [log] - [TEST-IQRA] {"nom":"Questions fixes","ok":true,"detail":"170 questions (facile 47, moyen 52, difficile 71)"}
+⚡️  [log] - [TEST-IQRA] {"nom":"API Coran (alquran.cloud)","ok":false,"detail":"delai depasse (15 s)"}
+⚡️  [log] - [TEST-IQRA] {"nom":"Generateur infini de questions","ok":true,"detail":"3 questions generees (facile)"}
+⚡️  To Native ->  Geolocation getCurrentPosition 51280837
+⚡️  [log] - [TEST-IQRA] {"nom":"Firebase (connexion a la base)","ok":true,"detail":"base joignable (lecture reservee aux joueurs connectes, normal)"}
+⚡️  TO JS {"coords":{"trueHeading":null,"accuracy":5,"headingAccuracy":null,"latitude":36.8065,"heading":null,"altitudeAccuracy":-1,"magneticHeading":null,"speed":-1,"altitude":0,"course":null,"longitude":10.1815},"timestamp":1797047380147.6121}
+⚡️  [log] - [TEST-IQRA] {"nom":"Localisation","ok":true,"detail":"36.806, 10.181"}
+⚡️  [log] - [TEST-IQRA] {"nom":"Horaires de priere (Adhan)","ok":true,"detail":"5 horaires affiches (Africa/Tunis) : 05:50 12:13 14:45 17:03 18:36"}
+⚡️  To Native ->  LocalNotifications checkPermissions 51280838
+⚡️  TO JS {"display":"prompt"}
+⚡️  To Native ->  LocalNotifications checkPermissions 51280839
+⚡️  [log] - [TEST-IQRA] {"nom":"Notifications : autorisation","ok":true,"detail":"etat = prompt"}
+⚡️  TO JS {"display":"prompt"}
+⚡️  To Native ->  AdMob prepareInterstitial 51280840
+⚡️  [log] - [TEST-IQRA] {"nom":"Notifications : programmation native","ok":null,"detail":"iOS demande d'abord l'autorisation au joueur ; personne ne peut toucher Autoriser sur le simulateur : a verifier sur un iPhone"}
+2026-12-12 04:49:56.029 App[16736:53338] Interstitial ad failed to load with error: Request Error: The Google ad request was unable to be fulfilled before a timeout occurred.
+ERROR MESSAGE:  {"message":"Loading failed","errorMessage":"Loading failed"}
+⚡️  [error] - {"message":"Loading failed","errorMessage":"Loading failed"}
+⚡️  To Native ->  AdMob prepareInterstitial 51280841
+⚡️  TO JS {"adUnitId":"ca-app-pub-3940256099942544\/1033173712"}
+⚡️  To Native ->  AdMob prepareRewardVideoAd 51280842
+⚡️  [log] - [TEST-IQRA] {"nom":"Pub interstitielle (test Google)","ok":true,"detail":"pub chargee"}
+⚡️  TO JS {"adUnitId":"ca-app-pub-3940256099942544\/1712485313"}
+⚡️  [log] - [TEST-IQRA] {"nom":"Pub video recompensee (test Google)","ok":true,"detail":"pub chargee"}
+⚡️  [log] - [TEST-IQRA] {"nom":"Etoiles","ok":true,"detail":"ajout et sauvegarde OK (2 -> 7 -> 2)"}
+⚡️  [log] - [TEST-IQRA] {"nom":"Boutique","ok":true,"detail":"ouverture et fermeture OK"}
+⚡️  [log] - [TEST-IQRA] {"nom":"Ligue hebdomadaire","ok":true,"detail":"semaine 2026-W50, palier برونزي"}
+⚡️  To Native ->  Share canShare 51280843
+⚡️  TO JS {"value":true}
+⚡️  [log] - [TEST-IQRA] {"nom":"Partage (duel WhatsApp)","ok":true,"detail":"feuille de partage disponible ; lien = https://play.google.com/store/apps/details?id=com.techniccompo.iqra"}
+⚡️  [log] - [TEST-IQRA] {"nom":"Stockage local","ok":true,"detail":"OK"}
+⚡️  [log] - [TEST-IQRA] {"nom":"Connexion Google (module)","ok":true,"detail":"module present (test complet avec le vrai fichier Firebase iOS)"}
+⚡️  To Native ->  FirebaseAnalytics logEvent 51280844
+⚡️  TO JS undefined
+⚡️  [log] - [TEST-IQRA] {"nom":"Lancement d'une partie (quiz)","ok":true,"detail":"partie lancee, 44 questions dans le paquet"}
+⚡️  To Native ->  LocalNotifications checkPermissions 51280845
+⚡️  TO JS {"display":"prompt"}
+⚡️  [log] - [TEST-IQRA] {"nom":"Rappels de priere (activation par le joueur)","ok":null,"detail":"meme raison : autorisation iOS a donner sur un iPhone"}
+⚡️  To Native ->  Filesystem writeFile 51280846
+⚡️  [log] - [TEST-IQRA-FIN] {"total":21,"reussis":18,"a_verifier_sur_iphone":2,"duree_s":167,"resultats":[{"nom":"Premier lancement : bouton ابدأ الآن et 2 questions","ok":true,"detail":"2 reponses donnees sur l'ecran du quiz"},{"nom":"Plateforme iOS native","ok":true,"detail":"ios, IS_NATIVE=true"},{"nom":"Modules natifs (10)","ok":true,"detail":"10 modules presents"},{"nom":"Questions fixes","ok":true,"detail":"170 questions (facile 47, moyen 52, difficile 71)"},{"nom":"API Coran (alquran.cloud)","ok":false,"detail":"delai depasse (15 s)"},{"nom":"Generateur infini de questions","ok":true,"detail":"3 questions generees (facile)"},{"nom":"Firebase (connexion a la base)","ok":true,"detail":"base joignable (lecture reservee aux joueurs connectes, normal)"},{"nom":"Localisation","ok":true,"detail":"36.806, 10.181"},{"nom":"Horaires de priere (Adhan)","ok":true,"detail":"5 horaires affiches (Africa/Tunis) : 05:50 12:13 14:45 17:03 18:36"},{"nom":"Notifications : autorisation","ok":true,"detail":"etat = prompt"},{"nom":"Notifications : programmation native","ok":null,"detail":"iOS demande d'abord l'autorisation au joueur ; personne ne peut toucher Autoriser sur le simulateur : a verifier sur un iPhone"},{"nom":"Pub interstitielle (test Google)","ok":true,"detail":"pub chargee"},{"nom":"Pub video recompensee (test Google)","ok":true,"detail":"pub chargee"},{"nom":"Etoiles","ok":true,"detail":"ajout et sauvegarde OK (2 -> 7 -> 2)"},{"nom":"Boutique","ok":true,"detail":"ouverture et fermeture OK"},{"nom":"Ligue hebdomadaire","ok":true,"detail":"semaine 2026-W50, palier برونزي"},{"nom":"Partage (duel WhatsApp)","ok":true,"detail":"feuille de partage disponible ; lien = https://play.google.com/store/apps/details?id=com.techniccompo.iqra"},{"nom":"Stockage local","ok":true,"detail":"OK"},{"nom":"Connexion Google (module)","ok":true,"detail":"module present (test complet avec le vrai fichier Firebase iOS)"},{"nom":"Lancement d'une partie (quiz)","ok":true,"detail":"partie lancee, 44 questions dans le paquet"},{"nom":"Rappels de priere (activation par le joueur)","ok":null,"detail":"meme raison : autorisation iOS a donner sur un iPhone"}]}
+⚡️  TO JS {"uri":"file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/test-iqra.json"}
+⚡️  [log] - [VISITE] {"remplaces":{"Share.share":true,"AdMob.showInterstitial":true,"AdMob.showRewardVideoAd":true}}
+2026-12-12 04:50:18.086 App[16736:62709] ProtocolBuffer message hasn't been initialized. GetArray can't be performed
+⚡️  [log] - [VISITE] {"ou":"Carte rappel de priere","element":"لاحقاً","resultat":"ok","effet":"carte fermee, rappel laisse en pause (activable dans le menu)"}
+⚡️  To Native ->  StatusBar getInfo 51280847
+⚡️  TO JS {"visible":true,"style":"DARK","color":"#000000","overlays":true,"height":54}
+⚡️  [log] - [VISITE] {"ou":"Mode nuit","element":"Heure et batterie en haut","resultat":"ok","effet":"style DARK (attendu DARK)"}
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة (zone parchScroll)","element":"defilement","resultat":"OK","effet":"624 px parcourus"}
+⚡️  [log] - [VISITE] {"balayage":"Page مسابقة","boutons":22}
+⚡️  To Native ->  FirebaseAnalytics logEvent 51280848
+⚡️  TO JS undefined
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة","element":"ابدأ المرحلة 1 [resumePlay]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة > ابدأ المرحلة 1 [resumePlay]","element":"defilement","resultat":"OK","effet":"171 px parcourus"}
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة > ابدأ المرحلة 1 [resumePlay]","element":"← خروج [confirmQuitGame]","resultat":"OK","effet":"Confirmation demandee (reponse oui) : هل تريد الخروج من المسابقة؟ سيتم فقدان تقدمك الحالي."}
+⚡️  To Native ->  FirebaseAnalytics logEvent 51280849
+⚡️  TO JS undefined
+⚡️  To Native ->  FirebaseAnalytics logEvent 51280850
+⚡️  TO JS undefined
+⚡️  To Native ->  FirebaseAnalytics logEvent 51280851
+⚡️  TO JS undefined
+⚡️  To Native ->  FirebaseAnalytics logEvent 51280852
+⚡️  TO JS undefined
+⚡️  To Native ->  FirebaseAnalytics logEvent 51280853
+⚡️  TO JS undefined
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة","element":"1 [showStreakInfo]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة","element":"2 [showShop]","resultat":"OK","effet":"ouvre shopModal"}
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة > shopModal","element":"defilement","resultat":"OK","effet":"808 px parcourus"}
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة > shopModal","element":"20 [buyShopItem]","resultat":"OK","effet":"Message affiche : لا تملك نجوماً كافية. العب لتربح نجوماً."}
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة > shopModal","element":"50 [buyShopItem]","resultat":"OK","effet":"Message affiche : لا تملك نجوماً كافية. العب لتربح نجوماً."}
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة > shopModal","element":"80 [buyShopItem]","resultat":"OK","effet":"Message affiche : لا تملك نجوماً كافية. العب لتربح نجوماً."}
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة > shopModal","element":"fermer (إغلاق [closeShop])","resultat":"OK","effet":"fenetre fermee"}
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة","element":"هدف اليوم 1/10 [goPage]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة","element":"المسار [setGameMode]","resultat":"aucun effet visible","effet":""}
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة > المسار [setGameMode] (zone parchScroll)","element":"defilement","resultat":"OK","effet":"624 px parcourus"}
+⚡️  To Native ->  FirebaseAnalytics logEvent 51280854
+⚡️  TO JS undefined
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة > المسار [setGameMode]","element":"1 [tapStage]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة > المسار [setGameMode]","element":"2 [tapStage]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة > المسار [setGameMode]","element":"3 [tapStage]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة > المسار [setGameMode]","element":"4 [tapStage]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة > المسار [setGameMode]","element":"5 [tapStage]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة > المسار [setGameMode]","element":"6 [tapStage]","resultat":"aucun effet visible","effet":""}
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة > المسار [setGameMode]","element":"7 [tapStage]","resultat":"aucun effet visible","effet":""}
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة > المسار [setGameMode]","element":"8 [tapStage]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة > المسار [setGameMode]","element":"9 [tapStage]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة > المسار [setGameMode]","element":"10 [tapStage]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة > المسار [setGameMode]","element":"جزء مقفل [tapSeal]","resultat":"aucun effet visible","effet":""}
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة","element":"مسابقة حرّة [setGameMode]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة > مسابقة حرّة [setGameMode]","element":"defilement","resultat":"OK","effet":"317 px parcourus"}
+⚡️  To Native ->  FirebaseAnalytics logEvent 51280855
+⚡️  TO JS undefined
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة > مسابقة حرّة [setGameMode]","element":"ابدأ المسابقة ✦ [startGame]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة","element":"مبتدئ الفاتحة • قصار السور [selectLevel]","resultat":"aucun effet visible","effet":""}
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة","element":"متوسط جزء عمّ • جزء تبارك [selectLevel]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page مسابقة","element":"متقدم البقرة • آل عمران • يس… [selectLevel]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page قراءة","element":"defilement","resultat":"OK","effet":"10726 px parcourus"}
+⚡️  [log] - [VISITE] {"balayage":"Page قراءة","boutons":115}
+⚡️  [log] - [VISITE] {"ou":"Page قراءة","element":"(icone) [goPage]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page قراءة","element":"1 سورة الفاتحة مكية • 7 آية ←","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page قراءة > 1 سورة الفاتحة مكية • 7 آية ←","element":"defilement","resultat":"OK","effet":"855 px parcourus"}
+⚡️  [log] - [VISITE] {"ou":"Page قراءة > 1 سورة الفاتحة مكية • 7 آية ←","element":"(icone) [backToList]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page قراءة","element":"2 سورة البقرة مدنية • 286 آية ←","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page قراءة > 2 سورة البقرة مدنية • 286 آية ←","element":"defilement","resultat":"OK","effet":"6135 px parcourus"}
+⚡️  [log] - [VISITE] {"ou":"Page قراءة > 2 سورة البقرة مدنية • 286 آية ←","element":"(icone) [backToList]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page قراءة > 2 سورة البقرة مدنية • 286 آية ←","element":"تحميل المزيد ↓ [loadMoreVerses]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page تدريب","element":"defilement","resultat":"OK","effet":"119 px parcourus"}
+⚡️  [log] - [VISITE] {"balayage":"Page تدريب","boutons":5}
+⚡️  [log] - [VISITE] {"ou":"Page تدريب","element":"(icone) [goPage]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page تدريب","element":"جزء عمّ كامل — كل المستويات── مبتدئ (الأ","resultat":"OK","effet":"Liste : choix سورة الفاتحة — بدون إنترنت"}
+⚡️  [log] - [VISITE] {"ou":"Page تدريب","element":"أكمل بالكتابة اكتب الكلمة بنفسك [setTrainDiff]","resultat":"aucun effet visible","effet":""}
+⚡️  [log] - [VISITE] {"ou":"Page تدريب","element":"اختر الجواب 4 خيارات بدون وقت [setTrainDiff]","resultat":"aucun effet visible","effet":""}
+⚡️  To Native ->  FirebaseAnalytics logEvent 51280856
+⚡️  TO JS undefined
+⚡️  [log] - [VISITE] {"ou":"Page تدريب","element":"ابدأ التدريب ✦ [startTraining]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page تدريب > ابدأ التدريب ✦ [startTraining]","element":"defilement","resultat":"OK","effet":"144 px parcourus"}
+⚡️  [log] - [VISITE] {"ou":"Page تدريب > ابدأ التدريب ✦ [startTraining]","element":"← خروج [if]","resultat":"OK","effet":"Confirmation demandee (reponse oui) : الخروج من التدريب؟"}
+⚡️  To Native ->  FirebaseAnalytics logEvent 51280857
+⚡️  TO JS undefined
+⚡️  To Native ->  FirebaseAnalytics logEvent 51280858
+⚡️  TO JS undefined
+⚡️  To Native ->  FirebaseAnalytics logEvent 51280859
+⚡️  TO JS undefined
+⚡️  To Native ->  FirebaseAnalytics logEvent 51280860
+⚡️  TO JS undefined
+⚡️  [log] - [VISITE] {"ou":"Page حسابي","element":"defilement","resultat":"OK","effet":"4798 px parcourus"}
+⚡️  [log] - [VISITE] {"balayage":"Page حسابي","boutons":15}
+⚡️  [log] - [VISITE] {"ou":"Page حسابي","element":"تغيير [openAvatarPicker]","resultat":"OK","effet":"ouvre avatarPickerOverlay"}
+⚡️  [log] - [VISITE] {"ou":"Page حسابي > avatarPickerOverlay (zone 1)","element":"defilement","resultat":"OK","effet":"646 px parcourus"}
+⚡️  [log] - [VISITE] {"ou":"Page حسابي > avatarPickerOverlay","element":"نخلة مجاني [selectAvatarId]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page حسابي > avatarPickerOverlay","element":"إغلاق [closeAvatarPicker]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page حسابي","element":"الدوري [switchLbTab]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page حسابي","element":"عالمي [switchLbTab]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page حسابي > عالمي [switchLbTab]","element":"defilement","resultat":"OK","effet":"4798 px parcourus"}
+⚡️  [log] - [VISITE] {"ou":"Page حسابي > عالمي [switchLbTab]","element":"المجموع الكلّي [switchLbScope]","resultat":"aucun effet visible","effet":""}
+⚡️  [log] - [VISITE] {"ou":"Page حسابي > عالمي [switchLbTab]","element":"نقاط اليوم [switchLbScope]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page حسابي","element":"بلدي [switchLbTab]","resultat":"aucun effet visible","effet":""}
+⚡️  [log] - [VISITE] {"ou":"Page حسابي > بلدي [switchLbTab]","element":"defilement","resultat":"OK","effet":"4798 px parcourus"}
+⚡️  [log] - [VISITE] {"ou":"Page حسابي > بلدي [switchLbTab]","element":"عرض المراتب 21 – 40","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page حسابي","element":"نتائجي [switchLbTab]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page حسابي","element":"تدريب حرّ — بدون وقت ولا نقاط [goPage]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page حسابي","element":"تغيير الصورة الشخصية [openAvatarPicker]","resultat":"OK","effet":"ouvre avatarPickerOverlay"}
+⚡️  [log] - [VISITE] {"ou":"Page حسابي > avatarPickerOverlay (zone 1)","element":"defilement","resultat":"OK","effet":"646 px parcourus"}
+⚡️  [log] - [VISITE] {"ou":"Page حسابي > avatarPickerOverlay","element":"مسجد مجاني [selectAvatarId]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Page حسابي > avatarPickerOverlay","element":"fermer (✕ [closeAvatarPicker])","resultat":"OK","effet":"fenetre fermee"}
+⚡️  [log] - [VISITE] {"ou":"Page حسابي","element":"تسجيل الدخول بـ Google [showAuthOverlay]","resultat":"OK","effet":"ouvre authOverlay"}
+⚡️  [log] - [VISITE] {"ou":"Page حسابي > authOverlay","element":"defilement","resultat":"OK","effet":"2738 px parcourus"}
+⚡️  [log] - [VISITE] {"ou":"Page حسابي > authOverlay","element":"اختر بلدك 🇹🇳 تونس 🇲🇦 المغرب 🇩🇿 الج","resultat":"OK","effet":"Liste : choix 🇹🇳 تونس"}
+⚡️  [log] - [VISITE] {"ou":"Page حسابي > authOverlay","element":"fermer (تخطي — العب بدون تسجيل [skipAuth])","resultat":"OK","effet":"fenetre fermee"}
+⚡️  [log] - [VISITE] {"ou":"Barre du haut","element":"defilement","resultat":"OK","effet":"340 px parcourus"}
+⚡️  [log] - [VISITE] {"balayage":"Barre du haut","boutons":3}
+⚡️  To Native ->  StatusBar setStyle 51280861
+⚡️  TO JS {}
+⚡️  [log] - [VISITE] {"ou":"Barre du haut","element":"(icone) [toggleTheme]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Barre du haut","element":"زائر [showProfileOrLogin]","resultat":"OK","effet":"ouvre profileModal"}
+⚡️  [log] - [VISITE] {"ou":"Barre du haut > profileModal","element":"defilement","resultat":"OK","effet":"340 px parcourus"}
+⚡️  [log] - [VISITE] {"ou":"Barre du haut > profileModal","element":"🇹🇳 تونس ✎ [document.getElementById]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Barre du haut > profileModal","element":"fermer (إغلاق [closeProfile])","resultat":"OK","effet":"fenetre fermee"}
+⚡️  [log] - [VISITE] {"ou":"Barre du haut","element":"Menu [openSidebar]","resultat":"OK","effet":"ouvre sidebar"}
+⚡️  [log] - [VISITE] {"ou":"Barre du haut > sidebar (zone sidebar-nav)","element":"defilement","resultat":"OK","effet":"497 px parcourus"}
+⚡️  [log] - [VISITE] {"ou":"Barre du haut > sidebar","element":"المسابقة العب وافتح الشارات [goPage]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Barre du haut > sidebar","element":"التدريب تدرّب بدون ضغط [goPage]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Barre du haut > sidebar","element":"قراءة القرآن 114 سورة — مع إنترنت [goPage]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Barre du haut > sidebar","element":"الترتيب / حسابي أفضل النتائج [goPage]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Barre du haut > sidebar","element":"مواقيت الصلاة متوقف — اضغط للتفعيل [showPrayerPanel]","resultat":"OK","effet":"ouvre prayerPanel"}
+⚡️  [log] - [VISITE] {"ou":"Barre du haut > sidebar","element":"المتجر نجوم وحيوات [showShop]","resultat":"OK","effet":"ouvre shopModal"}
+⚡️  [log] - [VISITE] {"ou":"Barre du haut > sidebar","element":"حول التطبيق الإصدار 2.6.9 [showAbout]","resultat":"OK","effet":"ouvre aboutModal"}
+⚡️  [log] - [VISITE] {"ou":"Barre du haut > sidebar","element":"تواصل معنا راسلنا [showContact]","resultat":"OK","effet":"ouvre contactModal"}
+⚡️  [log] - [VISITE] {"ou":"Barre du haut > sidebar","element":"سياسة الخصوصية Privacy Policy [showPrivacy]","resultat":"OK","effet":"ouvre privacyModal"}
+⚡️  [log] - [VISITE] {"ou":"Barre du haut > sidebar","element":"سياسة الخصوصية [showPrivacy]","resultat":"OK","effet":"ouvre privacyModal"}
+⚡️  To Native ->  StatusBar setStyle 51280862
+⚡️  TO JS {}
+⚡️  [log] - [VISITE] {"ou":"Barre du bas","element":"defilement","resultat":"OK","effet":"340 px parcourus"}
+⚡️  [log] - [VISITE] {"balayage":"Barre du bas","boutons":5}
+⚡️  [log] - [VISITE] {"ou":"Barre du bas","element":"تدريب [goPage]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Barre du bas","element":"أخطائي [openMistakes]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Barre du bas","element":"اقرأ مسابقة [openPathMode]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Barre du bas","element":"قراءة [goPage]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Barre du bas","element":"حسابي [goPage]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Menu lateral (zone sidebar-nav)","element":"defilement","resultat":"OK","effet":"497 px parcourus"}
+⚡️  [log] - [VISITE] {"balayage":"Menu lateral","boutons":11}
+⚡️  [log] - [VISITE] {"ou":"Menu lateral","element":"إغلاق [closeSidebar]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Menu lateral","element":"المسابقة العب وافتح الشارات [goPage]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Menu lateral","element":"التدريب تدرّب بدون ضغط [goPage]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Menu lateral","element":"قراءة القرآن 114 سورة — مع إنترنت [goPage]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Menu lateral","element":"الترتيب / حسابي أفضل النتائج [goPage]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Menu lateral","element":"مواقيت الصلاة متوقف — اضغط للتفعيل [showPrayerPanel]","resultat":"OK","effet":"ouvre prayerPanel"}
+⚡️  [log] - [VISITE] {"ou":"Menu lateral > prayerPanel","element":"defilement","resultat":"OK","effet":"2738 px parcourus"}
+⚡️  [log] - [VISITE] {"ou":"Menu lateral > prayerPanel","element":"fermer (✕ [closePrayerPanel])","resultat":"OK","effet":"fenetre fermee"}
+⚡️  [log] - [VISITE] {"ou":"Menu lateral","element":"المتجر نجوم وحيوات [showShop]","resultat":"OK","effet":"ouvre shopModal"}
+⚡️  [log] - [VISITE] {"ou":"Menu lateral > shopModal","element":"defilement","resultat":"OK","effet":"2738 px parcourus"}
+⚡️  [log] - [VISITE] {"ou":"Menu lateral > shopModal","element":"20 [buyShopItem]","resultat":"OK","effet":"Message affiche : لا تملك نجوماً كافية. العب لتربح نجوماً."}
+⚡️  [log] - [VISITE] {"ou":"Menu lateral > shopModal","element":"50 [buyShopItem]","resultat":"OK","effet":"Message affiche : لا تملك نجوماً كافية. العب لتربح نجوماً."}
+⚡️  [log] - [VISITE] {"ou":"Menu lateral > shopModal","element":"80 [buyShopItem]","resultat":"OK","effet":"Message affiche : لا تملك نجوماً كافية. العب لتربح نجوماً."}
+⚡️  [log] - [VISITE] {"ou":"Menu lateral > shopModal","element":"fermer (إغلاق [closeShop])","resultat":"OK","effet":"fenetre fermee"}
+⚡️  [log] - [VISITE] {"ou":"Menu lateral","element":"حول التطبيق الإصدار 2.6.9 [showAbout]","resultat":"OK","effet":"ouvre aboutModal"}
+⚡️  [log] - [VISITE] {"ou":"Menu lateral > aboutModal","element":"defilement","resultat":"OK","effet":"2738 px parcourus"}
+⚡️  [log] - [VISITE] {"ou":"Menu lateral > aboutModal","element":"إغلاق ✕ [closeAbout]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Menu lateral","element":"تواصل معنا راسلنا [showContact]","resultat":"OK","effet":"ouvre contactModal"}
+⚡️  [log] - [VISITE] {"ou":"Menu lateral > contactModal","element":"defilement","resultat":"OK","effet":"2738 px parcourus"}
+⚡️  [log] - [VISITE] {"ou":"Menu lateral > contactModal","element":"fermer (إغلاق [closeContact])","resultat":"OK","effet":"fenetre fermee"}
+⚡️  [log] - [VISITE] {"ou":"Menu lateral","element":"سياسة الخصوصية Privacy Policy [showPrivacy]","resultat":"OK","effet":"ouvre privacyModal"}
+⚡️  [log] - [VISITE] {"ou":"Menu lateral > privacyModal","element":"defilement","resultat":"OK","effet":"2738 px parcourus"}
+⚡️  [log] - [VISITE] {"ou":"Menu lateral > privacyModal","element":"policies.google.com/technologies/partner","resultat":"OK","effet":"Lien : https://policies.google.com/technologies/partner-sites"}
+⚡️  [log] - [VISITE] {"ou":"Menu lateral > privacyModal","element":"إغلاق ✕ [closePrivacy]","resultat":"OK","effet":"l'ecran change"}
+⚡️  [log] - [VISITE] {"ou":"Menu lateral","element":"سياسة الخصوصية [showPrivacy]","resultat":"OK","effet":"ouvre privacyModal"}
+⚡️  [log] - [VISITE] {"ou":"Menu lateral > privacyModal","element":"defilement","resultat":"OK","effet":"2738 px parcourus"}
+⚡️  [log] - [VISITE] {"ou":"Menu lateral > privacyModal","element":"fermer ((icone) [closePrivacy])","resultat":"OK","effet":"fenetre fermee"}
+⚡️  [log] - [VISITE] {"ou":"Lecture","element":"liste des sourates","resultat":"OK","effet":"114 sourates affichees"}
+⚡️  [log] - [VISITE] {"ou":"Lecture : liste des sourates","element":"defilement","resultat":"OK","effet":"10726 px parcourus"}
+⚡️  [log] - [VISITE] {"ou":"Lecture","element":"ouvrir 2 سورة البقرة مدنية • 286 آية ","resultat":"OK","effet":"2253 caracteres de texte"}
+⚡️  [log] - [VISITE] {"ou":"Lecture : 2 سورة البقرة مدنية • 286 آية ","element":"defilement","resultat":"OK","effet":"6135 px parcourus"}
+⚡️  [log] - [VISITE] {"ou":"Lecture","element":"versets suivants (2 سورة البقرة مدنية • 286 آية )","resultat":"OK","effet":""}
+⚡️  [log] - [VISITE] {"ou":"Lecture","element":"ouvrir 36 سورة يس مكية • 83 آية ←","resultat":"OK","effet":"1604 caracteres de texte"}
+⚡️  [log] - [VISITE] {"ou":"Lecture : 36 سورة يس مكية • 83 آية ←","element":"defilement","resultat":"OK","effet":"4463 px parcourus"}
+⚡️  [log] - [VISITE] {"ou":"Lecture","element":"versets suivants (36 سورة يس مكية • 83 آية ←)","resultat":"OK","effet":""}
+⚡️  [log] - [VISITE] {"ou":"Lecture","element":"ouvrir 114 سورة الناس مكية • 6 آية ←","resultat":"OK","effet":"221 caracteres de texte"}
+⚡️  [log] - [VISITE] {"ou":"Lecture : 114 سورة الناس مكية • 6 آية ←","element":"defilement","resultat":"OK","effet":"781 px parcourus"}
+⚡️  [log] - [VISITE] {"ou":"Lecture","element":"retour a la liste","resultat":"OK","effet":""}
+⚡️  To Native ->  FirebaseAnalytics logEvent 51280863
+⚡️  TO JS undefined
+⚡️  [log] - [VISITE] {"ou":"Entrainement","element":"juz Amma, 4 choix","resultat":"OK","effet":"170 questions chargees, 3 bonnes reponses donnees"}
+⚡️  To Native ->  FirebaseAnalytics logEvent 51280864
+⚡️  TO JS undefined
+⚡️  [log] - [VISITE] {"ou":"Entrainement","element":"juz Amma, ecrire le mot","resultat":"OK","effet":"170 questions chargees, 3 bonnes reponses donnees"}
+⚡️  To Native ->  FirebaseAnalytics logEvent 51280865
+⚡️  TO JS undefined
+⚡️  [log] - [VISITE] {"ou":"Entrainement","element":"sourate sans internet, 4 choix","resultat":"OK","effet":"5 questions chargees, 3 bonnes reponses donnees"}
+⚡️  To Native ->  FirebaseAnalytics logEvent 51280866
+⚡️  TO JS undefined
+⚡️  [log] - [VISITE] {"ou":"Entrainement","element":"sourate Yasin par internet, 4 choix","resultat":"OK","effet":"82 questions chargees, 3 bonnes reponses donnees"}
+⚡️  To Native ->  FirebaseAnalytics logEvent 51280867
+⚡️  TO JS undefined
+⚡️  To Native ->  FirebaseAnalytics logEvent 51280868
+⚡️  TO JS undefined
+⚡️  [log] - [VISITE] {"ou":"Partie complete","element":"20 reponses (3 fausses expres)","resultat":"OK","effet":"ecran de fin : stageResult"}
+⚡️  [log] - [VISITE] {"ou":"Fin d'etape > stageResult","element":"defilement","resultat":"OK","effet":"808 px parcourus"}
+⚡️  [log] - [VISITE] {"ou":"Fin d'etape","element":"boutons de l'ecran de fin","resultat":"OK","effet":"المرحلة 2 ← [stageAdThen] / أعد المرحلة لتجمع [stageAdThen] / أخطاء هذه المرحلة (3) [stageAdThen] / الخريطة [stageAdThen]"}
+⚡️  To Native ->  FirebaseAnalytics logEvent 51280869
+⚡️  TO JS undefined
+⚡️  To Native ->  StatusBar setStyle 51280870
+⚡️  TO JS {}
+⚡️  To Native ->  StatusBar getInfo 51280871
+⚡️  TO JS {"style":"LIGHT","visible":true,"overlays":true,"color":"#000000","height":54}
+⚡️  [log] - [VISITE] {"ou":"Mode jour","element":"Heure et batterie en haut","resultat":"ok","effet":"style LIGHT (attendu LIGHT)"}
+⚡️  To Native ->  StatusBar setStyle 51280872
+⚡️  TO JS {}
+⚡️  To Native ->  StatusBar getInfo 51280873
+⚡️  TO JS {"height":54,"color":"#000000","overlays":true,"style":"DARK","visible":true}
+⚡️  [log] - [VISITE] {"ou":"Retour mode nuit","element":"Heure et batterie en haut","resultat":"ok","effet":"style DARK (attendu DARK)"}
+⚡️  To Native ->  Filesystem writeFile 51280874
+⚡️  TO JS {"uri":"file:\/\/\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/AD54B4A4-1DA5-4A6E-9046-C4506DFA7559\/data\/Containers\/Data\/Application\/054DA70A-3FE1-4D4A-87FA-F958C9F9D79E\/Documents\/visite-iqra.json"}
+⚡️  [log] - [VISITE-IQRA-FIN] {"duree_s":976,"boutons_testes":145,"problemes":0}
+com.techniccompo.iqra: 16736
