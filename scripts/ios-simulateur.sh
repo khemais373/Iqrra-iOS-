@@ -43,7 +43,19 @@ for i in $(seq 1 240); do
   sleep 1
 done
 echo "appli lancee apres ${i}s"
-xcrun simctl io "$UDID" recordVideo --codec=h264 --force "$OUT/video-iqra.mp4" > "$OUT/video.log" 2>&1 &
+# Video filmee en morceaux de 6 min : un seul fichier de 15 min (pres de 1 Go) peut ne jamais etre finalise
+enregistrer(){
+  k=0
+  while [ ! -f "$OUT/stop-video" ]; do
+    k=$((k+1))
+    xcrun simctl io "$UDID" recordVideo --codec=h264 --force "$OUT/morceau-$(printf %02d $k).mp4" >> "$OUT/video.log" 2>&1 &
+    p=$!
+    for s in $(seq 1 360); do [ -f "$OUT/stop-video" ] && break; kill -0 $p 2>/dev/null || break; sleep 1; done
+    kill -INT $p 2>/dev/null || true
+    for s in $(seq 1 180); do kill -0 $p 2>/dev/null || break; sleep 1; done
+  done
+}
+enregistrer &
 VIDPID=$!
 # Signal a l'auto-test : la video tourne, il peut commencer (il attend ce fichier jusqu'a 5 min)
 sleep 4
@@ -63,9 +75,23 @@ while :; do
 done
 sleep 3; xcrun simctl io "$UDID" screenshot "$OUT/capture-fin.png" >/dev/null 2>&1
 # Arreter la video proprement (SIGINT pour finaliser le fichier)
-sleep 3; kill -INT $VIDPID 2>/dev/null || true
-for i in $(seq 1 30); do kill -0 $VIDPID 2>/dev/null || break; sleep 1; done
-ls -la "$OUT/video-iqra.mp4" 2>/dev/null || cat "$OUT/video.log"
+sleep 3; touch "$OUT/stop-video"
+for i in $(seq 1 200); do kill -0 $VIDPID 2>/dev/null || break; sleep 1; done
+ls -la "$OUT"/morceau-*.mp4 2>/dev/null || cat "$OUT/video.log"
+# Recoller les morceaux lisibles en une seule video
+if command -v ffmpeg >/dev/null; then
+  : > "$OUT/morceaux.txt"
+  for m in "$OUT"/morceau-*.mp4; do
+    [ -f "$m" ] || continue
+    if ffprobe -v error -show_entries format=duration -of csv=p=0 "$m" >/dev/null 2>&1; then echo "file '$m'" >> "$OUT/morceaux.txt"; else echo "morceau illisible : $m"; fi
+  done
+  if [ -s "$OUT/morceaux.txt" ]; then
+    ffmpeg -v error -y -f concat -safe 0 -i "$OUT/morceaux.txt" -c copy "$OUT/video-iqra.mp4" && rm -f "$OUT"/morceau-*.mp4
+  fi
+else
+  m=$(ls "$OUT"/morceau-*.mp4 2>/dev/null | head -1); [ -n "$m" ] && mv "$m" "$OUT/video-iqra.mp4"
+fi
+ls -la "$OUT/video-iqra.mp4" 2>/dev/null || true
 # Video plus legere pour la regarder sur un telephone (GitHub refuse les fichiers de plus de 100 Mo)
 taille(){ stat -f %z "$1" 2>/dev/null || stat -c %s "$1"; }
 if [ -f "$OUT/video-iqra.mp4" ] && command -v ffmpeg >/dev/null; then
