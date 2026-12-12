@@ -3654,7 +3654,19 @@ function closePrivacy(){
 // THEME
 // ══════════════════════════════════════════════════
 let isDark=true;
-function toggleTheme(){isDark=!isDark;document.body.classList.toggle('light',!isDark);document.querySelectorAll('.theme-btn,.topbar-theme').forEach(b=>b.innerHTML=isDark?ic('moon','f'):ic('sun'));}
+function toggleTheme(){isDark=!isDark;document.body.classList.toggle('light',!isDark);document.querySelectorAll('.theme-btn,.topbar-theme').forEach(b=>b.innerHTML=isDark?ic('moon','f'):ic('sun'));iqraStatusBar();}
+/* iOS : l'heure et la batterie en haut de l'écran suivent le thème (claires en mode nuit, foncées en mode jour) */
+function isIqraIOS(){ try{ return !!(window.Capacitor && Capacitor.getPlatform && Capacitor.getPlatform() === 'ios'); }catch(e){ return false; } }
+function iqraStatusBar(){
+  try{
+    if (!isIqraIOS()) return;
+    var SB = Capacitor.Plugins && Capacitor.Plugins.StatusBar;
+    if (!SB || !SB.setStyle) return;
+    var r = SB.setStyle({ style: isDark ? 'DARK' : 'LIGHT' });
+    if (r && r.catch) r.catch(function(){});
+  }catch(e){}
+}
+window.addEventListener('load', function(){ iqraStatusBar(); });
 
 // ══════════════════════════════════════════════════
 // AUDIO
@@ -8776,10 +8788,14 @@ function showPrayerOptIn(){
     + '<h2 class="auth-title" style="margin:6px 0 4px;">تذكير قبل الأذان</h2>'
     + '<p class="auth-sub" style="margin-bottom:14px;line-height:1.7;">سنذكّرك قبل كل صلاة بـ 5 دقائق لتأخذ لحظة مع القرآن.<br>اضغط «متابعة» ثم اختر «السماح» عندما يطلب هاتفك إذن الإشعارات والموقع لحساب مواقيت مدينتك. يُحسب موقعك على هاتفك فقط ولا يُرسل إلى أي خادم.<br>يمكنك إيقاف التذكير في أي وقت من القائمة الجانبية ← «مواقيت الصلاة».</p>'
     + '<button id="prayerOptYes" class="auth-google-btn" style="width:100%;justify-content:center;">'+ic('bell')+' متابعة</button>'
+    // iOS : pas de bouton retour, donc on donne un moyen de refuser la carte
+    + (isIqraIOS() ? '<button id="prayerOptLater" style="width:100%;margin-top:10px;background:transparent;border:none;color:var(--text-sub);cursor:pointer;font-family:Amiri,serif;">لاحقاً</button>' : '')
     + '</div>';
   document.body.appendChild(d);
   // v2.6.3 : activé d'office — « متابعة » lance directement les demandes d'autorisation du téléphone
   document.getElementById('prayerOptYes').onclick = function(){ d.remove(); lsSet(PRAYER_LS_ON,'1'); window.IqraPrayer.enable(); updatePrayerToggleLabel(); };
+  var later = document.getElementById('prayerOptLater');
+  if (later) later.onclick = function(){ d.remove(); lsSet(PRAYER_LS_ON,'0'); updatePrayerToggleLabel(); };
 }
 function updatePrayerToggleLabel(){
   var el = document.getElementById('prayerToggleLabel');

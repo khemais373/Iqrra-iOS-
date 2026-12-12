@@ -36,8 +36,8 @@
       return rep+' reponses donnees sur l\'ecran du quiz'; });
     await essai('Plateforme iOS native', async function(){
       var p = Capacitor.getPlatform(); if(p !== 'ios') throw new Error('plateforme = '+p); return 'ios, IS_NATIVE='+window.IS_NATIVE; });
-    await essai('Modules natifs (9)', async function(){
-      var noms = ['App','SplashScreen','AdMob','FirebaseAuthentication','LocalNotifications','Geolocation','Share','Filesystem','FirebaseAnalytics'];
+    await essai('Modules natifs (10)', async function(){
+      var noms = ['App','SplashScreen','AdMob','FirebaseAuthentication','LocalNotifications','Geolocation','Share','Filesystem','FirebaseAnalytics','StatusBar'];
       var manquants = noms.filter(function(n){ return !Capacitor.isPluginAvailable(n); });
       if(manquants.length) throw new Error('manquants : '+manquants.join(', ')); return noms.length+' modules presents'; });
     await essai('Questions fixes', async function(){

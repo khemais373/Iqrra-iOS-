@@ -363,12 +363,39 @@
     if(ret){ legende(ou + ' : retour a la liste'); ret.click(); await delai(900); etape(ou, 'retour a la liste', affiche(document.getElementById('readSurahList')) ? 'OK' : 'ERREUR', ''); }
   }
 
+  /* --- Verification des 2 corrections iPhone (12 dec.) --- */
+  async function infoBarre(){ try{ var SB = Capacitor.Plugins.StatusBar; if(!SB) return null; var i = await SB.getInfo(); return i && i.style; }catch(e){ return 'erreur : ' + e.message; } }
+  async function verifCartepriere(){
+    legende('Correction 1 : carte تذكير قبل الأذان');
+    var carte = document.getElementById('prayerOptIn');
+    if(!carte){ try{ showPrayerOptIn(); }catch(e){} await delai(800); carte = document.getElementById('prayerOptIn'); }
+    if(!carte){ probleme('Carte rappel de priere', 'ne s\'affiche pas', ''); return; }
+    try{ carte.style.display = 'flex'; }catch(e){}
+    await delai(2500);
+    var b = document.getElementById('prayerOptLater');
+    if(!b || !affiche(b)){ probleme('Carte rappel de priere', 'pas de bouton لاحقاً pour refuser', ''); return; }
+    legende('Correction 1 : toucher لاحقاً');
+    b.style.outline = '3px solid #ff3b30'; await delai(1800);
+    b.click(); await delai(1500);
+    var fermee = !document.getElementById('prayerOptIn');
+    etape('Carte rappel de priere', 'لاحقاً', fermee ? 'ok' : 'reste ouverte', fermee ? 'carte fermee, rappel laisse en pause (activable dans le menu)' : '');
+    if(!fermee) probleme('Carte rappel de priere', 'le bouton لاحقاً ne ferme pas la carte', '');
+  }
+  async function verifBarreEtat(attendu, ou){
+    var st = await infoBarre();
+    var bon = st === attendu;
+    etape(ou, 'Heure et batterie en haut', bon ? 'ok' : 'a verifier', 'style ' + st + ' (attendu ' + attendu + ')');
+    if(!bon) probleme(ou, 'l\'heure et la batterie ne suivent pas le theme', 'style ' + st + ', attendu ' + attendu);
+  }
+
   async function lancer(){
     remplacer('Share', 'share');
     remplacer('AdMob', 'showInterstitial');
     remplacer('AdMob', 'showRewardVideoAd', {type:'reward', amount:1});
     log({remplaces:remplaces});
     legende('Debut de la visite complete');
+    await verifCartepriere();
+    await verifBarreEtat('DARK', 'Mode nuit');
     await toutFermer('demarrage');
     await delai(1200);
 
@@ -395,6 +422,10 @@
 
     // Mode jour : un tour rapide des 4 pages pour voir les couleurs
     legende('Mode jour'); try{ toggleTheme(); }catch(e){ probleme('Theme', 'erreur', e.message); }
+    await delai(1200);
+    legende('Correction 2 : mode jour, heure et batterie en haut de l\'ecran');
+    await verifBarreEtat('LIGHT', 'Mode jour');
+    await delai(4000);
     for(var j = 0; j < 4; j++){ await aller([2,0,1,3][j]); legende('Mode jour : page ' + (j+1)); await delai(1500); }
     try{ toggleTheme(); }catch(e){}
     await aller(2);
