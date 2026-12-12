@@ -47,9 +47,10 @@ jobs:
       - name: Installer les dependances
         run: |
           npm ci --no-audit --no-fund
-          npm install --no-save --no-audit --no-fund @capacitor/ios@8.5.2
-          # iOS seulement : couleur de l'heure et de la batterie selon le theme (doit etre dans package.json pour cap sync)
-          npm install --no-audit --no-fund @capacitor/status-bar@8.0.4
+          # Sur le Mac de GitHub seulement (rien n'est enregistre dans le depot) : plateforme iOS
+          # et status-bar (couleur de l'heure et de la batterie selon le theme), en une seule commande
+          # pour qu'npm ne retire pas l'un en installant l'autre.
+          npm install --no-audit --no-fund @capacitor/ios@8.5.2 @capacitor/status-bar@8.0.4
 
       - name: Ajouter la plateforme iOS
         run: |
