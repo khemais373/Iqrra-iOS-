@@ -17,6 +17,12 @@
 
   async function lancer(){
     await delai(9000); // laisser l'appli demarrer (ecran d'accueil, pubs, consentement)
+    // Attendre que la video ait commence (le Mac de test depose go-video.txt), pour que tout soit filme
+    for(var w = 0; w < 150; w++){
+      try{ await P('Filesystem').readFile({path:'go-video.txt', directory:'DOCUMENTS', encoding:'utf8'}); break; }catch(e){ await delai(2000); }
+    }
+    log({depart_apres_attente_video_s: w*2});
+    await delai(3000);
     // Visite filmee : comme un nouveau joueur, toucher "ابدأ الآن" puis repondre a 2 questions
     function visibles(sel){ return Array.prototype.filter.call(document.querySelectorAll(sel), function(b){ return b.offsetParent !== null && !b.disabled; }); }
     await essai('Premier lancement : bouton ابدأ الآن et 2 questions', async function(){

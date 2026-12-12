@@ -45,6 +45,10 @@ done
 echo "appli lancee apres ${i}s"
 xcrun simctl io "$UDID" recordVideo --codec=h264 --force "$OUT/video-iqra.mp4" > "$OUT/video.log" 2>&1 &
 VIDPID=$!
+# Signal a l'auto-test : la video tourne, il peut commencer (il attend ce fichier jusqu'a 5 min)
+sleep 4
+DATA=$(xcrun simctl get_app_container "$UDID" "$BUNDLE" data 2>/dev/null || true)
+if [ -n "$DATA" ]; then mkdir -p "$DATA/Documents" && echo go > "$DATA/Documents/go-video.txt" && echo "signal de depart depose"; fi
 
 # Captures pendant l'auto-test puis pendant la visite complete (31 min au plus)
 debut=$(date +%s); n=0
