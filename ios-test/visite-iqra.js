@@ -367,10 +367,15 @@
   async function infoBarre(){ try{ var SB = Capacitor.Plugins.StatusBar; if(!SB) return null; var i = await SB.getInfo(); return i && i.style; }catch(e){ return 'erreur : ' + e.message; } }
   async function verifCartepriere(){
     legende('Correction 1 : carte تذكير قبل الأذان');
+    // La carte s'affiche d'elle-meme au 1er lancement, des que l'appli est au calme (pas de partie en cours).
     var carte = document.getElementById('prayerOptIn');
-    if(!carte){ try{ showPrayerOptIn(); }catch(e){} await delai(800); carte = document.getElementById('prayerOptIn'); }
-    if(!carte){ probleme('Carte rappel de priere', 'ne s\'affiche pas', ''); return; }
-    try{ carte.style.display = 'flex'; }catch(e){}
+    if(!carte){
+      try{ var gp = document.getElementById('gamePlayScreen'); if(gp && affiche(gp) && typeof window.goPage === 'function') window.goPage(2); }catch(e){}
+      await toutFermer('attente de la carte de priere');
+      try{ window.goPage(2); }catch(e){}
+      for(var k = 0; k < 30 && !carte; k++){ await delai(2000); carte = document.getElementById('prayerOptIn'); }
+    }
+    if(!carte){ probleme('Carte rappel de priere', 'ne s\'est pas affichee en 60 s', 'reglage iqra_prayer_notif_on = ' + (function(){ try{ return localStorage.getItem('iqra_prayer_notif_on'); }catch(e){ return '?'; } })()); return; }
     await delai(2500);
     var b = document.getElementById('prayerOptLater');
     if(!b || !affiche(b)){ probleme('Carte rappel de priere', 'pas de bouton لاحقاً pour refuser', ''); return; }
@@ -381,7 +386,10 @@
     etape('Carte rappel de priere', 'لاحقاً', fermee ? 'ok' : 'reste ouverte', fermee ? 'carte fermee, rappel laisse en pause (activable dans le menu)' : '');
     if(!fermee) probleme('Carte rappel de priere', 'le bouton لاحقاً ne ferme pas la carte', '');
   }
+  function themeSombre(){ try{ return typeof isDark === 'undefined' ? !document.body.classList.contains('light') : !!isDark; }catch(e){ return true; } }
   async function verifBarreEtat(attendu, ou){
+    attendu = themeSombre() ? 'DARK' : 'LIGHT';   // le theme reel compte (le bouton de theme a pu etre touche avant)
+    await delai(600);
     var st = await infoBarre();
     var bon = st === attendu;
     etape(ou, 'Heure et batterie en haut', bon ? 'ok' : 'a verifier', 'style ' + st + ' (attendu ' + attendu + ')');
@@ -409,6 +417,7 @@
     }
     await aller(2);
     var haut = document.querySelector('.topbar'); if(haut) await balayer(haut, 'Barre du haut', function(){ return aller(2); });
+    try{ if(!themeSombre()) toggleTheme(); }catch(e){}   // le bouton de theme a pu passer en mode jour
     var bas = document.getElementById('homeBar'); if(bas) await balayer(bas, 'Barre du bas', function(){ return aller(2); });
     var ouvrirMenu = async function(){ await toutFermer('menu'); try{ openSidebar(); }catch(e){} await delai(900); };
     await ouvrirMenu();
@@ -421,13 +430,15 @@
     await partieComplete();
 
     // Mode jour : un tour rapide des 4 pages pour voir les couleurs
-    legende('Mode jour'); try{ toggleTheme(); }catch(e){ probleme('Theme', 'erreur', e.message); }
+    legende('Mode jour'); try{ if(themeSombre()) toggleTheme(); }catch(e){ probleme('Theme', 'erreur', e.message); }
     await delai(1200);
     legende('Correction 2 : mode jour, heure et batterie en haut de l\'ecran');
     await verifBarreEtat('LIGHT', 'Mode jour');
     await delai(4000);
     for(var j = 0; j < 4; j++){ await aller([2,0,1,3][j]); legende('Mode jour : page ' + (j+1)); await delai(1500); }
-    try{ toggleTheme(); }catch(e){}
+    try{ if(!themeSombre()) toggleTheme(); }catch(e){}
+    await aller(2);
+    legende('Retour au mode nuit : heure et batterie en blanc'); await verifBarreEtat('DARK', 'Retour mode nuit'); await delai(3000);
     await aller(2);
 
     await toutFermer('fin');
