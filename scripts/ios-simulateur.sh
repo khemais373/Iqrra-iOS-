@@ -41,7 +41,7 @@ echo "appli lancee apres ${i}s"
 xcrun simctl io "$UDID" recordVideo --codec=h264 --force "$OUT/video-iqra.mp4" > "$OUT/video.log" 2>&1 &
 VIDPID=$!
 
-# Captures pendant l'auto-test puis pendant la visite complete (25 min au plus)
+# Captures pendant l'auto-test puis pendant la visite complete (31 min au plus)
 debut=$(date +%s); n=0
 while :; do
   sleep 30; n=$((n+1)); t=$(( $(date +%s) - debut ))
@@ -50,7 +50,7 @@ while :; do
   fi
   grep -q 'VISITE-IQRA-FIN' "$OUT/console-appli.txt" 2>/dev/null && { echo "visite terminee a ${t}s"; break; }
   kill -0 $LAUNCHPID 2>/dev/null || { echo "l'appli ne tourne plus a ${t}s"; break; }
-  [ $t -ge 1500 ] && { echo "temps maximum atteint"; break; }
+  [ $t -ge 1860 ] && { echo "temps maximum atteint"; break; }
 done
 sleep 3; xcrun simctl io "$UDID" screenshot "$OUT/capture-fin.png" >/dev/null 2>&1
 # Arreter la video proprement (SIGINT pour finaliser le fichier)
