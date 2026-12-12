@@ -36,7 +36,12 @@ LOGPID=$!
 xcrun simctl launch --console-pty --terminate-running-process "$UDID" "$BUNDLE" > "$OUT/console-appli.txt" 2>&1 &
 LAUNCHPID=$!
 # Video de l'ecran une fois l'appli lancee (la lancer avant bloquait le demarrage de l'appli)
-for i in $(seq 1 240); do grep -q "$BUNDLE: " "$OUT/console-appli.txt" 2>/dev/null && break; sleep 1; done
+# (la console de l'appli peut arriver en retard dans le fichier : on regarde aussi la liste des processus du simulateur)
+for i in $(seq 1 240); do
+  grep -q "$BUNDLE: " "$OUT/console-appli.txt" 2>/dev/null && break
+  xcrun simctl spawn "$UDID" launchctl list 2>/dev/null | grep -q "$BUNDLE" && break
+  sleep 1
+done
 echo "appli lancee apres ${i}s"
 xcrun simctl io "$UDID" recordVideo --codec=h264 --force "$OUT/video-iqra.mp4" > "$OUT/video.log" 2>&1 &
 VIDPID=$!
