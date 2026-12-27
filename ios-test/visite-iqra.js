@@ -388,7 +388,7 @@
   }
   function themeSombre(){ try{ return typeof isDark === 'undefined' ? !document.body.classList.contains('light') : !!isDark; }catch(e){ return true; } }
   async function verifBarreEtat(attendu, ou){
-    attendu = themeSombre() ? 'DARK' : 'LIGHT';   // le theme reel compte (le bouton de theme a pu etre touche avant)
+    attendu = 'DARK';   // v2.7.0 : la barre du haut est sombre dans les deux themes
     await delai(600);
     var st = await infoBarre();
     var bon = st === attendu;

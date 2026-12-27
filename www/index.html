@@ -8,7 +8,7 @@
 <!-- SEO -->
 <meta name="description" content="اقرأ — تطبيق تعلم القرآن الكريم. اقرأ، تدرّب، وتنافس في حفظ القرآن. 6236 آية، 30 جزءاً.">
 <meta name="keywords" content="قرآن, جزء عم, مسابقة, حفظ, تعلم, Islam, Quran, quiz">
-<meta name="author" content="Quran App">
+<meta name="author" content="Khemais Shabou">
 <meta name="theme-color" content="#0D1F18">
 
 <!-- Open Graph (partage WhatsApp / Facebook) -->
@@ -42,6 +42,15 @@ window.IS_NATIVE = !!(window.Capacitor && ((window.Capacitor.isNativePlatform &&
 /* v2.6.8 : statistiques Firebase Analytics (appli Android seulement, jamais bloquant) */
 window.Track = function(name, params){ try{ var P = window.IS_NATIVE && window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.FirebaseAnalytics; if(!P || !P.logEvent) return; var r = P.logEvent({name:name, params:params||{}}); if(r && r.catch) r.catch(function(){}); }catch(e){} };
 if (window.IS_NATIVE) { document.documentElement.classList.add('native'); }
+/* iPhone */
+window.IS_IOS = !!(window.IS_NATIVE && window.Capacitor && Capacitor.getPlatform && Capacitor.getPlatform() === 'ios');
+if (window.IS_IOS) {
+  document.documentElement.classList.add('ios');
+  /* Meme mise en page que sur Android (360 de large) : sinon, tout parait plus petit et plus vide sur iPhone */
+  try{ var vpIos = document.querySelector('meta[name=viewport]'); if(vpIos && screen.width < 500) vpIos.setAttribute('content','width=360, viewport-fit=cover'); }catch(e){}
+  /* Sans ecouteur tactile, iOS n'applique pas les effets :active (bouton qui s'enfonce) */
+  document.addEventListener('touchstart', function(){}, { passive:true });
+}
 /* v2.6.8 : plus aucune bannière AdSense sur le site (le bandeau blanc en haut venait des annonces automatiques) */
 </script>
 <style>
@@ -2027,6 +2036,22 @@ body.kb-open #homeBar{ display:none !important; }
 .av-pr.exc{background:linear-gradient(135deg,#8fb7ff,#4a6fd0);color:#08152e}
 .av-sec{font-family:Amiri,serif;color:var(--gold);font-size:1rem;margin:14px 0 8px;display:flex;align-items:center;gap:6px}
 .av-sec b{flex:1;height:1px;background:linear-gradient(90deg,rgba(201,168,76,.5),transparent)}
+/* v2.6.10 : appli native — aucun flou nulle part, barre du haut pleine (mode sombre ET clair) */
+html.native *,html.native *::before,html.native *::after,
+html.native #homeBar,html.native .home-nav,html.native .info-tile,html.native #sidebar,html.native .sidebar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.native .topbar,html.native body.light .topbar{background:#0D1F18!important;background-image:none!important;filter:none!important;box-shadow:none!important;border-bottom:1px solid #2B5A47!important;transform:none!important;will-change:auto!important;mix-blend-mode:normal!important;opacity:1!important}
+html.native .topbar *{filter:none!important;will-change:auto!important;text-shadow:none!important;mix-blend-mode:normal!important}
+html.native .topbar-title{color:#C9A84C!important;-webkit-text-fill-color:#C9A84C!important;background:none!important}
+html.native #sidebar,html.native .sidebar{background:#0D1F18!important}
+html.native #homeBar,html.native .home-nav{background:#0D1F18!important}
+/* ═══ iPhone ═══ */
+/* Cartes, sourates et juz' : visibles d'office. Sur iOS, l'animation d'apparition pouvait rester bloquee a l'etat invisible. */
+html.ios .level-card,html.ios .surah-row,html.ios .juz-btn{opacity:1!important;animation:none!important;transform:none}
+/* Barres sombres comme sur Android, avec un filet dore et une ombre qui les detache de la page */
+html.ios .topbar,html.ios body.light .topbar{background:linear-gradient(180deg,#0A1913 0%,#10271E 100%)!important;border-bottom:1px solid rgba(201,168,76,.45)!important;box-shadow:0 6px 18px rgba(0,0,0,.45)!important}
+html.ios .topbar .topbar-title{text-shadow:0 1px 0 rgba(0,0,0,.6),0 0 14px rgba(201,168,76,.35)!important}
+html.ios #homeBar,html.ios .home-nav{background:linear-gradient(180deg,#12291F 0%,#0A1913 100%)!important;border-top:1px solid rgba(201,168,76,.45)!important;box-shadow:0 -8px 22px rgba(0,0,0,.5)!important}
+html.ios body.light #homeBar .home-nav-btn,html.ios body.light #homeBar .home-nav-btn *{color:#D9BC66!important}
 </style>
 </head>
 <body>
@@ -2468,7 +2493,7 @@ body.kb-open #homeBar{ display:none !important; }
       <span class="sidebar-item-icon" style="background:rgba(201,168,76,.12);"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="8" stroke-width="3"/><line x1="12" y1="12" x2="12" y2="16"/></svg></span>
       <div class="sidebar-item-text">
         <span class="sidebar-item-label">حول التطبيق</span>
-        <span class="sidebar-item-sub">الإصدار 2.6.9</span>
+        <span class="sidebar-item-sub">الإصدار 2.7.0</span>
       </div>
     </button>
     <button class="sidebar-item" onclick="showContact();closeSidebar()">
@@ -2494,7 +2519,7 @@ body.kb-open #homeBar{ display:none !important; }
     </button>
   </div>
   <div class="sidebar-footer">
-    <div class="sidebar-footer-text">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ<br>اقرأ — v2.6.9<br><span onclick="showPrivacy();closeSidebar()" style="color:var(--gold);opacity:.7;cursor:pointer;text-decoration:underline;">سياسة الخصوصية</span></div>
+    <div class="sidebar-footer-text">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ<br>اقرأ — v2.7.0<br><span onclick="showPrivacy();closeSidebar()" style="color:var(--gold);opacity:.7;cursor:pointer;text-decoration:underline;">سياسة الخصوصية</span></div>
   </div>
 </div>
 
@@ -2659,7 +2684,7 @@ body.kb-open #homeBar{ display:none !important; }
       <h2 style="font-family:'Amiri',serif;font-size:1.6rem;color:var(--text-main);margin-bottom:4px;">اقرأ</h2>
       <p style="font-size:.85rem;color:var(--text-sub);opacity:.8;">تعلم القرآن الكريم — اقرأ • تدرّب • تنافس</p>
       <div style="display:inline-block;background:rgba(201,168,76,.15);border:1px solid var(--gold);border-radius:20px;padding:4px 16px;margin-top:8px;">
-        <span style="font-size:.78rem;color:var(--gold);">الإصدار 2.6.9 — 2026</span>
+        <span style="font-size:.78rem;color:var(--gold);">الإصدار 2.7.0 — 2026</span>
       </div>
     </div>
 
@@ -3655,18 +3680,31 @@ function closePrivacy(){
 // ══════════════════════════════════════════════════
 let isDark=true;
 function toggleTheme(){isDark=!isDark;document.body.classList.toggle('light',!isDark);document.querySelectorAll('.theme-btn,.topbar-theme').forEach(b=>b.innerHTML=isDark?ic('moon','f'):ic('sun'));iqraStatusBar();}
-/* iOS : l'heure et la batterie en haut de l'écran suivent le thème (claires en mode nuit, foncées en mode jour) */
-function isIqraIOS(){ try{ return !!(window.Capacitor && Capacitor.getPlatform && Capacitor.getPlatform() === 'ios'); }catch(e){ return false; } }
+/* iPhone : la barre du haut est sombre dans les deux themes, donc heure et batterie toujours claires */
+function isIqraIOS(){ return !!window.IS_IOS; }
 function iqraStatusBar(){
   try{
     if (!isIqraIOS()) return;
     var SB = Capacitor.Plugins && Capacitor.Plugins.StatusBar;
     if (!SB || !SB.setStyle) return;
-    var r = SB.setStyle({ style: isDark ? 'DARK' : 'LIGHT' });
+    var r = SB.setStyle({ style: 'DARK' });
     if (r && r.catch) r.catch(function(){});
   }catch(e){}
 }
 window.addEventListener('load', function(){ iqraStatusBar(); });
+/* iPhone : navigator.vibrate n'existe pas, on passe par le moteur haptique */
+function iqraHaptic(kind){
+  try{
+    if (!isIqraIOS()) return;
+    var H = Capacitor.Plugins && Capacitor.Plugins.Haptics; if (!H) return;
+    var r = kind === 'tap' ? H.impact({ style:'LIGHT' }) : H.notification({ type: kind });
+    if (r && r.catch) r.catch(function(){});
+  }catch(e){}
+}
+document.addEventListener('click', function(e){
+  try{ var t = e.target && e.target.closest && e.target.closest('button,.option-btn,.level-card,.mode-tab,.juz-btn,.home-nav-btn');
+    if (t && !t.disabled && !t.classList.contains('option-btn')) iqraHaptic('tap'); }catch(x){}
+}, true);
 
 // ══════════════════════════════════════════════════
 // AUDIO
@@ -3674,8 +3712,8 @@ window.addEventListener('load', function(){ iqraStatusBar(); });
 let actx=null;
 function ac(){if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();return actx;}
 function tone(f,t,d,v=0.25){try{const c=ac(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+d);o.start();o.stop(c.currentTime+d);}catch(e){}}
-function sOk(){tone(523,'sine',.09);setTimeout(()=>tone(659,'sine',.09),85);setTimeout(()=>tone(784,'sine',.16),170);try{if(navigator.vibrate)navigator.vibrate(40);}catch(e){}}
-function sErr(){tone(220,'sawtooth',.06);setTimeout(()=>tone(180,'sawtooth',.12),65);try{if(navigator.vibrate)navigator.vibrate([60,40,60]);}catch(e){}}
+function sOk(){tone(523,'sine',.09);setTimeout(()=>tone(659,'sine',.09),85);setTimeout(()=>tone(784,'sine',.16),170);try{if(navigator.vibrate)navigator.vibrate(40);}catch(e){}iqraHaptic('SUCCESS');}
+function sErr(){tone(220,'sawtooth',.06);setTimeout(()=>tone(180,'sawtooth',.12),65);try{if(navigator.vibrate)navigator.vibrate([60,40,60]);}catch(e){}iqraHaptic('ERROR');}
 function sTick(){tone(880,'square',.03,.05);}
 function sTime(){tone(150,'sawtooth',.3,.3);}
 function sLvl(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,'sine',.14),i*100));}
@@ -7171,7 +7209,7 @@ function setAdsProvider(p){
 /* v2.6.6 — INTERRUPTEUR DES PUBS À DISTANCE (Firebase : config/adsOn = true/false)
    Éteint par défaut. Rallumé depuis Firebase → les pubs reviennent chez tous les joueurs, sans nouvelle version. */
 window.ADS_ON = (function(){ try{ return localStorage.getItem('iqra_ads_on') === '1'; }catch(e){ return false; } })();
-function adsOn(){ return !!window.ADS_ON; }
+function adsOn(){ return !window.IS_IOS && !!window.ADS_ON; }   // iPhone : pas de pubs pour l'instant
 function applyAdsClass(){ try{ document.body.classList.toggle('no-ads', !adsOn()); }catch(e){} }
 function setAdsOn(on){
   on = !!on; const was = adsOn(); window.ADS_ON = on;
@@ -7866,7 +7904,8 @@ async function renderLeagueTab(){
 // ══════════════════════════════════════════════════
 // ⚔️ DUEL WHATSAPP
 // ══════════════════════════════════════════════════
-const APP_LINK='https://play.google.com/store/apps/details?id=com.techniccompo.iqra';
+// iPhone : lien du site en attendant la fiche App Store (Apple refuse les renvois vers le Play Store)
+const APP_LINK = window.IS_IOS ? 'https://iqra-quran26.netlify.app/' : 'https://play.google.com/store/apps/details?id=com.techniccompo.iqra';
 function b64uEnc(s){ return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
 function b64uDec(s){ s=s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4)s+='='; return decodeURIComponent(escape(atob(s))); }
 
@@ -8418,7 +8457,7 @@ var PRAYER_LS_LOC   = 'iqra_prayer_loc';      // {lat,lng,ts}
 var PRAYER_LS_ON    = 'iqra_prayer_notif_on'; // '1' / '0'
 var PRAYER_LS_ASKED = 'iqra_prayer_asked';    // permission déjà demandée ?
 var MINUTES_BEFORE  = 5;
-var DAYS_AHEAD      = 30;  // programme 30 jours d'avance (150 rappels max)
+var DAYS_AHEAD      = window.IS_IOS ? 12 : 30;  // iPhone : 64 notifications programmees au maximum, donc 12 jours x 5 = 60
 
 var PRAYER_NAMES_AR = { fajr:'الفجر', dhuhr:'الظهر', asr:'العصر', maghrib:'المغرب', isha:'العشاء' };
 var PRAYER_ORDER    = ['fajr','dhuhr','asr','maghrib','isha'];
@@ -8522,7 +8561,7 @@ function getLocation(){
       if (window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.Geolocation){
         var GEO = Capacitor.Plugins.Geolocation;
         // v2.6.3 : on demande l'autorisation de position explicitement ; refus → repli sur le pays détecté
-        Promise.resolve(GEO.requestPermissions ? GEO.requestPermissions().catch(function(){}) : null)
+        Promise.resolve(GEO.requestPermissions ? GEO.requestPermissions({ permissions:['coarseLocation'] }).catch(function(){}) : null)
           .then(function(){ return GEO.getCurrentPosition({ enableHighAccuracy:false, timeout:10000 }); })
           .then(function(p){ ok(p.coords.latitude, p.coords.longitude); })
           .catch(fail);
@@ -8788,14 +8827,14 @@ function showPrayerOptIn(){
     + '<h2 class="auth-title" style="margin:6px 0 4px;">تذكير قبل الأذان</h2>'
     + '<p class="auth-sub" style="margin-bottom:14px;line-height:1.7;">سنذكّرك قبل كل صلاة بـ 5 دقائق لتأخذ لحظة مع القرآن.<br>اضغط «متابعة» ثم اختر «السماح» عندما يطلب هاتفك إذن الإشعارات والموقع لحساب مواقيت مدينتك. يُحسب موقعك على هاتفك فقط ولا يُرسل إلى أي خادم.<br>يمكنك إيقاف التذكير في أي وقت من القائمة الجانبية ← «مواقيت الصلاة».</p>'
     + '<button id="prayerOptYes" class="auth-google-btn" style="width:100%;justify-content:center;">'+ic('bell')+' متابعة</button>'
-    // iOS : pas de bouton retour, donc on donne un moyen de refuser la carte
+    // iPhone : pas de bouton retour, donc on donne un moyen de refuser la carte
     + (isIqraIOS() ? '<button id="prayerOptLater" style="width:100%;margin-top:10px;background:transparent;border:none;color:var(--text-sub);cursor:pointer;font-family:Amiri,serif;">لاحقاً</button>' : '')
     + '</div>';
   document.body.appendChild(d);
   // v2.6.3 : activé d'office — « متابعة » lance directement les demandes d'autorisation du téléphone
-  document.getElementById('prayerOptYes').onclick = function(){ d.remove(); lsSet(PRAYER_LS_ON,'1'); window.IqraPrayer.enable(); updatePrayerToggleLabel(); };
   var later = document.getElementById('prayerOptLater');
   if (later) later.onclick = function(){ d.remove(); lsSet(PRAYER_LS_ON,'0'); updatePrayerToggleLabel(); };
+  document.getElementById('prayerOptYes').onclick = function(){ d.remove(); lsSet(PRAYER_LS_ON,'1'); window.IqraPrayer.enable(); updatePrayerToggleLabel(); };
 }
 function updatePrayerToggleLabel(){
   var el = document.getElementById('prayerToggleLabel');

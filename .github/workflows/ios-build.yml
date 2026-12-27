@@ -50,7 +50,7 @@ jobs:
           # Sur le Mac de GitHub seulement (rien n'est enregistre dans le depot) : plateforme iOS
           # et status-bar (couleur de l'heure et de la batterie selon le theme), en une seule commande
           # pour qu'npm ne retire pas l'un en installant l'autre.
-          npm install --no-audit --no-fund @capacitor/ios@8.5.2 @capacitor/status-bar@8.0.4
+          npm install --no-audit --no-fund @capacitor/ios@8.5.2 @capacitor/status-bar@8.0.4 @capacitor/haptics@8.0.3
 
       - name: Ajouter la plateforme iOS
         run: |

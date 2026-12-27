@@ -42,8 +42,8 @@
       return rep+' reponses donnees sur l\'ecran du quiz'; });
     await essai('Plateforme iOS native', async function(){
       var p = Capacitor.getPlatform(); if(p !== 'ios') throw new Error('plateforme = '+p); return 'ios, IS_NATIVE='+window.IS_NATIVE; });
-    await essai('Modules natifs (10)', async function(){
-      var noms = ['App','SplashScreen','AdMob','FirebaseAuthentication','LocalNotifications','Geolocation','Share','Filesystem','FirebaseAnalytics','StatusBar'];
+    await essai('Modules natifs (11)', async function(){
+      var noms = ['App','SplashScreen','AdMob','FirebaseAuthentication','LocalNotifications','Geolocation','Share','Filesystem','FirebaseAnalytics','StatusBar','Haptics'];
       var manquants = noms.filter(function(n){ return !Capacitor.isPluginAvailable(n); });
       if(manquants.length) throw new Error('manquants : '+manquants.join(', ')); return noms.length+' modules presents'; });
     await essai('Questions fixes', async function(){
@@ -99,6 +99,16 @@
       closeShop(); if(vis === 'none') throw new Error('la boutique ne s\'ouvre pas'); return 'ouverture et fermeture OK'; });
     await essai('Ligue hebdomadaire', async function(){
       var w = weekId(); var t = leagueTier(0); return 'semaine '+w+', palier '+(t && (t.name||t.icon)); });
+    await essai('Cartes de niveau visibles au retour sur l\'accueil', async function(){
+      for(var k=0;k<3;k++){ goPage(3); await delai(900); goPage(2); await delai(1500);
+        var cs = Array.prototype.filter.call(document.querySelectorAll('.level-card'), function(c){ return c.offsetParent !== null; });
+        if(!cs.length) throw new Error('aucune carte'); 
+        cs.forEach(function(c){ if(+getComputedStyle(c).opacity < .99) throw new Error('carte transparente'); }); }
+      return cs.length+' cartes, 3 allers-retours'; });
+    await essai('Mise en page (360 de large)', async function(){
+      return 'largeur '+window.innerWidth+' px, haut protege '+getComputedStyle(document.documentElement).getPropertyValue('--sat')+' -> barre '+Math.round(document.querySelector('.topbar').getBoundingClientRect().height)+' px'; });
+    await essai('Aucun renvoi vers le Play Store', async function(){
+      if(APP_LINK.indexOf('play.google') >= 0) throw new Error(APP_LINK); return APP_LINK; });
     await essai('Partage (duel WhatsApp)', async function(){
       var c = await P('Share').canShare(); if(!c || !c.value) throw new Error('partage indisponible');
       return 'feuille de partage disponible ; lien = '+APP_LINK; });

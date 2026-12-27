@@ -81,8 +81,8 @@ $PB -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes array" "$PLIST"
 $PB -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string $REV" "$PLIST"
 
 # 7. Version identique a Android
-setstr CFBundleShortVersionString 2.6.9
-setstr CFBundleVersion 43
+setstr CFBundleShortVersionString 2.7.0
+setstr CFBundleVersion 45
 
 plutil -lint "$PLIST"
 echo "--- Info.plist ---"; plutil -p "$PLIST" | grep -vE 'skadnetwork' | head -80
