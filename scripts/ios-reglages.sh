@@ -80,7 +80,39 @@ $PB -c "Add :CFBundleURLTypes:0 dict" "$PLIST"
 $PB -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes array" "$PLIST"
 $PB -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string $REV" "$PLIST"
 
-# 7. Version identique a Android
+# 7. Ecran de demarrage : l'appli le ferme elle-meme des que l'accueil est pret (www/index.html) ;
+#    la duree native passe a 3 s et ne sert plus que de securite. Seule la copie iOS est modifiee.
+node -e '
+const f="ios/App/App/capacitor.config.json", fs=require("fs");
+const c=JSON.parse(fs.readFileSync(f,"utf8"));
+c.plugins=c.plugins||{}; c.plugins.SplashScreen=Object.assign({}, c.plugins.SplashScreen, {launchShowDuration:3000, launchAutoHide:true, launchFadeOutDuration:250});
+fs.writeFileSync(f, JSON.stringify(c,null,2));
+console.log("SplashScreen iOS :", JSON.stringify(c.plugins.SplashScreen));
+'
+
+# 8. Icone et ecran de demarrage Iqra (seulement quand les fichiers valides sont dans ios-assets/)
+#    AppIcon-1024.png : 1024 x 1024, sans transparence ; splash-2732.png : 2732 x 2732, fond #0D1F18
+XC="ios/App/App/Assets.xcassets"
+if [ -f ios-assets/AppIcon-1024.png ]; then
+  ICDIR="$XC/AppIcon.appiconset"
+  rm -f "$ICDIR"/*.png
+  cp ios-assets/AppIcon-1024.png "$ICDIR/AppIcon-1024.png"
+  cat > "$ICDIR/Contents.json" <<'J'
+{ "images" : [ { "filename" : "AppIcon-1024.png", "idiom" : "universal", "platform" : "ios", "size" : "1024x1024" } ],
+  "info" : { "author" : "xcode", "version" : 1 } }
+J
+  echo "Icone Iqra installee"
+else
+  echo "Icone : celle de Capacitor (ios-assets/AppIcon-1024.png absent)"
+fi
+if [ -f ios-assets/splash-2732.png ]; then
+  for f in "$XC"/Splash.imageset/*.png; do cp ios-assets/splash-2732.png "$f"; done
+  echo "Ecran de demarrage Iqra installe"
+else
+  echo "Ecran de demarrage : celui de Capacitor (ios-assets/splash-2732.png absent)"
+fi
+
+# 9. Version identique a Android
 setstr CFBundleShortVersionString 2.7.0
 setstr CFBundleVersion 45
 

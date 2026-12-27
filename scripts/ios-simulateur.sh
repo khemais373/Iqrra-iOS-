@@ -61,6 +61,19 @@ VIDPID=$!
 sleep 4
 DATA=$(xcrun simctl get_app_container "$UDID" "$BUNDLE" data 2>/dev/null || true)
 if [ -n "$DATA" ]; then mkdir -p "$DATA/Documents" && echo go > "$DATA/Documents/go-video.txt" && echo "signal de depart depose"; fi
+# Captures demandees par l'auto-test (fichier demande-capture-<nom>.txt) : prises tout de suite, sans le bandeau TEST
+captures_demandees(){
+  while [ ! -f "$OUT/stop-video" ]; do
+    for r in "$DATA/Documents"/demande-capture-*.txt; do
+      [ -f "$r" ] || continue
+      n=$(basename "$r" .txt); n=${n#demande-capture-}
+      xcrun simctl io "$UDID" screenshot "$OUT/nommee-$n.png" >/dev/null 2>&1 && echo "capture $n"
+      rm -f "$r"; echo ok > "$DATA/Documents/capture-faite-$n.txt"
+    done
+    sleep 1
+  done
+}
+[ -n "$DATA" ] && { captures_demandees & }
 
 # Captures pendant l'auto-test puis pendant la visite complete (31 min au plus)
 debut=$(date +%s); n=0

@@ -106,7 +106,37 @@
         cs.forEach(function(c){ if(+getComputedStyle(c).opacity < .99) throw new Error('carte transparente'); }); }
       return cs.length+' cartes, 3 allers-retours'; });
     await essai('Mise en page (360 de large)', async function(){
-      return 'largeur '+window.innerWidth+' px, haut protege '+getComputedStyle(document.documentElement).getPropertyValue('--sat')+' -> barre '+Math.round(document.querySelector('.topbar').getBoundingClientRect().height)+' px'; });
+      var sonde = document.createElement('div'); sonde.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:env(safe-area-inset-top);visibility:hidden';
+      document.body.appendChild(sonde); var envHaut = sonde.getBoundingClientRect().height; sonde.remove();
+      var k = screen.width / window.innerWidth; // points de l'ecran par pixel de la page
+      var sat = parseFloat(getComputedStyle(document.querySelector('.topbar')).paddingTop) || 0;
+      var barre = document.querySelector('.topbar').getBoundingClientRect().height;
+      var bas = document.getElementById('homeBar'); var bb = bas ? parseFloat(getComputedStyle(bas).paddingBottom) : 0;
+      var d = 'largeur '+window.innerWidth+' px ; encoche '+Math.round(envHaut*10)/10+' pt, marge haute '+Math.round(sat*10)/10+' px = '+Math.round(sat*k*10)/10+' pt ; barre '+Math.round(barre)+' px = '+Math.round(barre*k)+' pt ; marge basse '+Math.round(bb*k)+' pt';
+      if(sat*k < envHaut - 1) throw new Error('la barre passe sous l\'encoche : '+d);
+      if(sat*k > envHaut + 3) throw new Error('marge de l\'encoche encore trop grande : '+d);
+      return d; });
+    await essai('Ecran de demarrage ferme des que l\'accueil est pret', async function(){
+      if(!window.__splashHiddenAt) throw new Error('jamais ferme par l\'appli');
+      return 'ferme a '+(window.__splashHiddenAt/1000).toFixed(1)+' s apres le debut du chargement de la page'; });
+    async function capture(nom){
+      var FS = P('Filesystem'), fait = 'capture-faite-'+nom+'.txt';
+      try{ await FS.deleteFile({path:fait, directory:'DOCUMENTS'}); }catch(e){}
+      await FS.writeFile({path:'demande-capture-'+nom+'.txt', data:'1', directory:'DOCUMENTS', encoding:'utf8'});
+      for(var i=0;i<25;i++){ try{ await FS.readFile({path:fait, directory:'DOCUMENTS', encoding:'utf8'}); return true; }catch(e){ await delai(1000); } }
+      return false;
+    }
+    await essai('Captures mode nuit et mode jour', async function(){
+      var faites = [], ecrans = [['accueil',2],['lecture',0],['entrainement',1],['profil',3]];
+      if(document.body.classList.contains('light')) toggleTheme();
+      goPage(2); window.scrollTo(0,0); await delai(2500); if(await capture('accueil-nuit')) faites.push('accueil-nuit');
+      toggleTheme(); await delai(1500);
+      for(var e=0;e<ecrans.length;e++){ goPage(ecrans[e][1]); window.scrollTo(0,0); await delai(2500); if(await capture(ecrans[e][0]+'-jour')) faites.push(ecrans[e][0]+'-jour'); }
+      var titre = document.querySelector('#pageJeu .page-title'); goPage(2); await delai(800);
+      var cs = getComputedStyle(titre); var info = 'titre jour : filtre '+cs.filter.slice(0,60);
+      toggleTheme(); goPage(2); await delai(1500);
+      if(!faites.length) throw new Error('aucune capture prise (le Mac de test n\'a pas repondu)');
+      return faites.length+' captures ('+faites.join(', ')+') ; '+info; });
     await essai('Aucun renvoi vers le Play Store', async function(){
       if(APP_LINK.indexOf('play.google') >= 0) throw new Error(APP_LINK); return APP_LINK; });
     await essai('Partage (duel WhatsApp)', async function(){

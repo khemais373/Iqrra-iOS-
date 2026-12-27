@@ -47,7 +47,14 @@ window.IS_IOS = !!(window.IS_NATIVE && window.Capacitor && Capacitor.getPlatform
 if (window.IS_IOS) {
   document.documentElement.classList.add('ios');
   /* Meme mise en page que sur Android (360 de large) : sinon, tout parait plus petit et plus vide sur iPhone */
-  try{ var vpIos = document.querySelector('meta[name=viewport]'); if(vpIos && screen.width < 500) vpIos.setAttribute('content','width=360, viewport-fit=cover'); }catch(e){}
+  try{ var vpIos = document.querySelector('meta[name=viewport]'); if(vpIos && screen.width < 500){ vpIos.setAttribute('content','width=360, viewport-fit=cover');
+    /* La page est agrandie de screen.width/360 : la marge de l'encoche (env) ne l'est pas, on la reduit dans la meme proportion */
+    document.documentElement.style.setProperty('--ios-k', (360/screen.width).toFixed(4)); } }catch(e){}
+  /* Ecran de demarrage : ferme des que l'accueil est pret (securite native a 3 s, reglee par ios-reglages.sh) */
+  window.iqraHideSplash = function(){ if(window.__splashHiddenAt) return; window.__splashHiddenAt = Math.round(performance.now());
+    try{ var S = Capacitor.Plugins && Capacitor.Plugins.SplashScreen; if(S && S.hide){ var r = S.hide({fadeOutDuration:250}); if(r && r.catch) r.catch(function(){}); } }catch(e){} };
+  window.addEventListener('load', function(){ requestAnimationFrame(function(){ requestAnimationFrame(window.iqraHideSplash); }); });
+  setTimeout(window.iqraHideSplash, 3000);
   /* Sans ecouteur tactile, iOS n'applique pas les effets :active (bouton qui s'enfonce) */
   document.addEventListener('touchstart', function(){}, { passive:true });
 }
@@ -2052,6 +2059,11 @@ html.ios .topbar,html.ios body.light .topbar{background:linear-gradient(180deg,#
 html.ios .topbar .topbar-title{text-shadow:0 1px 0 rgba(0,0,0,.6),0 0 14px rgba(201,168,76,.35)!important}
 html.ios #homeBar,html.ios .home-nav{background:linear-gradient(180deg,#12291F 0%,#0A1913 100%)!important;border-top:1px solid rgba(201,168,76,.45)!important;box-shadow:0 -8px 22px rgba(0,0,0,.5)!important}
 html.ios body.light #homeBar .home-nav-btn,html.ios body.light #homeBar .home-nav-btn *{color:#D9BC66!important}
+/* Marges de l'encoche et de la barre du bas reduites comme la page (360 de large) */
+html.ios{--sat:calc(var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) * var(--ios-k, 1));--sab:calc(var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) * var(--ios-k, 1))}
+/* Mode jour : titres et basmala en or fonce et net, sans halo (sur fond creme, l'or clair et le halo les rendaient pales et flous) */
+html.ios body.light h1,html.ios body.light .page-title,html.ios body.light .end-title,html.ios body.light .start-title,html.ios body.light .bismillah,html.ios body.light .bismillah-verse{background:linear-gradient(105deg,#4E3706 0%,#7A5A0E 20%,#9C7414 32%,#7A5A0E 46%,#93700F 62%,#6B4E0B 80%,#4E3706 100%)!important;background-size:220% 220%!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;filter:drop-shadow(0 1px 0 rgba(255,255,255,.65))!important;text-shadow:none!important}
+html.ios body.light .page-header.compact .bismillah{opacity:1!important}
 </style>
 </head>
 <body>
