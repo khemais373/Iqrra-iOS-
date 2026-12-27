@@ -9,21 +9,28 @@ APP=$(find "$DD/Build/Products" -maxdepth 2 -name 'App.app' -path '*iphonesimula
 echo "Appli : $APP"
 
 # Premier iPhone disponible (iOS le plus recent)
+# Captures App Store (IQRA_STORE=1) : iPhone Pro Max, ecran de 6,9 pouces (1320 x 2868)
 UDID=$(xcrun simctl list devices available -j | python3 -c '
 import json,sys,re
+want_max = len(sys.argv) > 1 and sys.argv[1] == "1"
 d=json.load(sys.stdin)["devices"]
 rts=sorted([k for k in d if "iOS" in k], key=lambda k:[int(x) for x in re.findall(r"\d+",k)])
 for rt in reversed(rts):
     for dev in d[rt]:
-        if dev["name"].startswith("iPhone") and "Pro Max" not in dev["name"]:
+        if dev["name"].startswith("iPhone") and (("Pro Max" in dev["name"]) == want_max):
             print(dev["udid"]); sys.exit()
-')
+' "${IQRA_STORE:-}")
 [ -n "$UDID" ] || { echo "ERREUR : aucun simulateur iPhone"; exit 1; }
 xcrun simctl list devices | grep "$UDID" | tee "$OUT/simulateur.txt"
 # Le simulateur prend le fuseau horaire du Mac de test : on le met a l heure de Tunis
 sudo systemsetup -settimezone Africa/Tunis >/dev/null 2>&1 || sudo ln -sf /usr/share/zoneinfo/Africa/Tunis /etc/localtime || true
 xcrun simctl boot "$UDID" || true
 xcrun simctl bootstatus "$UDID" -b
+if [ "${IQRA_STORE:-}" = "1" ]; then
+  # Barre d'etat propre pour les captures App Store : 9:41, batterie pleine, reseau plein
+  xcrun simctl status_bar "$UDID" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 \
+    --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100 || true
+fi
 
 # Position : Tunis (pour les horaires de priere), autorisations accordees d'avance
 xcrun simctl location "$UDID" set 36.8065,10.1815 || true
@@ -61,6 +68,7 @@ VIDPID=$!
 sleep 4
 DATA=$(xcrun simctl get_app_container "$UDID" "$BUNDLE" data 2>/dev/null || true)
 if [ -n "$DATA" ]; then mkdir -p "$DATA/Documents" && echo go > "$DATA/Documents/go-video.txt" && echo "signal de depart depose"; fi
+[ "${IQRA_STORE:-}" = "1" ] && [ -n "$DATA" ] && echo 1 > "$DATA/Documents/mode-store.txt" && echo "mode captures App Store"
 # Captures demandees par l'auto-test (fichier demande-capture-<nom>.txt) : prises tout de suite, sans le bandeau TEST
 captures_demandees(){
   while [ ! -f "$OUT/stop-video" ]; do

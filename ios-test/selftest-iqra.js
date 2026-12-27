@@ -173,6 +173,22 @@
       if(!n) throw new Error('aucun rappel programme : la demande d\'autorisation iOS attend une reponse (normal sur simulateur, a valider sur iPhone)');
       return n+' rappels programmes'; });
 
+    // Captures App Store (seulement quand le Mac de test le demande : iPhone Pro Max, barre d'etat 9:41)
+    var modeStore = false;
+    try{ await P('Filesystem').readFile({path:'mode-store.txt', directory:'DOCUMENTS', encoding:'utf8'}); modeStore = true; }catch(e){}
+    if(modeStore) await essai('Captures App Store (6,9 pouces)', async function(){
+      var faites = [];
+      async function cap(nom){ await delai(2500); if(await capture('store-'+nom)) faites.push(nom); }
+      if(document.body.classList.contains('light')) toggleTheme();
+      goPage(2); window.scrollTo(0,0); setGameMode('path'); await cap('1-accueil');
+      try{ openPathMode(); }catch(e){} await cap('2-parcours');
+      goPage(0); await delai(800); try{ openSurah(1); }catch(e){} window.scrollTo(0,0); await cap('3-lecture');
+      goPage(1); await delai(800); try{ startTraining(); }catch(e){} await delai(2500); await cap('4-entrainement');
+      goPage(2); await delai(800); try{ showPrayerPanel(); }catch(e){} await cap('5-mawaqit'); try{ closePrayerPanel(); }catch(e){}
+      try{ startStage('easy', 1); }catch(e){} await delai(2500); await cap('6-question');
+      if(faites.length < 6) throw new Error('captures prises : '+faites.join(', '));
+      return faites.length+' captures : '+faites.join(', '); });
+
     var fin = {total:R.length, reussis:R.filter(function(x){return x.ok===true;}).length, a_verifier_sur_iphone:R.filter(function(x){return x.ok===null;}).length, duree_s:Math.round((Date.now()-t0)/1000), resultats:R};
     console.log('[TEST-IQRA-FIN] ' + JSON.stringify(fin));
     try{ await P('Filesystem').writeFile({path:'test-iqra.json', data:JSON.stringify(fin), directory:'DOCUMENTS', encoding:'utf8'}); }catch(e){ console.log('[TEST-IQRA] ecriture fichier : '+e); }

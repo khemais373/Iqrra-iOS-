@@ -87,6 +87,9 @@ jobs:
         run: command -v ffmpeg || brew install ffmpeg
 
       - name: Lancer l'appli sur le simulateur et faire des captures
+        env:
+          # « [captures-store] » dans le message d'enregistrement : iPhone Pro Max et captures pour l'App Store
+          IQRA_STORE: ${{ contains(github.event.head_commit.message, '[captures-store]') && '1' || '' }}
         run: bash scripts/ios-simulateur.sh "$RUNNER_TEMP/dd" "$RUNNER_TEMP/sortie"
 
       - name: Garder les resultats (captures, journaux)

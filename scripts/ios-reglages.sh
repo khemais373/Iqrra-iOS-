@@ -130,7 +130,8 @@ plutil -lint ios/App/App/PrivacyInfo.xcprivacy ios/App/App/App.entitlements
 
 # 10. Version identique a Android
 setstr CFBundleShortVersionString 2.7.0
-setstr CFBundleVersion 45
+# Numero de compilation : 45 comme Android, ou celui choisi au lancement de l'envoi TestFlight
+setstr CFBundleVersion "${IOS_BUILD_NUMBER:-45}"
 
 plutil -lint "$PLIST"
 echo "--- Info.plist ---"; plutil -p "$PLIST" | grep -vE 'skadnetwork' | head -80

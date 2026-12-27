@@ -1,0 +1,125 @@
+name: iPhone - envoi vers TestFlight (a la main)
+
+# Lancement a la main seulement (onglet Actions, bouton « Run workflow »).
+# Il faut les secrets du compte Apple (phase 4). Sans eux, le travail s'arrete tout de suite.
+on:
+  workflow_dispatch:
+    inputs:
+      numero_build:
+        description: "Numero de compilation (plus grand que le dernier envoye a Apple)"
+        required: true
+        default: "45"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-testflight
+  cancel-in-progress: false
+
+jobs:
+  testflight:
+    name: Compiler, signer et envoyer vers TestFlight
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.APP_STORE_CONNECT_API_KEY_P8 }}
+      TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      GOOGLE_SERVICE_INFO_PLIST: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST }}
+      IOS_BUILD_NUMBER: ${{ github.event.inputs.numero_build }}
+    steps:
+      - name: Verifier que les secrets Apple existent
+        run: |
+          manque=""
+          [ -n "$ASC_KEY_ID" ] || manque="$manque APP_STORE_CONNECT_KEY_ID"
+          [ -n "$ASC_ISSUER_ID" ] || manque="$manque APP_STORE_CONNECT_ISSUER_ID"
+          [ -n "$ASC_KEY_P8" ] || manque="$manque APP_STORE_CONNECT_API_KEY_P8"
+          [ -n "$TEAM_ID" ] || manque="$manque APPLE_TEAM_ID"
+          [ -n "$GOOGLE_SERVICE_INFO_PLIST" ] || manque="$manque GOOGLE_SERVICE_INFO_PLIST"
+          if [ -n "$manque" ]; then
+            echo "::error::Envoi impossible : il manque les secrets GitHub suivants :$manque (compte Apple Developer, phase 4)."
+            exit 1
+          fi
+          case "$IOS_BUILD_NUMBER" in (''|*[!0-9]*) echo "::error::Numero de compilation invalide"; exit 1;; esac
+          echo "Secrets presents. Numero de compilation : $IOS_BUILD_NUMBER"
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Choisir le Xcode le plus recent (Apple exige Xcode 26 et le SDK iOS 26 ou plus)
+        run: |
+          XC=$(ls -d /Applications/Xcode_*.app 2>/dev/null | grep -v beta | sort -V | tail -1)
+          [ -n "$XC" ] && sudo xcode-select -s "$XC"
+          xcodebuild -version
+          V=$(xcodebuild -version | awk '/^Xcode/{print $2}' | cut -d. -f1)
+          [ "$V" -ge 26 ] || { echo "::error::Xcode $V trop ancien pour l'App Store"; exit 1; }
+
+      - name: Installer les dependances
+        run: |
+          npm ci --no-audit --no-fund
+          npm install --no-audit --no-fund @capacitor/ios@8.5.2 @capacitor/status-bar@8.0.4 @capacitor/haptics@8.0.3
+
+      - name: Ajouter la plateforme iOS
+        run: |
+          npx cap add ios
+          npx cap sync ios
+
+      - name: Reglages iPhone (Info.plist, Firebase, icone, confidentialite)
+        run: |
+          bash scripts/ios-reglages.sh
+          # Garde-fou : la version envoyee a Apple ne doit jamais contenir l'auto-test
+          ! grep -q 'selftest-iqra.js\|visite-iqra.js' ios/App/App/public/index.html
+
+      - name: Cle API App Store Connect (fichier temporaire, jamais affiche)
+        run: |
+          umask 077
+          mkdir -p "$RUNNER_TEMP/asc"
+          printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/asc/AuthKey.p8"
+
+      - name: Archiver (signature automatique avec la cle API)
+        run: |
+          cd ios/App
+          if [ -d App.xcworkspace ]; then TARGET="-workspace App.xcworkspace"; else TARGET="-project App.xcodeproj"; fi
+          set -o pipefail
+          xcodebuild $TARGET -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/Iqra.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic \
+            archive 2>&1 | tee "$RUNNER_TEMP/archive.log" | grep -E 'error:|ARCHIVE (SUCCEEDED|FAILED)' | tail -60
+
+      - name: Envoyer vers TestFlight
+        run: |
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<P
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>${TEAM_ID}</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          P
+          set -o pipefail
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/Iqra.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" 2>&1 | tail -40
+          echo "Envoye a Apple. La version apparait dans TestFlight apres le traitement d'Apple (souvent 10 a 30 min)."
+
+      - name: Effacer la cle API
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/asc"
