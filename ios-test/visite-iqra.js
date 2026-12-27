@@ -78,6 +78,7 @@
   }
   var INTERDITS = [
     [/loginWithGoogle|signInWithGoogle/, 'connexion Google : a tester avec le vrai fichier Firebase iOS'],
+    [/loginWithApple|signInWithApple/, 'connexion Apple : a tester sur un vrai iPhone avec le compte Apple'],
     [/loginWithPseudo|createDuel|acceptDuel|declineDuel|rematchDuel|startOnlineGame/, 'ecrirait dans la vraie base Firebase (compte ou duel)'],
     [/deleteMyAccount|logoutUser/, 'compte : suppression ou deconnexion'],
     [/IqraPrayer\.(enable|test)|prayerOptYes|changeExactNotificationSetting/, 'demande l\'autorisation des notifications iOS (a toucher sur un vrai iPhone)'],

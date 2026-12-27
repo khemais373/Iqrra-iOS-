@@ -2059,6 +2059,12 @@ html.ios .topbar,html.ios body.light .topbar{background:linear-gradient(180deg,#
 html.ios .topbar .topbar-title{text-shadow:0 1px 0 rgba(0,0,0,.6),0 0 14px rgba(201,168,76,.35)!important}
 html.ios #homeBar,html.ios .home-nav{background:linear-gradient(180deg,#12291F 0%,#0A1913 100%)!important;border-top:1px solid rgba(201,168,76,.45)!important;box-shadow:0 -8px 22px rgba(0,0,0,.5)!important}
 html.ios body.light #homeBar .home-nav-btn,html.ios body.light #homeBar .home-nav-btn *{color:#D9BC66!important}
+/* Connexion Apple : iPhone seulement ; textes propres a une plateforme */
+.auth-apple-btn,.ios-only{display:none!important}
+html.ios .auth-apple-btn{display:flex!important;background:#000!important;color:#fff!important}
+html.ios .ios-only{display:inline!important}
+html.ios p.ios-only{display:block!important}
+html.ios .android-only{display:none!important}
 /* Marges de l'encoche et de la barre du bas reduites comme la page (360 de large) */
 html.ios{--sat:calc(var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) * var(--ios-k, 1));--sab:calc(var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) * var(--ios-k, 1))}
 /* Mode jour : titres et basmala en or fonce et net, sans halo (sur fond creme, l'or clair et le halo les rendaient pales et flous) */
@@ -2573,25 +2579,26 @@ html.ios body.light .page-header.compact .bismillah{opacity:1!important}
 
       <h2 style="font-family:'Amiri',serif;font-size:1.15rem;color:var(--gold);margin:20px 0 8px;">3. البيانات المخزَّنة على خوادمنا (Firebase)</h2>
       <p style="font-size:.9rem;color:var(--text-main);opacity:.88;margin-bottom:12px;">
-        عند تسجيل الدخول بحساب Google أو كضيف، نحفظ على خوادم Google Firebase (أوروبا — europe-west1) ما يلي:
+        عند تسجيل الدخول بحساب Google<span class="ios-only"> أو Apple</span> أو كضيف، نحفظ على خوادم Google Firebase (أوروبا — europe-west1) ما يلي:
       </p>
       <ul style="font-size:.88rem;color:var(--text-main);opacity:.85;padding-right:20px;margin-bottom:12px;">
         <li>معرّف الحساب (UID) واسم العرض والصورة الرمزية</li>
         <li>البلد المختار، وأفضل نتيجة، ومجموع النقاط ونقاط اليوم، وعدد المسابقات والنجوم، ونقاط الدوري الأسبوعي (تظهر للاعبين الآخرين في الترتيب)</li>
         <li>نسخة من تقدّمك لمزامنته بين أجهزتك</li>
-        <li>بريدك الإلكتروني وصورة حسابك إن سجّلت الدخول بـ Google</li>
+        <li>بريدك الإلكتروني وصورة حسابك إن سجّلت الدخول بـ Google<span class="ios-only"> أو Apple</span></li>
       </ul>
       <p style="font-size:.9rem;color:var(--text-main);opacity:.88;margin-bottom:12px;">
         نستخدم هذه البيانات فقط لعرض الترتيب والدوري ومزامنة تقدّمك. لا نبيعها ولا نشاركها مع أطراف أخرى.
       </p>
 
-      <h2 style="font-family:'Amiri',serif;font-size:1.15rem;color:var(--gold);margin:20px 0 8px;">4. الإعلانات — Google AdMob</h2>
-      <p style="font-size:.9rem;color:var(--text-main);opacity:.88;margin-bottom:12px;">
+      <h2 style="font-family:'Amiri',serif;font-size:1.15rem;color:var(--gold);margin:20px 0 8px;">4. الإعلانات<span class="android-only"> — Google AdMob</span></h2>
+      <p class="ios-only" style="font-size:.9rem;color:var(--text-main);opacity:.88;margin-bottom:12px;">لا يعرض التطبيق أي إعلانات على iPhone، ولا يستخدم معرّف الإعلانات الخاص بجهازك.</p>
+      <p class="android-only" style="font-size:.9rem;color:var(--text-main);opacity:.88;margin-bottom:12px;">
         يعرض التطبيق إعلانات عبر <strong>Google AdMob</strong>. قد تستخدم Google معرّف الإعلانات الخاص بجهازك
         وبيانات استخدام مجهولة الهوية لعرض إعلانات مناسبة وقياس أدائها.
         في دول الاتحاد الأوروبي والمملكة المتحدة نطلب موافقتك أولاً، ويمكنك تغيير اختيارك في أي وقت من القائمة ← «خيارات الخصوصية للإعلانات».
       </p>
-      <p style="direction:ltr;font-size:.82rem;margin-bottom:12px;">
+      <p class="android-only" style="direction:ltr;font-size:.82rem;margin-bottom:12px;">
         <a href="https://policies.google.com/technologies/partner-sites" target="_blank" style="color:var(--gold);">policies.google.com/technologies/partner-sites</a>
       </p>
 
@@ -2656,8 +2663,9 @@ html.ios body.light .page-header.compact .bismillah{opacity:1!important}
       <div style="direction:ltr;text-align:left;font-family:'Arial',sans-serif;font-size:.82rem;color:var(--text-main);opacity:.8;line-height:1.7;">
         <p style="margin-bottom:8px;"><strong>Last updated: September 2026 — Technic Compo, Tunis (com.techniccompo.iqra)</strong></p>
         <p style="margin-bottom:8px;"><strong>On your device:</strong> quiz progress, stars, badges, certificates and preferences are stored locally.</p>
-        <p style="margin-bottom:8px;"><strong>On our servers:</strong> when you sign in (Google or guest), we store your account ID, display name, avatar, country, best score, weekly league points and a copy of your progress on Google Firebase (europe-west1). With Google Sign-In we also receive your email and profile picture. This data is used only for the leaderboard, the league and cross-device sync. It is never sold or shared.</p>
-        <p style="margin-bottom:8px;"><strong>Advertising:</strong> Google AdMob may use your device advertising ID and anonymous usage data to serve and measure ads.</p>
+        <p style="margin-bottom:8px;"><strong>On our servers:</strong> when you sign in (Google<span class="ios-only">, Apple</span> or guest), we store your account ID, display name, avatar, country, best score, weekly league points and a copy of your progress on Google Firebase (europe-west1). With Google Sign-In we also receive your email and profile picture. This data is used only for the leaderboard, the league and cross-device sync. It is never sold or shared.</p>
+        <p class="ios-only" style="margin-bottom:8px;"><strong>Advertising:</strong> none on iPhone; the advertising identifier is not used.</p>
+        <p class="android-only" style="margin-bottom:8px;"><strong>Advertising:</strong> Google AdMob may use your device advertising ID and anonymous usage data to serve and measure ads.</p>
         <p style="margin-bottom:8px;"><strong>Usage statistics:</strong> Google Analytics for Firebase counts players and measures how the app is used (app opens, stages, game modes, shares), with an app-instance ID and technical device info. No name, email or precise location is sent; results are used only as aggregated statistics.</p>
         <p style="margin-bottom:8px;"><strong>Location:</strong> only if you enable prayer reminders, and only on the device, to compute prayer times. It is never sent to us.</p>
         <p style="margin-bottom:8px;"><strong>Notifications:</strong> local only (5 minutes before each prayer).</p>
@@ -6424,6 +6432,71 @@ async function loginWithGoogle(){
   }
 }
 
+// ── Connexion Apple (iPhone seulement) ───────────
+/* Jeton Apple (connexion native, la connexion Firebase reste dans la page comme pour Google) */
+async function nativeAppleCredential(){
+  const FA = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.FirebaseAuthentication;
+  if(!FA || !FA.signInWithApple) throw {code:'native/plugin-missing', message:'FirebaseAuthentication plugin introuvable'};
+  const res = await FA.signInWithApple({ skipNativeAuth: true });
+  const c = (res && res.credential) || {};
+  if(!c.idToken || !c.nonce) throw {code:'native/no-id-token', message:'Aucun jeton Apple reçu'};
+  const cred = new firebase.auth.OAuthProvider('apple.com').credential({ idToken: c.idToken, rawNonce: c.nonce });
+  return { cred, res, code: c.authorizationCode || null };
+}
+function appleCancelled(e){ return /1001|cancel/i.test(String(e && (e.code || '') + ' ' + (e.message || e))); }
+async function loginWithApple(){
+  if(!window.IS_IOS) return;
+  if(!fbInitialized){ alert('استخدم تسجيل الدخول بالاسم'); return; }
+  try{Track('login',{method:'apple'});}catch(e){}
+  try {
+    const country = document.getElementById('countrySelect') ?
+      document.getElementById('countrySelect').value||detectCountry() : detectCountry();
+    const a = await nativeAppleCredential();
+    let r;
+    const cu = fbAuth.currentUser;
+    if(cu && cu.isAnonymous){
+      // Joueur invite : on garde son uid, ses points et sa progression
+      try{ r = await cu.linkWithCredential(a.cred); }
+      catch(le){
+        if(le && (le.code === 'auth/credential-already-in-use' || le.code === 'auth/email-already-in-use' || le.code === 'auth/provider-already-linked')){
+          try{ await removeMyPublicRows(cu.uid); }catch(e){}
+          try{ await cu.delete(); }catch(e){}
+          r = await fbAuth.signInWithCredential(le.credential || a.cred);
+        } else throw le;
+      }
+    } else {
+      r = await fbAuth.signInWithCredential(a.cred);
+    }
+    const user = r.user;
+    // Apple ne donne le nom qu'a la premiere connexion ; sinon on garde le nom de joueur deja choisi
+    const appleName = a.res && a.res.user && a.res.user.displayName;
+    const prevName = (currentUser && currentUser.name && currentUser.name !== 'زائر') ? currentUser.name : null;
+    const aName = user.displayName || appleName || prevName || 'لاعب';
+    if(!user.displayName && aName !== 'لاعب'){ try{ user.updateProfile({displayName:aName}); }catch(e){} }
+    const prevCountry = (currentUser && currentUser.country) || '';
+    currentUser = {uid:user.uid,name:aName,country:country||prevCountry||detectCountry(),photoURL:user.photoURL||null,isGuest:false};
+    localStorage.setItem('iqra_user', JSON.stringify(currentUser));
+    await saveUserToDb(currentUser);
+    updateProfileUI();
+    hideAuthOverlay();
+  } catch(e){
+    if(appleCancelled(e)) return;   // le joueur a ferme la fenetre Apple
+    const detail = e ? String((e.code ? e.code + ' — ' : '') + (e.message || e)).slice(0,300) : '';
+    console.log('Apple login error:', detail);
+    alert('تعذّر تسجيل الدخول عبر Apple.\nاستخدم تسجيل الدخول بالاسم.\n\n[' + detail + ']');
+  }
+}
+/* Suppression d'un compte Apple : Apple demande de revoquer l'acces de l'appli (code d'autorisation, valable 5 min) */
+async function revokeAppleToken(u, code){
+  const idToken = await u.getIdToken(true);
+  const key = (fbApp && fbApp.options && fbApp.options.apiKey) || firebase.app().options.apiKey;
+  const r = await withTimeout(fetch('https://identitytoolkit.googleapis.com/v1/accounts:revokeToken?key=' + encodeURIComponent(key), {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ providerId:'apple.com', tokenType:'CODE', token: code, idToken: idToken })
+  }), 15000);
+  if(!r.ok) throw {code:'apple/revoke', message:'HTTP ' + r.status};
+}
+
 // ── Pseudo Login ─────────────────────────────────
 async function loginWithPseudo(){
   const name = document.getElementById('pseudoInput').value.trim();
@@ -6699,6 +6772,20 @@ async function deleteMyAccount(){
   if(u && navigator.onLine === false){ alert('يلزم الاتصال بالإنترنت لحذف حسابك.\nتحقق من الاتصال وأعد المحاولة.'); return; }
   try{ showLoading('جارٍ حذف حسابك...'); }catch(e){}
   try{ Progress.halt(); }catch(e){}
+  // 0. Compte Apple : nouvelle connexion Apple (code frais), puis revocation de l'acces, avant de tout effacer
+  const isApple = !!(u && !u.isAnonymous && (u.providerData || []).some(p => p && p.providerId === 'apple.com'));
+  if(isApple){
+    try{
+      const a = await nativeAppleCredential();
+      await u.reauthenticateWithCredential(a.cred);
+      if(a.code){ try{ await revokeAppleToken(u, a.code); }catch(e){ console.log('[delete apple revoke]', e && (e.code || e.message)); } }
+    }catch(e){
+      console.log('[delete apple]', e && (e.code || e.message));
+      try{ hideLoading(); }catch(_){}
+      if(!appleCancelled(e)) alert('تعذّر التحقق من حساب Apple. أعد المحاولة.');
+      location.reload(); return;
+    }
+  }
   // 1. Données en ligne — si ça échoue, on s'arrête (le compte doit rester pour pouvoir réessayer)
   if(u && fbInitialized && fbDb){
     try{ await removeMyPublicRows(u.uid); }
@@ -6717,7 +6804,8 @@ async function deleteMyAccount(){
       if(e && e.code === 'auth/requires-recent-login' && !u.isAnonymous){
         try{
           const CAP = window.Capacitor, native = !!(CAP && CAP.isNativePlatform && CAP.isNativePlatform());
-          if(native){ const g = await nativeGoogleCredential(); await u.reauthenticateWithCredential(g.cred); }
+          if(isApple){ const a = await nativeAppleCredential(); await u.reauthenticateWithCredential(a.cred); }
+          else if(native){ const g = await nativeGoogleCredential(); await u.reauthenticateWithCredential(g.cred); }
           else await u.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider());
           await u.delete();
         }catch(e2){ authOk = false; console.log('[delete auth]', e2 && e2.code); }
@@ -6732,7 +6820,7 @@ async function deleteMyAccount(){
   try{ if(fbAuth) await fbAuth.signOut(); }catch(e){}
   try{ hideLoading(); }catch(e){}
   alert(authOk ? 'تم حذف حسابك وكل بياناتك. شكراً لاستخدامك اقرأ.'
-               : 'تم حذف بياناتك ونتائجك.\nلإتمام حذف حساب Google من اقرأ، راسلنا على khemaisshabou@gmail.com');
+               : 'تم حذف بياناتك ونتائجك.\nلإتمام حذف حسابك من اقرأ، راسلنا على khemaisshabou@gmail.com');
   location.reload();
 }
 
@@ -8295,6 +8383,11 @@ function shareScore(score, total){
       <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.36-8.16 2.36-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
       تسجيل الدخول بـ Google
     </button>
+    <!-- iPhone : connexion Apple (regle 4.8 d'Apple), meme place et meme taille que Google -->
+    <button class="auth-google-btn auth-apple-btn" onclick="loginWithApple()">
+      <svg width="18" height="20" viewBox="0 0 17 20" aria-hidden="true"><path fill="#fff" d="M14.07 10.62c-.02-2.24 1.83-3.32 1.91-3.37-1.04-1.52-2.66-1.73-3.24-1.75-1.38-.14-2.69.81-3.39.81-.7 0-1.78-.79-2.92-.77-1.5.02-2.89.87-3.66 2.22-1.56 2.71-.4 6.72 1.12 8.92.74 1.08 1.63 2.29 2.79 2.24 1.12-.04 1.54-.72 2.89-.72 1.35 0 1.73.72 2.91.7 1.2-.02 1.96-1.1 2.7-2.18.85-1.25 1.2-2.46 1.22-2.52-.03-.01-2.34-.9-2.36-3.56zM11.85 4.04c.62-.75 1.03-1.78.92-2.82-.89.04-1.96.59-2.6 1.34-.57.66-1.07 1.72-.93 2.73.99.08 2-.5 2.61-1.25z"/></svg>
+      تسجيل الدخول عبر Apple
+    </button>
 
     <div class="auth-divider">أو</div>
 
@@ -8756,9 +8849,9 @@ function renderPrayerPanel(){
         : '<button class="auth-google-btn" style="' + btn + '" onclick="IqraPrayer.enable()">'+ic('bell')+' تفعيل التذكير</button>')
     + '<div id="prayerExactBox"></div>'
     + '<div id="prayerPanelMsg" style="display:none;margin-top:10px;font-size:.85rem;line-height:1.6;"></div>'
-    + '<p style="margin-top:12px;font-size:.75rem;color:var(--text-sub);opacity:.8;line-height:1.6;">إذا لم تصلك التنبيهات: الإعدادات ← التطبيقات ← اقرأ ← البطارية ← «بدون قيود».</p>';
+    + (window.IS_IOS ? '' : '<p style="margin-top:12px;font-size:.75rem;color:var(--text-sub);opacity:.8;line-height:1.6;">إذا لم تصلك التنبيهات: الإعدادات ← التطبيقات ← اقرأ ← البطارية ← «بدون قيود».</p>');
   // Android 12+ : alarmes exactes
-  if (on && isNativeLN()){
+  if (on && isNativeLN() && !window.IS_IOS){
     try{
       var LN = Capacitor.Plugins.LocalNotifications;
       if (LN.checkExactNotificationSetting){
@@ -8861,7 +8954,7 @@ window.togglePrayerReminders = function(){ showPrayerPanel(); };
 /* v2.6.3 : Android 12+ — sans « المنبّهات والتذكيرات », le rappel peut arriver en retard. Proposé une seule fois, jamais pendant une partie. */
 var PRAYER_LS_EXACT = 'iqra_prayer_exact_asked';
 function maybeAskExactAlarm(){
-  if (!isNativeLN() || lsGet(PRAYER_LS_EXACT) || document.getElementById('prayerExactAsk')) return;
+  if (window.IS_IOS || !isNativeLN() || lsGet(PRAYER_LS_EXACT) || document.getElementById('prayerExactAsk')) return;
   if (!calmForPrayerAsk()) return;                         // on retentera à la prochaine ouverture
   var LN = Capacitor.Plugins.LocalNotifications;
   if (!LN.checkExactNotificationSetting || !LN.changeExactNotificationSetting) return;

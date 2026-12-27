@@ -42,10 +42,12 @@
       return rep+' reponses donnees sur l\'ecran du quiz'; });
     await essai('Plateforme iOS native', async function(){
       var p = Capacitor.getPlatform(); if(p !== 'ios') throw new Error('plateforme = '+p); return 'ios, IS_NATIVE='+window.IS_NATIVE; });
-    await essai('Modules natifs (11)', async function(){
-      var noms = ['App','SplashScreen','AdMob','FirebaseAuthentication','LocalNotifications','Geolocation','Share','Filesystem','FirebaseAnalytics','StatusBar','Haptics'];
+    await essai('Modules natifs (10, sans AdMob)', async function(){
+      var noms = ['App','SplashScreen','FirebaseAuthentication','LocalNotifications','Geolocation','Share','Filesystem','FirebaseAnalytics','StatusBar','Haptics'];
       var manquants = noms.filter(function(n){ return !Capacitor.isPluginAvailable(n); });
-      if(manquants.length) throw new Error('manquants : '+manquants.join(', ')); return noms.length+' modules presents'; });
+      if(manquants.length) throw new Error('manquants : '+manquants.join(', '));
+      if(Capacitor.isPluginAvailable('AdMob')) throw new Error('AdMob est encore dans la version iPhone');
+      return noms.length+' modules presents, AdMob absent'; });
     await essai('Questions fixes', async function(){
       var n = questions.easy.length + questions.medium.length + questions.hard.length;
       if(n < 150) throw new Error(n+' questions seulement'); return n+' questions (facile '+questions.easy.length+', moyen '+questions.medium.length+', difficile '+questions.hard.length+')'; });
@@ -84,12 +86,10 @@
       var pend = await LN.getPending(); var n = (pend.notifications||[]).filter(function(x){return x.id==99001;}).length;
       await LN.cancel({notifications:[{id:99001}]});
       if(!n) throw new Error('notification non enregistree'); return 'rappel programme puis annule'; });
-    await essai('Pub interstitielle (test Google)', async function(){
-      await deuxEssais(function(){ return avecLimite(P('AdMob').prepareInterstitial({adId:'ca-app-pub-3940256099942544/4411468910', isTesting:true}), 30000); });
-      return 'pub chargee'; });
-    await essai('Pub video recompensee (test Google)', async function(){
-      await deuxEssais(function(){ return avecLimite(P('AdMob').prepareRewardVideoAd({adId:'ca-app-pub-3940256099942544/1712485313', isTesting:true}), 30000); });
-      return 'pub chargee'; });
+    await essai('Aucune pub sur iPhone', async function(){
+      if(typeof adsOn === 'function' && adsOn()) throw new Error('les pubs sont allumees');
+      if(window.NativeAds && NativeAds.plugin && NativeAds.plugin()) throw new Error('module de pub present');
+      return 'pubs eteintes, aucun module de pub'; });
     await essai('Etoiles', async function(){
       var s0 = stars; addStars(5); var s1 = stars; stars = s0; saveEconomy(); updateStarsUI();
       if(s1 !== s0+5) throw new Error('compte faux'); return 'ajout et sauvegarde OK ('+s0+' -> '+s1+' -> '+s0+')'; });
@@ -144,6 +144,21 @@
       return 'feuille de partage disponible ; lien = '+APP_LINK; });
     await essai('Stockage local', async function(){
       localStorage.setItem('iqra_selftest', '1'); if(localStorage.getItem('iqra_selftest')!=='1') throw new Error('echec'); localStorage.removeItem('iqra_selftest'); return 'OK'; });
+    await essai('Connexion Apple (bouton et module)', async function(){
+      if(typeof P('FirebaseAuthentication').signInWithApple !== 'function') throw new Error('fonction absente');
+      var b = document.querySelector('#authOverlay .auth-apple-btn'), g = document.querySelector('#authOverlay .auth-google-btn:not(.auth-apple-btn)');
+      showAuthOverlay(); await delai(1500);
+      var vb = b && b.offsetParent !== null, rb = b && b.getBoundingClientRect(), rg = g && g.getBoundingClientRect();
+      var cap = await capture('connexion'); hideAuthOverlay();
+      if(!vb) throw new Error('bouton Apple invisible');
+      if(Math.abs(rb.width - rg.width) > 2 || Math.abs(rb.height - rg.height) > 2) throw new Error('bouton Apple pas a la taille de Google ('+Math.round(rb.width)+'x'+Math.round(rb.height)+' contre '+Math.round(rg.width)+'x'+Math.round(rg.height)+')');
+      return 'bouton visible, meme taille que Google ('+Math.round(rb.width)+'x'+Math.round(rb.height)+')'+(cap?', capture prise':'')+' ; vrai essai sur iPhone avec le compte Apple'; });
+    await essai('Textes Android caches sur iPhone', async function(){
+      var vus = [];
+      [['#privacyModal', /AdMob|partner-sites/], ['body', /البطارية ← «بدون قيود»/]].forEach(function(x){
+        var r = document.querySelector(x[0]); if(r && x[1].test(r.innerText||'')) vus.push(x[0]); });
+      if(vus.length) throw new Error('encore visible dans : '+vus.join(', '));
+      return 'politique sans AdMob, conseil batterie Android masque'; });
     await essai('Connexion Google (module)', async function(){
       if(typeof P('FirebaseAuthentication').signInWithGoogle !== 'function') throw new Error('fonction absente');
       return 'module present (test complet avec le vrai fichier Firebase iOS)'; });

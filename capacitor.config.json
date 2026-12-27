@@ -24,5 +24,19 @@
       "insetsHandling": "css",
       "initialViewportFitValueHint": "cover"
     }
+  },
+  "ios": {
+    "includePlugins": [
+      "@capacitor/app",
+      "@capacitor/splash-screen",
+      "@capacitor-firebase/authentication",
+      "@capacitor-firebase/analytics",
+      "@capacitor/local-notifications",
+      "@capacitor/geolocation",
+      "@capacitor/share",
+      "@capacitor/filesystem",
+      "@capacitor/status-bar",
+      "@capacitor/haptics"
+    ]
   }
 }
