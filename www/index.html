@@ -53,7 +53,10 @@ if (window.IS_IOS) {
   /* Ecran de demarrage : ferme des que l'accueil est pret (securite native a 3 s, reglee par ios-reglages.sh) */
   window.iqraHideSplash = function(){ if(window.__splashHiddenAt) return; window.__splashHiddenAt = Math.round(performance.now());
     try{ var S = Capacitor.Plugins && Capacitor.Plugins.SplashScreen; if(S && S.hide){ var r = S.hide({fadeOutDuration:250}); if(r && r.catch) r.catch(function(){}); } }catch(e){} };
-  window.addEventListener('load', function(){ requestAnimationFrame(function(){ requestAnimationFrame(window.iqraHideSplash); }); });
+  /* Des que la page est construite (sans attendre les images et le reseau), polices pretes ou 0,6 s au plus */
+  document.addEventListener('DOMContentLoaded', function(){
+    var go = function(){ requestAnimationFrame(function(){ requestAnimationFrame(window.iqraHideSplash); }); };
+    try{ Promise.race([document.fonts.ready, new Promise(function(r){ setTimeout(r, 600); })]).then(go, go); }catch(e){ go(); } });
   setTimeout(window.iqraHideSplash, 3000);
   /* Sans ecouteur tactile, iOS n'applique pas les effets :active (bouton qui s'enfonce) */
   document.addEventListener('touchstart', function(){}, { passive:true });
@@ -2068,8 +2071,8 @@ html.ios .android-only{display:none!important}
 /* Marges de l'encoche et de la barre du bas reduites comme la page (360 de large) */
 html.ios{--sat:calc(var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) * var(--ios-k, 1));--sab:calc(var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) * var(--ios-k, 1))}
 /* Mode jour : titres et basmala en or fonce et net, sans halo (sur fond creme, l'or clair et le halo les rendaient pales et flous) */
-html.ios body.light h1,html.ios body.light .page-title,html.ios body.light .end-title,html.ios body.light .start-title,html.ios body.light .bismillah,html.ios body.light .bismillah-verse{background:linear-gradient(105deg,#4E3706 0%,#7A5A0E 20%,#9C7414 32%,#7A5A0E 46%,#93700F 62%,#6B4E0B 80%,#4E3706 100%)!important;background-size:220% 220%!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;filter:drop-shadow(0 1px 0 rgba(255,255,255,.65))!important;text-shadow:none!important}
-html.ios body.light .page-header.compact .bismillah{opacity:1!important}
+html.ios:not(.iqra-avant) body.light h1,html.ios:not(.iqra-avant) body.light .page-title,html.ios:not(.iqra-avant) body.light .end-title,html.ios:not(.iqra-avant) body.light .start-title,html.ios:not(.iqra-avant) body.light .bismillah,html.ios:not(.iqra-avant) body.light .bismillah-verse{background:linear-gradient(105deg,#4E3706 0%,#7A5A0E 20%,#9C7414 32%,#7A5A0E 46%,#93700F 62%,#6B4E0B 80%,#4E3706 100%)!important;background-size:220% 220%!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;filter:drop-shadow(0 1px 0 rgba(255,255,255,.65))!important;text-shadow:none!important}
+html.ios:not(.iqra-avant) body.light .page-header.compact .bismillah{opacity:1!important}
 </style>
 </head>
 <body>

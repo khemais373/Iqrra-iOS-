@@ -128,9 +128,15 @@
     }
     await essai('Captures mode nuit et mode jour', async function(){
       var faites = [], ecrans = [['accueil',2],['lecture',0],['entrainement',1],['profil',3]];
+      // Fermer la carte de rappel de priere si elle est ouverte (premier lancement) : elle cachait les ecrans
+      var later = document.getElementById('prayerOptLater'); if(later && later.offsetParent !== null){ later.click(); await delai(1200); }
       if(document.body.classList.contains('light')) toggleTheme();
       goPage(2); window.scrollTo(0,0); await delai(2500); if(await capture('accueil-nuit')) faites.push('accueil-nuit');
       toggleTheme(); await delai(1500);
+      // Avant/apres du mode jour : la classe iqra-avant (test seulement) remet les titres d'avant la retouche
+      document.documentElement.classList.add('iqra-avant');
+      for(var a=0;a<2;a++){ goPage(a ? 3 : 2); window.scrollTo(0,0); await delai(2500); var na = (a ? 'profil' : 'accueil')+'-jour-avant'; if(await capture(na)) faites.push(na); }
+      document.documentElement.classList.remove('iqra-avant'); await delai(800);
       for(var e=0;e<ecrans.length;e++){ goPage(ecrans[e][1]); window.scrollTo(0,0); await delai(2500); if(await capture(ecrans[e][0]+'-jour')) faites.push(ecrans[e][0]+'-jour'); }
       var titre = document.querySelector('#pageJeu .page-title'); goPage(2); await delai(800);
       var cs = getComputedStyle(titre); var info = 'titre jour : filtre '+cs.filter.slice(0,60);
