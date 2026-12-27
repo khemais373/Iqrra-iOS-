@@ -5,9 +5,9 @@
 ## Fait
 ### Phase 1 — finitions visibles
 - **1.1 Barre du haut :** les marges de l'encoche et de la barre du bas sont réduites comme la page (× 360 / largeur de l'écran). Mesure sur simulateur (essai ec7444d) : encoche 62 pt, marge 62 pt, barre 127 pt au lieu de 134. Rien sous l'encoche.
-- **1.2 Mode jour :** titres et basmala en or foncé et net, sans halo (iPhone seulement, `html.ios body.light`). Avant/après demandé à Khemais.
-- **1.4 Écran de démarrage :** fermé par l'appli dès que la page est construite (polices prêtes ou 0,6 s au plus) ; sécurité native à 3 s (`ios-reglages.sh`, copie iOS seulement).
-- **1.3 Icône et écran de démarrage :** intégration prête dans `ios-reglages.sh` (fichiers `ios-assets/AppIcon-1024.png` et `ios-assets/splash-2732.png`). **En attente** du fichier de l'icône validée et de l'accord de Khemais.
+- **1.2 Mode jour :** titres et basmala en or foncé et net, sans halo (iPhone seulement, `html.ios body.light`). Avant/après envoyé à Khemais le 27 déc. (essai dfeed0c).
+- **1.4 Écran de démarrage :** fermé par l'appli dès que la page est construite (polices prêtes ou 0,6 s au plus) ; sécurité native à 3 s (`ios-reglages.sh`, copie iOS seulement). Sur le Mac de test, la page met 13 s à se construire : c'est la sécurité de 3 s qui ferme. Durée réelle à vérifier sur l'iPhone de Youssef.
+- **1.3 Icône et écran de démarrage :** icône envoyée par Khemais (512 px), carré vert plein cadre en 1024 × 1024 sans transparence, écran de démarrage sur #0D1F18. Validés par Khemais le 27 déc. (« Oui, intègre »), installés par `ios-reglages.sh` (essai dfeed0c : compilation réussie). Pas encore vus à l'écran : la vidéo de cet essai n'a pas été enregistrée.
 
 ### Phase 2 — conformité Apple
 - **2.1** Bouton « تسجيل الدخول عبر Apple » (iPhone seulement, même taille que Google), avec `@capacitor-firebase/authentication` en `skipNativeAuth` ; un compte invité est relié pour garder la progression. Test réel : après le compte Apple.
@@ -23,7 +23,11 @@
 - `.github/workflows/ios-testflight.yml` : envoi TestFlight à la main ; s'arrête tant que les secrets Apple n'existent pas.
 - Captures App Store : écrire `[captures-store]` dans le message d'un enregistrement (iPhone Pro Max, 9:41, 6 écrans de 1320 × 2868).
 
+## Calendrier
+- Phase 2 : jeudi 31 déc. ; phase 3 : vendredi 1er janv. (demande de Khemais). Le code des deux phases est déjà sur la branche et compile (essai dfeed0c).
+
 ## Reste à faire
+- Jeudi : l'auto-test « Textes Android cachés » signale `#privacyModal` (probablement une fausse alerte : la fenêtre fermée renvoie tout son texte) ; la carte de rappel de prière est fermée par mes captures avant la visite (alerte venue du test) ; la vidéo de l'essai n'a pas été enregistrée (morceau vide).
 - Icône et écran de démarrage (1.3) ; captures App Store après validation du design.
 - 2.6 : vérifier Xcode 26 / SDK iOS 26 dans le journal de compilation (SDK iOS 27 exigé en avril 2027).
 - Phase 4 (compte Apple de Julia), phase 5 (iPhone de Youssef).
