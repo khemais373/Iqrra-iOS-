@@ -28,7 +28,8 @@ jobs:
   build-ios:
     name: Compilation iOS + simulateur
     needs: controle
-    runs-on: macos-15
+    # macos-15 (Apple Silicon) est souvent sature chez GitHub : Mac Intel pour les essais sur simulateur
+    runs-on: macos-15-intel
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
