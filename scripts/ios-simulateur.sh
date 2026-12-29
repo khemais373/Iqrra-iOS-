@@ -60,6 +60,7 @@ enregistrer(){
     for s in $(seq 1 360); do [ -f "$OUT/stop-video" ] && break; kill -0 $p 2>/dev/null || break; sleep 1; done
     kill -INT $p 2>/dev/null || true
     for s in $(seq 1 180); do kill -0 $p 2>/dev/null || break; sleep 1; done
+    m="$OUT/morceau-$(printf %02d $k).mp4"; echo "morceau $k : $(stat -f %z "$m" 2>/dev/null || echo absent) octets" >> "$OUT/video.log"
   done
 }
 enregistrer &

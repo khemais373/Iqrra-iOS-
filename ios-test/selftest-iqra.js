@@ -128,8 +128,8 @@
     }
     await essai('Captures mode nuit et mode jour', async function(){
       var faites = [], ecrans = [['accueil',2],['lecture',0],['entrainement',1],['profil',3]];
-      // Fermer la carte de rappel de priere si elle est ouverte (premier lancement) : elle cachait les ecrans
-      var later = document.getElementById('prayerOptLater'); if(later && later.offsetParent !== null){ later.click(); await delai(1200); }
+      // Carte de rappel de priere (premier lancement) : cachee pendant les captures puis remise, pour que la visite la teste
+      var carte = document.getElementById('prayerOptIn'); if(carte) carte.style.visibility = 'hidden';
       if(document.body.classList.contains('light')) toggleTheme();
       goPage(2); window.scrollTo(0,0); await delai(2500); if(await capture('accueil-nuit')) faites.push('accueil-nuit');
       toggleTheme(); await delai(1500);
@@ -141,6 +141,7 @@
       var titre = document.querySelector('#pageJeu .page-title'); goPage(2); await delai(800);
       var cs = getComputedStyle(titre); var info = 'titre jour : filtre '+cs.filter.slice(0,60);
       toggleTheme(); goPage(2); await delai(1500);
+      if(carte && carte.isConnected) carte.style.visibility = '';
       if(!faites.length) throw new Error('aucune capture prise (le Mac de test n\'a pas repondu)');
       return faites.length+' captures ('+faites.join(', ')+') ; '+info; });
     await essai('Aucun renvoi vers le Play Store', async function(){
