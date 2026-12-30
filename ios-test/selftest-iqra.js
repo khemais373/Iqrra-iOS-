@@ -163,12 +163,40 @@
     await essai('Textes Android caches sur iPhone', async function(){
       var vus = [];
       [['#privacyModal', /AdMob|partner-sites/], ['body', /البطارية ← «بدون قيود»/]].forEach(function(x){
-        var r = document.querySelector(x[0]); if(r && x[1].test(r.innerText||'')) vus.push(x[0]); });
+        // fenetre fermee : innerText rend aussi les textes caches, donc on l'ouvre le temps du controle
+        var r = document.querySelector(x[0]); if(!r) return; var d = r.style.display; if(r !== document.body) r.style.display = 'block';
+        if(x[1].test(r.innerText||'')) vus.push(x[0]); if(r !== document.body) r.style.display = d; });
       if(vus.length) throw new Error('encore visible dans : '+vus.join(', '));
       return 'politique sans AdMob, conseil batterie Android masque'; });
     await essai('Connexion Google (module)', async function(){
       if(typeof P('FirebaseAuthentication').signInWithGoogle !== 'function') throw new Error('fonction absente');
       return 'module present (test complet avec le vrai fichier Firebase iOS)'; });
+    await essai('Aucun joueur invente dans le classement', async function(){
+      var n = seedPlayers().length; if(n) throw new Error(n+' joueurs inventes'); return 'aucun'; });
+    await essai('Ecriture : mots justes acceptes sans hamza ni signes', async function(){
+      var ko = [['الاعلى','الْأَعْلَى'],['الجبال','ٱلْجِبَالَ'],['الصلاة','ٱلصَّلَوٰةَ'],['العالمين','ٱلْعَٰلَمِينَ']].filter(function(x){ return !sameWordAr(x[0], x[1]); });
+      if(ko.length) throw new Error('refuses : '+ko.map(function(x){ return x[0]; }).join(', '));
+      if(sameWordAr('البحار','ٱلْجِبَالَ')) throw new Error('un mot faux est accepte');
+      return '4 mots justes acceptes, 1 faux refuse'; });
+    await essai('Mode jour : reponses en couleur, menu lisible', async function(){
+      var nuit = !document.body.classList.contains('light'); if(nuit) toggleTheme();
+      var r = [];
+      ['option-btn','option-btn correct','option-btn wrong'].forEach(function(c){
+        var b = document.createElement('button'); b.className = c; b.style.setProperty('transition', 'none', 'important'); b.style.setProperty('animation', 'none', 'important');
+        document.body.appendChild(b); r.push(getComputedStyle(b).color); b.remove(); });
+      await delai(600); var m = getComputedStyle(document.querySelector('#sidebar .sidebar-item-label')).color;
+      if(nuit) toggleTheme();
+      if(r[1] === r[0] || r[2] === r[0]) throw new Error('bonne et mauvaise reponse de la meme couleur : '+r.join(' / '));
+      if(parseInt(m.match(/\d+/)[0], 10) < 180) throw new Error('titres du menu trop fonces : '+m);
+      return 'juste '+r[1]+', faux '+r[2]+', menu '+m; });
+    await essai('Premiere question : reponses visibles sans defiler', async function(){
+      goPage(2); await startStage('easy', 1); await delai(3000);
+      var bas = document.getElementById('homeBar').getBoundingClientRect().top;
+      var o = Array.prototype.slice.call(document.querySelectorAll('#optionsGrid .option-btn'));
+      var v = o.filter(function(x){ var c = x.getBoundingClientRect(); return c.height > 0 && c.bottom <= bas; }).length;
+      clearTimer(); showGameScreen('start'); goPage(2);
+      if(!o.length || v < o.length) throw new Error(v+' reponses visibles sur '+o.length);
+      return v+' reponses visibles sur '+o.length; });
     await essai('Lancement d\'une partie (quiz)', async function(){
       startGame(); await delai(2500);
       if(!G || !G.qs || !G.qs.length) throw new Error('aucune question chargee'); return 'partie lancee, '+G.qs.length+' questions dans le paquet'; });

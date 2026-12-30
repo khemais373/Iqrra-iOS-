@@ -23,6 +23,15 @@
 - `.github/workflows/ios-testflight.yml` : envoi TestFlight à la main ; s'arrête tant que les secrets Apple n'existent pas.
 - Captures App Store : écrire `[captures-store]` dans le message d'un enregistrement (iPhone Pro Max, 9:41, 6 écrans de 1320 × 2868).
 
+### Corrections du 30 décembre (demandées par Khemais)
+- **Classement :** plus aucun joueur inventé (`LB_SEED_ON = false`), seulement les vrais joueurs de Firebase. Sans compte ou sans connexion, le message d'inscription ou d'erreur reste affiché.
+- **Mode jour, réponses :** vert et rouge visibles, messages lisibles (partie et entraînement).
+- **Mode jour, menu latéral :** textes clairs sur le fond sombre.
+- **Réponses visibles dès la première question** (`showAnswers()`), en partie et en entraînement à 4 choix.
+- **Entraînement écrit :** `sameWordAr()` accepte le mot sans voyelles, sans hamza et en écriture courante (99,8 % des mots du Coran testés, contre 46,5 % avant).
+- **Essai :** 4 contrôles ajoutés, fausse alerte « textes Android » corrigée, retour au Mac Apple Silicon (`macos-15`).
+- Ces lignes de `www/index.html` sont communes avec Android : **à reprendre dans `IQRAA APP`**, qui n'a pas été modifié.
+
 ## Calendrier
 - Phase 2 : jeudi 31 déc. ; phase 3 : vendredi 1er janv. (demande de Khemais). Le code des deux phases est déjà sur la branche et compile (essai dfeed0c).
 

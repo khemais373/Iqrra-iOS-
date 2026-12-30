@@ -28,8 +28,9 @@ jobs:
   build-ios:
     name: Compilation iOS + simulateur
     needs: controle
-    # macos-15 (Apple Silicon) est souvent sature chez GitHub : Mac Intel pour les essais sur simulateur
-    runs-on: macos-15-intel
+    # Mac Apple Silicon : le Mac Intel (macos-15-intel) est 4 a 5 fois plus lent et la visite n'a pas le temps de finir.
+    # Si GitHub repond « not acquired by Runner », relancer.
+    runs-on: macos-15
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4

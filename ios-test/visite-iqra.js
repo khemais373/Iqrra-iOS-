@@ -413,6 +413,7 @@
       var p = PAGES[i][0];
       await aller(p);
       var page = document.getElementById(['pageLecture','pageEntrainement','pageJeu','pageClassement'][p]);
+      for(var att = 0; att < 20 && page && !affiche(page); att++) await delai(500);   // Mac lent : la page apparait en fondu
       if(!page || !affiche(page)){ probleme(PAGES[i][1], 'la page ne s\'affiche pas', ''); continue; }
       await balayer(page, PAGES[i][1], (function(pp){ return function(){ return aller(pp); }; })(p));
     }

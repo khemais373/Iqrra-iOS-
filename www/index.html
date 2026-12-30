@@ -2073,6 +2073,17 @@ html.ios{--sat:calc(var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) * 
 /* Mode jour : titres et basmala en or fonce et net, sans halo (sur fond creme, l'or clair et le halo les rendaient pales et flous) */
 html.ios:not(.iqra-avant) body.light h1,html.ios:not(.iqra-avant) body.light .page-title,html.ios:not(.iqra-avant) body.light .end-title,html.ios:not(.iqra-avant) body.light .start-title,html.ios:not(.iqra-avant) body.light .bismillah,html.ios:not(.iqra-avant) body.light .bismillah-verse{background:linear-gradient(105deg,#4E3706 0%,#7A5A0E 20%,#9C7414 32%,#7A5A0E 46%,#93700F 62%,#6B4E0B 80%,#4E3706 100%)!important;background-size:220% 220%!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;filter:drop-shadow(0 1px 0 rgba(255,255,255,.65))!important;text-shadow:none!important}
 html.ios:not(.iqra-avant) body.light .page-header.compact .bismillah{opacity:1!important}
+/* ═══ 30/12/2026 — Mode jour : bonne reponse en vert, mauvaise en rouge, messages lisibles ═══ */
+body.light .option-btn.correct,body.light .option-btn.correct:hover:not(:disabled){background:linear-gradient(180deg,#D3F1E0 0%,#B4E3CB 100%)!important;border-color:#1E8A5E!important;color:#0B4A30!important;box-shadow:0 5px 0 rgba(20,100,68,.35),0 8px 20px rgba(30,138,94,.18)!important}
+body.light .option-btn.wrong,body.light .option-btn.wrong:hover:not(:disabled){background:linear-gradient(180deg,#FBDFDC 0%,#F3C2BD 100%)!important;border-color:#C0392B!important;color:#8A1C12!important;box-shadow:0 5px 0 rgba(140,30,20,.3),0 8px 20px rgba(192,57,43,.15)!important}
+body.light .feedback.correct-fb,body.light .train-feedback.ok{background:#DDF3E7;border-color:#1E8A5E;color:#0B4A30}
+body.light .feedback.wrong-fb,body.light .train-feedback.ko{background:#FBE4E1;border-color:#C0392B;color:#8A1C12}
+body.light .train-feedback.ko span{color:#8A1C12!important}
+body.light .train-input.correct-inp{border-color:#1E8A5E;background:#DDF3E7;color:#0B4A30}
+body.light .train-input.wrong-inp{border-color:#C0392B;background:#FBE4E1;color:#8A1C12}
+/* Appli : le menu de cote reste sombre en mode jour, donc ses textes restent clairs */
+html.native body.light .sidebar{--text-main:#F0E6C8;--text-sub:#C9A84C;--bar-bg:rgba(45,122,95,.2);--bar-border:rgba(201,168,76,.2)}
+html.native body.light .sidebar .sidebar-item,html.native body.light .sidebar .sidebar-item-label{color:#F0E6C8!important}
 </style>
 </head>
 <body>
@@ -4395,6 +4406,7 @@ function renderTrainQ(){
       mcqWrap.appendChild(b);
     });
     trainState.answered=false;
+    showAnswers();
   } else {
     // Write mode
     inp.style.display='block';
@@ -4425,7 +4437,7 @@ function checkTrainAnswer(){
   inp.disabled=true;
   document.getElementById('trainHintBtn').style.display='none';
   const fb=document.getElementById('trainFeedback');
-  const correct=ans===q.b||normalizeAr(ans)===normalizeAr(q.b);
+  const correct=sameWordAr(ans,q.b);
   if(q._lv) Progress.record(q._lv, q, correct);
   if(correct){
     sOk();inp.className='train-input correct-inp';
@@ -4440,7 +4452,34 @@ function checkTrainAnswer(){
   document.getElementById('trainNextBtn').className='train-next-btn show';revealNext(document.getElementById('trainNextBtn'));
 }
 
-function normalizeAr(s){return s.replace(/[ًٌٍَُِّْ]/g,'').replace(/أإآ/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');}
+/* 30/12/2026 : compare un mot tape au clavier au mot du Coran, sans tenir compte des voyelles, des hamzas,
+   des signes de pause ni de l'ecriture othmanienne (ٱلۡعَٰلَمِينَ = العالمين = العلمين). */
+function normalizeAr(s){
+  return String(s==null?'':s)
+    .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u08D3-\u08FF\u0640\u200C-\u200F\uFEFF]/g,'')
+    .replace(/[\u0671\u0623\u0625\u0622]/g,'\u0627').replace(/\u0624/g,'\u0648').replace(/\u0626/g,'\u064A').replace(/\u0621/g,'')
+    .replace(/\u0629/g,'\u0647').replace(/\u0649/g,'\u064A').replace(/[^\u0621-\u064A]/g,'');
+}
+function arForms(w){
+  const base=String(w==null?'':w).replace(/[\u0640\uFEFF]/g,'');
+  let out=[base];
+  const alt=(re,vals)=>{ const next=[]; out.forEach(x=>{ if(!re.test(x)){ next.push(x); return; } vals.forEach(v=>next.push(x.replace(re,v))); }); out=next.slice(0,256); };
+  alt(/\u0648[\u064B-\u065F\u06E1]*\u0670\u0627?(?=[\u064B-\u065F\u06D6-\u06ED]*(\u0629|$))/,['\u0627','\u0648']);   // ٱلصَّلَوٰة = الصلاة, ٱلرِّبَوٰا۟ = الربا
+  alt(/\u0649\u0670(?=[\u064B-\u065F\u06D6-\u06ED]*[\u0621-\u064A])/,['\u0627','\u0649']);                                 // هَدَىٰكُمۡ = هداكم
+  alt(/\u0649\u0670/,['\u0649']);
+  for(let i=0;i<4;i++) alt(/\u0670/,['\u0627','']);                      // petit alif : ecrit ou non
+  alt(/[\u06E6\u06E7]/,['\u064A','']); alt(/\u06E5/,['\u0648','']);      // petit ya, petit waw
+  alt(/\u0627\u06DF/,['\u0627','']);                                     // alif muet de la fin
+  alt(/\u0654/,['\u0627','\u064A','']);                                  // hamza sans support
+  alt(/(?!^)\u0621(?=[\u064E-\u0650])/,['','\u0627','\u064A']);          // أَرَءَيۡتَ = أرأيت
+  const set=new Set(); out.forEach(x=>{ const n=normalizeAr(x); set.add(n); set.add(n.replace(/^([\u0648\u0641\u0628\u0643]?)\u0627\u0644\u064A\u0644$/,'$1\u0627\u0644\u0644\u064A\u0644')); set.add(n.replace(/\u0627{2,}/g,'\u0627')); });
+  return set;
+}
+function sameWordAr(typed, good){
+  if(typed===good) return true;
+  const t=normalizeAr(typed); if(!t) return false;
+  const f=arForms(good); return f.has(t) || f.has(t.replace(/\u0627{2,}/g,'\u0627'));
+}
 
 let trainAdBusy = false;
 function nextTrainQ(){
@@ -5098,7 +5137,26 @@ function renderQ(){
   document.getElementById('feedback').className='feedback';
   hideReadAyahBtn();
   const nb=document.getElementById('nextBtn');nb.className='next-btn';nb.textContent='التالي ←';nb.onclick=nextQ;
+  showAnswers();
   startTimer(()=>timeoutQ(q));
+}
+/* 30/12/2026 : a chaque question, l'ecran se place pour que toutes les reponses soient visibles au-dessus de la barre du bas.
+   Verset trop long pour tenir en entier avec les reponses : les reponses passent d'abord. */
+function showAnswers(){
+  const place=()=>{ try{
+    const train=currentPage===1, bar=document.getElementById('homeBar'), tb=document.querySelector('.topbar');
+    const g=document.getElementById(train ? 'trainMcqWrap' : 'optionsGrid');
+    if(!g || !g.children.length || !g.offsetParent || (currentPage!==1 && currentPage!==2)) return;
+    if(train ? trainState.answered : (G && G.answered)) return;
+    const limit=(bar && bar.offsetHeight ? bar.getBoundingClientRect().top : innerHeight) - 10;
+    const d=g.getBoundingClientRect().bottom - limit;
+    if(d>1){ window.scrollBy(0, Math.ceil(d)); return; }
+    // question courte apres une longue : on remonte si la consigne est cachee
+    const l=train ? document.getElementById('trainSurahBadge') : document.querySelector('#gamePlayScreen .question-label');
+    const u=(l && tb) ? l.getBoundingClientRect().top - tb.getBoundingClientRect().bottom - 8 : 0;
+    if(u<0) window.scrollBy(0, Math.max(Math.floor(u), Math.floor(d)));
+  }catch(e){} };
+  requestAnimationFrame(place); setTimeout(place, 250);      // 2e passage : apres le chargement des polices et l'apparition de l'ecran
 }
 
 function timeoutQ(q){
@@ -6571,7 +6629,7 @@ function myTotalStars(){
    LB_SEED_ON à false. Leur uid commence par « syn_ » : ils ne peuvent pas
    être confondus avec un vrai compte.
    ══════════════════════════════════════════════════ */
-const LB_SEED_ON = true;
+const LB_SEED_ON = false;   // 30/12/2026 : plus aucun joueur invente, seulement les vrais joueurs
 const LB_SEED_N = 1000;
 const LB_SEED_TOP = 25000;          // score du meilleur profil
 const LB_LAUNCH = Date.UTC(2026, 8, 1);   // 1er septembre 2026
@@ -7003,7 +7061,8 @@ let lbShowAll = false, lbLastPlayers = [], lbShown = 20, lbMeOutside = false;
 const LB_TOP = 100, LB_CACHE_MS = 5*60*1000, lbCache = {};
 
 function renderLocalLbInGlobal(){
-  // Sans Firebase : nos points locaux + les profils de démonstration
+  // Sans Firebase : nos points locaux seulement. Rien a montrer : on garde le message deja affiche (inscription, connexion).
+  const box = document.getElementById('lbGlobalList'), note = box ? box.innerHTML : '';
   let list = seedPlayers().slice();
   if(lbCurrentTab === 'country' && currentUser && currentUser.country){
     list = list.filter(p => p.country === currentUser.country);
@@ -7022,7 +7081,9 @@ function renderLocalLbInGlobal(){
   }
   if(lbScope === 'day') list = list.filter(p => (p.dayPts||0) > 0);
   list.sort((a,b) => (lbScope === 'day' ? (b.dayPts - a.dayPts) : (b.total - a.total)));
+  if(!list.length && note && note.indexOf('lb-loading') < 0) return;
   renderGlobalPlayers(list);
+  if(box && note && note.indexOf('lb-loading') < 0) box.insertAdjacentHTML('afterbegin', note);
 }
 function todayLocalPts(){
   try{
