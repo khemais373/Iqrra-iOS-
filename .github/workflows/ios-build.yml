@@ -81,6 +81,10 @@ jobs:
             -derivedDataPath "$RUNNER_TEMP/dd" \
             CODE_SIGNING_ALLOWED=NO build 2>&1 | tee "$RUNNER_TEMP/xcodebuild.log" | grep -E 'error:|warning: .*deprecated|BUILD (SUCCEEDED|FAILED)' | tail -80
 
+      - name: Controle de conformite Apple (phase 2)
+        if: always()
+        run: bash scripts/ios-conformite.sh "$RUNNER_TEMP/dd" "$RUNNER_TEMP/sortie"
+
       - name: Installer ffmpeg (pour alleger la video)
         continue-on-error: true
         # Sur Mac Intel, brew peut compiler ffmpeg pendant des dizaines de minutes : on abandonne apres 6 min
@@ -112,10 +116,10 @@ jobs:
           SRC="$RUNNER_TEMP/sortie"; [ -d "$SRC" ] || exit 0
           D="$RUNNER_TEMP/pub"; rm -rf "$D"; mkdir -p "$D"; cd "$D"
           git init -q; git checkout -q -b resultats-tests-ios
-          mkdir -p dernier; cp "$SRC"/*.png "$SRC"/resultats.md "$SRC"/problemes.md "$SRC"/visite-iqra.json "$SRC"/tests.txt "$SRC"/video.log dernier/ 2>/dev/null || true
+          mkdir -p dernier; cp "$SRC"/*.png "$SRC"/resultats.md "$SRC"/problemes.md "$SRC"/conformite.md "$SRC"/visite-iqra.json "$SRC"/tests.txt "$SRC"/video.log dernier/ 2>/dev/null || true
           find "$SRC" -maxdepth 1 -name 'video-iqra*.mp4' -size -95M -exec cp {} dernier/ \; 2>/dev/null || true
           tail -400 "$SRC/console-appli.txt" > dernier/console-appli.txt 2>/dev/null || true
-          { echo "# Resultats des tests iOS"; echo; echo "Compilation : ${GITHUB_SHA::7} sur ${GITHUB_REF_NAME}, $(date -u '+%d/%m/%Y %H:%M') UTC"; echo; for f in dernier/video-iqra*.mp4; do [ -f "$f" ] && { echo "Video de l'essai : [$f]($f)"; echo; }; done; cat dernier/problemes.md 2>/dev/null; echo; cat dernier/resultats.md 2>/dev/null; echo; for f in dernier/*.png; do echo "![$f]($f)"; done; } > README.md
+          { echo "# Resultats des tests iOS"; echo; echo "Compilation : ${GITHUB_SHA::7} sur ${GITHUB_REF_NAME}, $(date -u '+%d/%m/%Y %H:%M') UTC"; echo; for f in dernier/video-iqra*.mp4; do [ -f "$f" ] && { echo "Video de l'essai : [$f]($f)"; echo; }; done; cat dernier/problemes.md 2>/dev/null; echo; cat dernier/conformite.md 2>/dev/null; echo; cat dernier/resultats.md 2>/dev/null; echo; for f in dernier/*.png; do echo "![$f]($f)"; done; } > README.md
           git add -A
           git -c user.name="iqra-ci" -c user.email="iqra-ci@users.noreply.github.com" commit -q -m "Resultats tests iOS ${GITHUB_SHA::7}"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" resultats-tests-ios

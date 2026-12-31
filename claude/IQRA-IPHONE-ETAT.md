@@ -15,6 +15,8 @@
 - **2.3** AdMob n'est plus compilé pour l'iPhone (`ios.includePlugins` dans `capacitor.config.json`, sans effet sur Android). Plus d'identifiant AdMob, de liste SKAdNetwork ni de texte de suivi publicitaire. Android inchangé.
 - **2.4** `ios-config/PrivacyInfo.xcprivacy` : compte, nom, e-mail, photo Google, contenu de jeu (liés, fonctionnement) ; statistiques Firebase (non liées). Pas de suivi.
 - **2.5** `ITSAppUsesNonExemptEncryption = false`, iPhone seulement (`TARGETED_DEVICE_FAMILY = 1`), droit « Sign in with Apple » (`ios-config/App.entitlements`).
+- **2.6** Xcode 26.3 (17C529), SDK iOS 26 : exigence actuelle d'Apple respectée (vu dans le journal de l'essai 1234be8).
+- **31 déc. :** iPhone en vertical seulement et processeur arm64 exigé (le modèle Capacitor laissait les deux paysages et armv7). Nouveau contrôle `scripts/ios-conformite.sh` : vérifie l'appli compilée (Info.plist, manifeste, AdMob absent, fournisseur Apple, droit Sign in with Apple, code de connexion et de suppression, aucune clé) et publie `conformite.md`.
 - **2.7** Masqués sur iPhone : conseil batterie Android, alarmes exactes, section AdMob de la politique (remplacée par « pas de pubs sur iPhone »).
 
 ### Phase 3 — dossier App Store
@@ -36,9 +38,9 @@
 - Phase 2 : jeudi 31 déc. ; phase 3 : vendredi 1er janv. (demande de Khemais). Le code des deux phases est déjà sur la branche et compile (essai dfeed0c).
 
 ## Reste à faire
-- Jeudi : l'auto-test « Textes Android cachés » signale `#privacyModal` (probablement une fausse alerte : la fenêtre fermée renvoie tout son texte) ; la carte de rappel de prière est fermée par mes captures avant la visite (alerte venue du test) ; la vidéo de l'essai n'a pas été enregistrée (morceau vide).
+- En attente de l'accord de Khemais : écran blanc au démarrage (fond sombre proposé) et ligne « أسئلة متبقية » trop pâle en mode jour.
 - Icône et écran de démarrage (1.3) ; captures App Store après validation du design.
-- 2.6 : vérifier Xcode 26 / SDK iOS 26 dans le journal de compilation (SDK iOS 27 exigé en avril 2027).
+- SDK iOS 27 probablement exigé vers avril 2027 : à surveiller après la sortie.
 - Phase 4 (compte Apple de Julia), phase 5 (iPhone de Youssef).
 
 ## Problèmes et points à signaler

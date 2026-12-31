@@ -22,6 +22,14 @@ $PB -c "Delete :ITSAppUsesNonExemptEncryption" "$PLIST" 2>/dev/null || true
 $PB -c "Add :ITSAppUsesNonExemptEncryption bool false" "$PLIST"
 # iPhone seulement : pas d'orientations iPad
 $PB -c "Delete :UISupportedInterfaceOrientations~ipad" "$PLIST" 2>/dev/null || true
+# iPhone en vertical seulement : la page est dessinee pour 360 px de large, debout
+$PB -c "Delete :UISupportedInterfaceOrientations" "$PLIST" 2>/dev/null || true
+$PB -c "Add :UISupportedInterfaceOrientations array" "$PLIST"
+$PB -c "Add :UISupportedInterfaceOrientations:0 string UIInterfaceOrientationPortrait" "$PLIST"
+# Processeur exige : arm64 (armv7 du modele Capacitor = anciens iPhone 32 bits, que Xcode 26 ne vise plus)
+$PB -c "Delete :UIRequiredDeviceCapabilities" "$PLIST" 2>/dev/null || true
+$PB -c "Add :UIRequiredDeviceCapabilities array" "$PLIST"
+$PB -c "Add :UIRequiredDeviceCapabilities:0 string arm64" "$PLIST"
 
 # 4. Arabe : langue de developpement + affichage de droite a gauche
 setstr CFBundleDevelopmentRegion ar
