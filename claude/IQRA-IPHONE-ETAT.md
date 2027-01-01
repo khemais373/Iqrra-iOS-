@@ -24,6 +24,7 @@
 - `site-pages/` : page d'assistance et ajout Apple pour la politique. **Pas déployé.**
 - `.github/workflows/ios-testflight.yml` : envoi TestFlight à la main ; s'arrête tant que les secrets Apple n'existent pas.
 - **1er janv. :** dossier relu (écrans des captures, note à l'examinateur précisée pour la suppression d'un compte Apple, iPhone en vertical, point sur les noms de joueurs pour l'âge). Captures App Store : carte de prière cachée, visite et bandeau TEST coupés, attente de 60 s par capture.
+- **Captures App Store faites le 1er janv.** (essai ff5ad20, iPhone Pro Max, 1320 × 2868, 9:41, mode nuit) : accueil, parcours, lecture, entraînement à 4 choix, horaires de prière, question. Copies sans transparence dans le dossier partagé du projet Duet (`iqra-ios/captures-app-store/`). À valider par Khemais.
 - Captures App Store : écrire `[captures-store]` dans le message d'un enregistrement (iPhone Pro Max, 9:41, 6 écrans de 1320 × 2868).
 
 ### Corrections du 30 décembre (demandées par Khemais)
@@ -40,7 +41,7 @@
 
 ## Reste à faire
 - En attente de l'accord de Khemais : écran blanc au démarrage (fond sombre proposé) et ligne « أسئلة متبقية » trop pâle en mode jour.
-- Icône et écran de démarrage (1.3) ; captures App Store après validation du design.
+- Validation par Khemais : textes arabes de la fiche et 6 captures.
 - SDK iOS 27 probablement exigé vers avril 2027 : à surveiller après la sortie.
 - Phase 4 (compte Apple de Julia), phase 5 (iPhone de Youssef).
 
