@@ -219,18 +219,19 @@
       var carteS = document.getElementById('prayerOptIn'); if(carteS) carteS.style.display = 'none';
       // Chaque ecran en haut de page (les tests d'avant laissent des zones defilees)
       function haut(){ window.scrollTo(0,0); Array.prototype.forEach.call(document.querySelectorAll('*'), function(e){ if(e.scrollTop) e.scrollTop = 0; }); }
-      async function cap(nom){ haut(); await delai(2500); haut(); await delai(400); if(await capture('store-'+nom)) faites.push(nom); }
+      // garder = laisser le defilement de l'appli (carte du parcours en bas, reponses d'une question montrees par showAnswers)
+      async function cap(nom, garder){ if(!garder) haut(); await delai(2500); if(!garder){ haut(); await delai(400); } if(await capture('store-'+nom)) faites.push(nom); }
       if(document.body.classList.contains('light')) toggleTheme();
       // Pas de partie en cours laissee par les tests d'avant : retour a l'ecran de depart de la competition
       try{ clearTimer(); showGameScreen('start'); initGame(); }catch(e){}
       // Entrainement a 4 choix (le test d'ecriture laisse le mode ecrit et le clavier anglais)
       try{ var bm = document.querySelector(".train-diff-btn[onclick*=\"'mcq'\"]"); if(bm) setTrainDiff('mcq', bm); else trainDiffMode = 'mcq'; }catch(e){}
       goPage(2); setGameMode('path'); await cap('1-accueil');
-      try{ openPathMode(); }catch(e){} await cap('2-parcours');
+      try{ openPathMode(); }catch(e){} await cap('2-parcours', true);
       goPage(0); await delai(800); try{ openSurah(1); }catch(e){} window.scrollTo(0,0); await cap('3-lecture');
-      goPage(1); await delai(800); try{ if(document.activeElement) document.activeElement.blur(); startTraining(); }catch(e){} await delai(2500); try{ document.activeElement && document.activeElement.blur(); }catch(e){} await cap('4-entrainement');
+      goPage(1); await delai(800); try{ if(document.activeElement) document.activeElement.blur(); startTraining(); }catch(e){} await delai(2500); try{ document.activeElement && document.activeElement.blur(); var o4 = document.getElementById('trainMcqWrap'); if(o4 && o4.scrollIntoView) o4.scrollIntoView({block:'end'}); }catch(e){} await cap('4-entrainement', true);
       goPage(2); await delai(800); try{ showPrayerPanel(); }catch(e){} await cap('5-mawaqit'); try{ closePrayerPanel(); }catch(e){}
-      try{ startStage('easy', 1); }catch(e){} await delai(2500); await cap('6-question');
+      try{ startStage('easy', 1); }catch(e){} await delai(2500); await cap('6-question', true);
       if(faites.length < 6) throw new Error('captures prises : '+faites.join(', '));
       return faites.length+' captures : '+faites.join(', '); });
 
