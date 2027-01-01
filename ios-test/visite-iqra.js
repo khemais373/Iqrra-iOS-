@@ -398,6 +398,7 @@
   }
 
   async function lancer(){
+    if(window.__iqraModeStore){ console.log('[VISITE-IQRA-FIN] {"mode_store":true,"boutons_testes":0,"problemes":0}'); return; }
     remplacer('Share', 'share');
     remplacer('AdMob', 'showInterstitial');
     remplacer('AdMob', 'showRewardVideoAd', {type:'reward', amount:1});

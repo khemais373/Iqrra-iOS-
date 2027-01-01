@@ -123,7 +123,8 @@
       var FS = P('Filesystem'), fait = 'capture-faite-'+nom+'.txt';
       try{ await FS.deleteFile({path:fait, directory:'DOCUMENTS'}); }catch(e){}
       await FS.writeFile({path:'demande-capture-'+nom+'.txt', data:'1', directory:'DOCUMENTS', encoding:'utf8'});
-      for(var i=0;i<25;i++){ try{ await FS.readFile({path:fait, directory:'DOCUMENTS', encoding:'utf8'}); return true; }catch(e){ await delai(1000); } }
+      // 60 s : sur le Mac de test, une capture met parfois plus de 25 s
+      for(var i=0;i<60;i++){ try{ await FS.readFile({path:fait, directory:'DOCUMENTS', encoding:'utf8'}); return true; }catch(e){ await delai(1000); } }
       return false;
     }
     await essai('Captures mode nuit et mode jour', async function(){
@@ -213,6 +214,9 @@
     try{ await P('Filesystem').readFile({path:'mode-store.txt', directory:'DOCUMENTS', encoding:'utf8'}); modeStore = true; }catch(e){}
     if(modeStore) await essai('Captures App Store (6,9 pouces)', async function(){
       var faites = [];
+      // Ecrans propres pour l'App Store : pas de carte de rappel de priere, pas de visite ni de bandeau TEST ensuite
+      window.__iqraModeStore = true;
+      var carteS = document.getElementById('prayerOptIn'); if(carteS) carteS.style.display = 'none';
       async function cap(nom){ await delai(2500); if(await capture('store-'+nom)) faites.push(nom); }
       if(document.body.classList.contains('light')) toggleTheme();
       goPage(2); window.scrollTo(0,0); setGameMode('path'); await cap('1-accueil');

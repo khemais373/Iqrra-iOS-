@@ -23,6 +23,7 @@
 - `claude/IQRA-APP-STORE-DOSSIER.md` : textes, confidentialité, âge, catégorie, note à l'examinateur.
 - `site-pages/` : page d'assistance et ajout Apple pour la politique. **Pas déployé.**
 - `.github/workflows/ios-testflight.yml` : envoi TestFlight à la main ; s'arrête tant que les secrets Apple n'existent pas.
+- **1er janv. :** dossier relu (écrans des captures, note à l'examinateur précisée pour la suppression d'un compte Apple, iPhone en vertical, point sur les noms de joueurs pour l'âge). Captures App Store : carte de prière cachée, visite et bandeau TEST coupés, attente de 60 s par capture.
 - Captures App Store : écrire `[captures-store]` dans le message d'un enregistrement (iPhone Pro Max, 9:41, 6 écrans de 1320 × 2868).
 
 ### Corrections du 30 décembre (demandées par Khemais)

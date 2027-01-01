@@ -1,6 +1,6 @@
 # اقرأ (Iqra) — Dossier App Store (version iPhone)
 
-*Préparé le 27 décembre 2026, à faire valider par Khemais avant toute saisie dans App Store Connect. Rien n'est publié.*
+*Préparé le 27 décembre 2026, revu le 1er janvier 2027 (phase 3), à faire valider par Khemais avant toute saisie dans App Store Connect. Rien n'est publié.*
 
 ---
 
@@ -79,7 +79,9 @@ Seule la dernière ligne sur la connexion change : « بحساب Google » devie
 
 - Format exigé : écran de 6,9 pouces, **1320 × 2868**, PNG sans transparence, sans le bandeau « TEST ».
 - Elles seront prises sur un simulateur iPhone Pro Max, heure 9:41 et batterie pleine, avec l'état réel de l'appli (aucun score inventé).
-- Écrans prévus : 1. carte du parcours (المسار) ; 2. une question avec ses 4 réponses ; 3. résultat d'une étape ; 4. lecture d'une sourate ; 5. entraînement ; 6. horaires de prière.
+- Écrans pris (mode nuit, appli en vertical) : 1. accueil ; 2. carte du parcours (المسار) ; 3. lecture d'une sourate ; 4. entraînement ; 5. horaires de prière ; 6. une question avec ses 4 réponses.
+- Pour les refaire : écrire `[captures-store]` dans le message d'un enregistrement sur la branche. Pendant ces captures, la carte de rappel de prière est cachée et la visite des boutons (avec son bandeau « TEST ») ne tourne pas.
+- Fichiers : `nommee-store-1-accueil.png` à `nommee-store-6-question.png` sur la branche `resultats-tests-ios`.
 
 ---
 
@@ -115,6 +117,8 @@ La position GPS sert **seulement sur le téléphone** pour les horaires de priè
 ### Classement par âge
 Aucun contenu sensible (pas de violence, pas de jeux d'argent, pas de discussion entre joueurs, pas de navigateur web libre). Réponse attendue : **4+**.
 
+Point à trancher avec Khemais au moment de remplir le questionnaire : les **noms de joueurs** choisis librement s'affichent dans le classement. Apple peut compter cela comme du « contenu créé par les utilisateurs ». Il n'y a ni discussion ni photo publique, donc 4+ reste la réponse la plus probable, mais la question du questionnaire sur ce contenu devra être lue avec lui.
+
 ### Catégorie
 - Principale : **Éducation** (comme sur Google Play).
 - Secondaire proposée : **Jeux → Quiz**.
@@ -134,7 +138,7 @@ Iqra is an Arabic Quran memorization quiz. The player completes a verse by choos
 
 No account is needed: tap "ابدأ الآن" (Start now) on the first screen to play as a guest.
 Signing in (Google or Sign in with Apple) is optional and only saves progress and the leaderboard rank.
-Account deletion is available in the app: tap the player name at the top, then "حذف حسابي وكل بياناتي نهائياً".
+Account deletion is available in the app: after signing in, tap your player name at the top of the screen, then "حذف حسابي وكل بياناتي نهائياً". For Sign in with Apple accounts, the app asks Apple to sign in again and revokes the Apple token before deleting the account.
 
 Native iOS features used by the app:
 - Local prayer-time reminders (UserNotifications), 5 minutes before each adhan, computed on the device
@@ -143,6 +147,8 @@ Native iOS features used by the app:
 - Share sheet (challenge a friend, share a certificate)
 - Haptic feedback on answers and buttons
 - Offline content: the whole Juz' Amma works without internet
+
+The app is designed for iPhone in portrait orientation only.
 
 The app shows no ads on iPhone and does not track users.
 ```
