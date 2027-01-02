@@ -240,6 +240,51 @@
       if(carte && carte.isConnected) carte.style.visibility = '';
       if(G.level !== 'easy') throw new Error('le niveau ferme a ete choisi : '+G.level);
       return 'moyen : '+km.have+' / '+km.need+' etoiles ; difficile : '+kh.have+' / '+kh.need+' etoiles du moyen ; la carte du difficile renvoie au facile'; });
+    /* Serie demandee par Khemais le 2 janv. : passer les etapes du facile jusqu'a ouvrir le moyen, puis une etape du moyen */
+    await essai('Parcours : etapes du facile jusqu\'a ouvrir le moyen', async function(){
+      var carte = document.getElementById('prayerOptIn'); if(carte) carte.style.visibility = 'hidden';
+      var fixes = {}; Array.prototype.forEach.call(document.querySelectorAll('.auth-overlay, .parch-card'), function(o){ if(o.id) fixes[o.id] = 1; });
+      function nettoyer(){ Array.prototype.forEach.call(document.querySelectorAll('.auth-overlay'), function(o){ if(!fixes[o.id] || o.id === 'stageResult' || o.id === 'levelLockCard' || o.id === 'noLivesCard') o.remove(); }); try{ clearTimer(); showGameScreen('start'); }catch(e){} }
+      function bouton(t){ return Array.prototype.filter.call(document.querySelectorAll('#optionsGrid .option-btn'), function(x){ return x.textContent === t && !x.disabled; })[0]; }
+      async function jouerEtape(level){
+        nettoyer(); goPage(2); var n = nextStageNum(level); await startStage(level, n); await delai(1200);
+        if(document.getElementById('levelLockCard')) return {n:n, ferme:true};
+        var nq = G.qs.length, rep = 0;
+        for(var k=0; k<nq+2 && !document.getElementById('stageResult'); k++){
+          var q = G.qs[G.idx]; if(!q) break;
+          var b = bouton(q.b); if(b){ b.click(); rep++; } await delai(500);
+          if(q.t === 'fill2'){ var b2 = bouton(q.b2); if(b2) b2.click(); await delai(500); }
+          var nb = document.getElementById('nextBtn'); if(nb) nb.click(); await delai(700);
+        }
+        for(var w=0; w<10 && !document.getElementById('stageResult'); w++) await delai(500);
+        var d = Progress.stageData(level).done[n];
+        return {n:n, nq:nq, rep:rep, etoiles: d ? d.s : 0, fin: !!document.getElementById('stageResult')};
+      }
+      var t0p = Date.now(), pubA = null, etapes = 0, etoilesManq = 0, sansFin = 0, tailles = {};
+      while(!levelOpen('medium') && Date.now() - t0p < 14*60*1000){
+        var r = await jouerEtape('easy'); etapes++;
+        tailles[r.nq] = (tailles[r.nq]||0) + 1; if(r.etoiles < 3) etoilesManq++; if(!r.fin) sansFin++;
+        if(pubA === null && adsAllowedYet()) pubA = stagesDoneAll();
+        if(etapes > 70) break;
+      }
+      nettoyer();
+      var km = levelLock('medium'), kh = levelLock('hard');
+      if(!km.open) throw new Error('moyen toujours ferme apres '+etapes+' etapes : '+levelStars('easy')+' / '+km.need+' etoiles');
+      goPage(2); setGameMode('path'); renderLevelLocks(); var ls = document.querySelector('.level-select'); if(ls) ls.scrollIntoView({block:'center'}); await delai(1200);
+      await capture('moyen-ouvert');
+      var cm = document.querySelector(".level-select .level-card[onclick*=\"'medium'\"]"); selectLevel(cm, 'medium'); await delai(800);
+      if(G.level !== 'medium') throw new Error('le moyen ne se choisit pas une fois ouvert');
+      var rm = await jouerEtape('medium');
+      if(rm.nq !== 10) throw new Error('etape du moyen : '+rm.nq+' questions');
+      nettoyer();
+      var ch = document.querySelector(".level-select .level-card[onclick*=\"'hard'\"]"); selectLevel(ch, 'hard'); await delai(800);
+      var hardFerme = !!document.getElementById('levelLockCard'); closeLevelLockCard();
+      var ce = document.querySelector(".level-select .level-card[onclick*=\"'easy'\"]"); selectLevel(ce, 'easy'); await delai(500);
+      if(carte && carte.isConnected) carte.style.visibility = '';
+      if(!hardFerme) throw new Error('le difficile s\'ouvre trop tot');
+      if(pubA !== ADS_FROM_STAGE) throw new Error('pubs permises a partir de '+pubA+' etapes (attendu '+ADS_FROM_STAGE+')');
+      return etapes+' etapes faciles en '+Math.round((Date.now()-t0p)/1000)+' s (tailles '+JSON.stringify(tailles)+', '+etoilesManq+' sans 3 etoiles, '+sansFin+' sans ecran de fin) ; '
+        +levelStars('easy')+' etoiles, moyen ouvert ; pubs permises des '+pubA+' etapes finies ; etape 1 du moyen : '+rm.nq+' questions, '+rm.etoiles+' etoiles ; difficile ferme ('+kh.have+' / '+kh.need+')'; });
     await essai('Lancement d\'une partie (quiz)', async function(){
       startGame(); await delai(2500);
       if(!G || !G.qs || !G.qs.length) throw new Error('aucune question chargee'); return 'partie lancee, '+G.qs.length+' questions dans le paquet'; });
