@@ -36,6 +36,12 @@
 - **Essai :** 4 contrôles ajoutés, fausse alerte « textes Android » corrigée, retour au Mac Apple Silicon (`macos-15`).
 - Ces lignes de `www/index.html` sont communes avec Android : **à reprendre dans `IQRAA APP`**, qui n'a pas été modifié.
 
+### Étapes courtes et cadenas (2 janvier, demandés par Khemais)
+- Étapes de 5 questions (facile, 56 étapes), 10 (moyen, 340) et 20 (difficile, 2 850). Réglages `STAGE_SIZES`, `LEVEL_LOCKS`, `ADS_FROM_STAGE` en tête du parcours.
+- Cadenas : moyen à 75 % des étoiles du facile (126), difficile à 75 % du moyen (765, choix de Khemais). Barre d'étoiles sur la carte du niveau, fenêtre du cadenas ; les joueurs qui avaient déjà joué gardent l'accès.
+- Aucune pub tant que 12 étapes ne sont pas finies.
+- Fusionné dans `ios-2.7.0` le 2 janv. sur l'accord de Khemais. Essai d0ecf77 : 41 étapes faciles jouées (3 étoiles chacune), moyen ouvert à 126 étoiles, pubs permises à 12 étapes, étape du moyen à 10 questions, difficile fermé. **À reprendre dans `IQRAA APP` (Android).**
+
 ## Calendrier
 - Phase 2 : jeudi 31 déc. ; phase 3 : vendredi 1er janv. (demande de Khemais). Le code des deux phases est déjà sur la branche et compile (essai dfeed0c).
 
