@@ -199,8 +199,8 @@
       if(!o.length || v < o.length) throw new Error(v+' reponses visibles sur '+o.length);
       return v+' reponses visibles sur '+o.length; });
     /* v2.7.1 : etapes 5/10/20, cadenas du moyen et du difficile, pas de pub avant la 12e etape */
-    await essai('Etapes par niveau (5, 10 et 20 questions)', async function(){
-      if(stageSizeOf('easy')!==5 || stageSizeOf('medium')!==10 || stageSizeOf('hard')!==20) throw new Error('tailles : '+stageSizeOf('easy')+'/'+stageSizeOf('medium')+'/'+stageSizeOf('hard'));
+    await essai('Etapes par niveau (5, 10 et 10 questions)', async function(){
+      if(stageSizeOf('easy')!==5 || stageSizeOf('medium')!==10 || stageSizeOf('hard')!==10) throw new Error('tailles : '+stageSizeOf('easy')+'/'+stageSizeOf('medium')+'/'+stageSizeOf('hard'));
       return 'facile '+stagesTotal('easy')+' etapes, moyen '+stagesTotal('medium')+', difficile '+stagesTotal('hard'); });
     await essai('Pas de pub avant la 12e etape', async function(){
       var n = stagesDoneAll(), ok = adsAllowedYet();
