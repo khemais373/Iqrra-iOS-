@@ -84,7 +84,7 @@ captures_demandees(){
 }
 [ -n "$DATA" ] && { captures_demandees & }
 
-# Captures pendant l'auto-test puis pendant la visite complete (45 min au plus : le parcours des etapes dure jusqu'a 14 min)
+# Captures pendant l'auto-test puis pendant la visite complete (55 min au plus : parcours des etapes et visite de 30 min)
 debut=$(date +%s); n=0
 while :; do
   sleep 30; n=$((n+1)); t=$(( $(date +%s) - debut ))
@@ -93,7 +93,7 @@ while :; do
   fi
   grep -q 'VISITE-IQRA-FIN' "$OUT/console-appli.txt" 2>/dev/null && { echo "visite terminee a ${t}s"; break; }
   kill -0 $LAUNCHPID 2>/dev/null || { echo "l'appli ne tourne plus a ${t}s"; break; }
-  [ $t -ge 2700 ] && { echo "temps maximum atteint"; break; }
+  [ $t -ge 3300 ] && { echo "temps maximum atteint"; break; }
 done
 sleep 3; xcrun simctl io "$UDID" screenshot "$OUT/capture-fin.png" >/dev/null 2>&1
 # Arreter la video proprement (SIGINT pour finaliser le fichier)

@@ -5,7 +5,7 @@
    demandent l'autorisation des notifications ou affichent une vraie pub. */
 (function(){
   var ETAPES = [], PROBLEMES = [], NON_CLIQUES = [], EVENEMENTS = [];
-  var t0 = Date.now(), erreurs = [], LIMITE_MS = 22*60*1000;
+  var t0 = Date.now(), erreurs = [], LIMITE_MS = 30*60*1000;
   function delai(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
   function log(o){ try{ console.log('[VISITE] ' + JSON.stringify(o)); }catch(e){} }
   function probleme(ou, quoi, detail){

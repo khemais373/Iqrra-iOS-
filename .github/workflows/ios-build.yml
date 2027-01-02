@@ -31,7 +31,7 @@ jobs:
     # Mac Apple Silicon : le Mac Intel (macos-15-intel) est 4 a 5 fois plus lent et la visite n'a pas le temps de finir.
     # Si GitHub repond « not acquired by Runner », relancer.
     runs-on: macos-15
-    timeout-minutes: 75
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
