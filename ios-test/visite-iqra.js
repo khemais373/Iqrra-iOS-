@@ -250,7 +250,8 @@
     try{ window.resumePlay ? resumePlay() : playCurrentStage(); }catch(e){ probleme('Partie', 'lancement impossible', e.message); return; }
     for(var q = 0; q < 60 && !tropTard(); q++){
       await delai(1600);
-      var fen = fenetresOuvertes();
+      // Les petits messages (rang, objectif du jour) ne sont pas la fin de l'etape
+      var fen = fenetresOuvertes().filter(function(f){ return !f.classList.contains('levelup-toast'); });
       if(fen.length){ ecranFin = fen[0]; break; }
       var opts = visibles('#optionsGrid .option-btn').filter(function(b){ return !b.disabled; });
       if(!opts.length){
