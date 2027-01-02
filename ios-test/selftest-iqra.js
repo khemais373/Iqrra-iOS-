@@ -285,6 +285,27 @@
       if(pubA !== ADS_FROM_STAGE) throw new Error('pubs permises a partir de '+pubA+' etapes (attendu '+ADS_FROM_STAGE+')');
       return etapes+' etapes faciles en '+Math.round((Date.now()-t0p)/1000)+' s (tailles '+JSON.stringify(tailles)+', '+etoilesManq+' sans 3 etoiles, '+sansFin+' sans ecran de fin) ; '
         +levelStars('easy')+' etoiles, moyen ouvert ; pubs permises des '+pubA+' etapes finies ; etape 1 du moyen : '+rm.nq+' questions, '+rm.etoiles+' etoiles ; difficile ferme ('+kh.have+' / '+kh.need+')'; });
+    /* Difficile a 10 questions : ouvert ici pour l'essai seulement (simulateur effacé a chaque essai) */
+    await essai('Une etape du difficile (10 questions)', async function(){
+      var carte = document.getElementById('prayerOptIn'); if(carte) carte.style.visibility = 'hidden';
+      localStorage.setItem('iqra_lvl_open_hard', '1');
+      try{ clearTimer(); showGameScreen('start'); }catch(e){}
+      goPage(2); var n = nextStageNum('hard'); await startStage('hard', n); await delai(2500);
+      var nq = G.qs.length;
+      function bouton(t){ return Array.prototype.filter.call(document.querySelectorAll('#optionsGrid .option-btn'), function(x){ return x.textContent === t && !x.disabled; })[0]; }
+      for(var k=0; k<nq+2 && !document.getElementById('stageResult'); k++){
+        var q = G.qs[G.idx]; if(!q) break; var b = bouton(q.b); if(b) b.click(); await delai(500);
+        if(q.t === 'fill2'){ var b2 = bouton(q.b2); if(b2) b2.click(); await delai(500); }
+        var nb = document.getElementById('nextBtn'); if(nb) nb.click(); await delai(700);
+      }
+      for(var w=0; w<10 && !document.getElementById('stageResult'); w++) await delai(500);
+      var fin = !!document.getElementById('stageResult'), d = Progress.stageData('hard').done[n];
+      var r = document.getElementById('stageResult'); if(r) r.remove(); try{ showGameScreen('start'); }catch(e){}
+      var ce = document.querySelector(".level-select .level-card[onclick*=\"'easy'\"]"); if(ce) selectLevel(ce, 'easy');
+      if(carte && carte.isConnected) carte.style.visibility = '';
+      if(nq !== 10) throw new Error(nq+' questions dans l\'etape du difficile');
+      if(!fin) throw new Error('pas d\'ecran de fin');
+      return 'etape '+n+' du difficile : 10 questions, '+(d ? d.s+' etoile(s)' : 'non reussie')+' ; '+stagesTotal('hard')+' etapes au total'; });
     await essai('Lancement d\'une partie (quiz)', async function(){
       startGame(); await delai(2500);
       if(!G || !G.qs || !G.qs.length) throw new Error('aucune question chargee'); return 'partie lancee, '+G.qs.length+' questions dans le paquet'; });
