@@ -234,9 +234,12 @@
       var cm = document.querySelector(".level-select .level-card[onclick*=\"'medium'\"]"); selectLevel(cm, 'medium'); await delai(1500);
       if(!document.getElementById('levelLockCard')) throw new Error('pas de carte du cadenas');
       await capture('carte-cadenas'); closeLevelLockCard(); await delai(500);
+      var ch = document.querySelector(".level-select .level-card[onclick*=\"'hard'\"]"); selectLevel(ch, 'hard'); await delai(1200);
+      var goH = document.getElementById('levelLockGo'), cible = goH && goH.getAttribute('data-go'); closeLevelLockCard(); await delai(400);
+      if(cible !== 'easy') throw new Error('la carte du difficile renvoie vers : '+cible+' (le moyen est ferme)');
       if(carte && carte.isConnected) carte.style.visibility = '';
       if(G.level !== 'easy') throw new Error('le niveau ferme a ete choisi : '+G.level);
-      return 'moyen : '+km.have+' / '+km.need+' etoiles ; difficile : '+kh.have+' / '+kh.need+' etoiles du moyen'; });
+      return 'moyen : '+km.have+' / '+km.need+' etoiles ; difficile : '+kh.have+' / '+kh.need+' etoiles du moyen ; la carte du difficile renvoie au facile'; });
     await essai('Lancement d\'une partie (quiz)', async function(){
       startGame(); await delai(2500);
       if(!G || !G.qs || !G.qs.length) throw new Error('aucune question chargee'); return 'partie lancee, '+G.qs.length+' questions dans le paquet'; });

@@ -9093,7 +9093,7 @@ const STAGE_SIZE = 20;   // ancienne taille commune (diplômes anciens)
 const STAGE_SIZES = {easy:5, medium:10, hard:20};          // questions par étape
 function stageSizeOf(level){ return STAGE_SIZES[level] || 20; }
 /* Cadenas : pct = % des étoiles du niveau d'avant ; stars = nombre fixe (remplace pct s'il est mis) */
-const LEVEL_LOCKS = { medium:{from:'easy', pct:75}, hard:{from:'medium', pct:75 /* , stars:150 */} };
+const LEVEL_LOCKS = { medium:{from:'easy', pct:75}, hard:{from:'medium', pct:75} };   // difficile : 75 % (765 étoiles), choisi par Khemais le 2 janv. 2027 ; seuil fixe possible avec stars:150
 const ADS_FROM_STAGE = 12;   // aucune pub tant que le joueur n'a pas fini 12 étapes
 function levelStars(level){ let t=0; try{ Object.values(Progress.stageData(level).done).forEach(d=>t+=d.s||0); }catch(e){} return t; }
 function levelMaxStars(level){ return stagesTotal(level)*3; }
@@ -9129,6 +9129,8 @@ function playLevelFrom(level){ closeLevelLockCard(); const c=document.querySelec
 function showLevelLockCard(level){
   const k=levelLock(level); if(!k) return;
   closeLevelLockCard();
+  // Bouton « العب » : le premier niveau ouvert en remontant (difficile fermé + moyen fermé → facile)
+  let go=k.from; while(LEVEL_LOCKS[go] && !levelOpen(go)) go=LEVEL_LOCKS[go].from;
   const o=document.createElement('div'); o.id='levelLockCard'; o.className='auth-overlay'; o.style.display='flex'; o.style.zIndex='3700';
   o.onclick=e=>{ if(e.target===o) closeLevelLockCard(); };
   o.innerHTML='<div class="parch-card">'
@@ -9137,7 +9139,7 @@ function showLevelLockCard(level){
     +'<span class="lvl-bar big"><i style="width:'+Math.round(100*k.have/k.need)+'%"></i></span>'
     +'<div class="pc-msg">'+ic('star','gf')+' '+ar(k.have)+' من '+ar(k.need)+' — يمكنك إعادة أي مرحلة لتربح نجوماً أكثر</div>'
     +'<div class="pc-btns">'
-    +'<button class="pc-btn main" onclick="playLevelFrom(\''+k.from+'\')">'+ic('map')+' العب '+LVL_NAME[k.from]+'</button>'
+    +'<button class="pc-btn main" id="levelLockGo" data-go="'+go+'" onclick="playLevelFrom(\''+go+'\')">'+ic('map')+' العب '+LVL_NAME[go]+'</button>'
     +'<button class="pc-btn" onclick="closeLevelLockCard()">حسناً</button>'
     +'</div></div>';
   document.body.appendChild(o);
