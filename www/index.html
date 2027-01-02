@@ -554,7 +554,12 @@ body.no-ads #adBannerGame, body.no-ads .ad-banner-wrap{ display:none !important;
 .start-desc{color:var(--text-sub);font-size:.88rem;margin-bottom:16px;line-height:1.8;opacity:.85;}
 .level-select{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:18px;}
 .level-card{background:var(--opt-bg);border:1.5px solid var(--opt-border);border-radius:14px;padding:13px 7px;cursor:pointer;transition:transform .16s var(--ease-out),background-color .25s ease,border-color .25s ease,color .25s ease,box-shadow .25s ease,opacity .25s ease;text-align:center;}
-.level-card:hover,.level-card.selected{border-color:var(--gold);background:rgba(201,168,76,.15);transform:translateY(-3px);}
+.level-card:hover,.level-card.lvl-locked{opacity:.78}.level-card.lvl-locked .level-icon{filter:grayscale(.6)}
+.lvl-lock{display:block;margin-top:6px;font-size:.72rem;color:var(--gold);font-weight:700;line-height:1.3}
+.lvl-bar{display:block;height:5px;border-radius:3px;background:rgba(201,168,76,.22);overflow:hidden;margin-top:4px}
+.lvl-bar i{display:block;height:100%;background:linear-gradient(90deg,#E7C96E,#B8862B);border-radius:3px}
+.lvl-bar.big{height:10px;margin:10px 0 4px}
+.level-card.selected{border-color:var(--gold);background:rgba(201,168,76,.15);transform:translateY(-3px);}
 .level-icon{font-size:1.6rem;display:block;margin-bottom:4px;}
 .level-name{font-family:'Amiri',serif;font-size:1.3rem;color:var(--text-main);display:block;}
 .level-desc{font-size:.7rem;color:var(--gold);opacity:.85;margin-top:2px;display:block;}
@@ -3005,7 +3010,7 @@ html.native body.light .sidebar .sidebar-item,html.native body.light .sidebar .s
             </div>
             <div class="path-lives" id="pathLives"></div>
             <button class="start-btn" id="playStageBtn" onclick="playCurrentStage()">▶ ابدأ المرحلة 1</button>
-            <div class="info-note" style="font-size:.85rem;color:var(--text-sub);margin-top:8px;">20 سؤالاً في كل مرحلة &nbsp;•&nbsp; <svg class="ic gf" style=""><use href="#ic-star"/></svg> 60٪ &nbsp;•&nbsp; <svg class="ic gf" style=""><use href="#ic-star"/></svg><svg class="ic gf" style=""><use href="#ic-star"/></svg> 80٪ &nbsp;•&nbsp; <svg class="ic gf" style=""><use href="#ic-star"/></svg><svg class="ic gf" style=""><use href="#ic-star"/></svg><svg class="ic gf" style=""><use href="#ic-star"/></svg> 100٪ &nbsp;•&nbsp; <svg class="ic " style=""><use href="#ic-medal"/></svg> شارة كل 5 مراحل &nbsp;•&nbsp; <svg class="ic " style=""><use href="#ic-scroll"/></svg> شهادة كل 50 مرحلة</div>
+            <div class="info-note" style="font-size:.85rem;color:var(--text-sub);margin-top:8px;"><span id="stageSizeNote">٥</span> سؤالاً في كل مرحلة &nbsp;•&nbsp; <svg class="ic gf" style=""><use href="#ic-star"/></svg> 60٪ &nbsp;•&nbsp; <svg class="ic gf" style=""><use href="#ic-star"/></svg><svg class="ic gf" style=""><use href="#ic-star"/></svg> 80٪ &nbsp;•&nbsp; <svg class="ic gf" style=""><use href="#ic-star"/></svg><svg class="ic gf" style=""><use href="#ic-star"/></svg><svg class="ic gf" style=""><use href="#ic-star"/></svg> 100٪ &nbsp;•&nbsp; <svg class="ic " style=""><use href="#ic-medal"/></svg> شارة كل 5 مراحل &nbsp;•&nbsp; <svg class="ic " style=""><use href="#ic-scroll"/></svg> شهادة كل 50 مرحلة</div>
             <button class="juz-toggle" id="juzToggle" onclick="toggleJuzSection()"><svg class="ic "><use href="#ic-globe"/></svg> كل القرآن — تحدّي الأجزاء الثلاثين</button>
         <div id="gameOnlineMode" style="display:none;margin-top:10px;">
           <div class="online-badge"><svg class="ic " style=""><use href="#ic-globe"/></svg> يتطلب اتصالاً بالإنترنت</div>
@@ -4818,7 +4823,7 @@ const Progress = (function(){
   }
   // ── Parcours en étapes ──
   function stageData(level){ const lv = L(level); lv.stg = lv.stg || {done:{}, bd:{}, dp:[]}; return lv.stg; }
-  function stageTotal(level){ return Math.max(1, Math.ceil(META[level].total/20)); }
+  function stageTotal(level){ return Math.max(1, Math.ceil(META[level].total/((typeof stageSizeOf==='function') ? stageSizeOf(level) : 20))); }
   function mkDip(level, kind, n){ const st = stats(level); return {k:kind, n, p:st.pct, q:st.firstTotal, at:Date.now()}; }
   function stageResult(level, n, pct, stars){
     const S = stageData(level), prev = S.done[n], ev = []; let newBest = false;
@@ -5022,6 +5027,7 @@ function showCelebrations(list){
 function closeCelebration(){ const o = document.getElementById('celebOverlay'); if(o && o._close) o._close(); }
 
 function selectLevel(el,lv){
+  if(!levelOpen(lv)){ showLevelLockCard(lv); renderLevelLocks(); return; }   // v2.7.1 : cadenas
   document.querySelectorAll('.level-card').forEach(c=>c.classList.remove('selected'));
   el.classList.add('selected');G.level=lv;
   let tq=0; try{ tq=Progress.levelInfo(lv).total; }catch(e){}
@@ -5030,6 +5036,7 @@ function selectLevel(el,lv){
   const el3=document.getElementById('surCountDisplay'); if(el3) el3.textContent=ar(((SURAH_DIFFICULTY||{})[lv]||[]).length);
   renderLevelProgress();
   try{ renderParchment(); }catch(e){}
+  renderLevelLocks();
 }
 function initGame(){G.level=G.level||'easy';}
 
@@ -7486,6 +7493,7 @@ const NativeAds = {
   },
   interstitial(){
     const A = this.plugin(); if(!this.ready || !A || !adsOn()) return Promise.resolve();
+    if(typeof adsAllowedYet==='function' && !adsAllowedYet()) return Promise.resolve();   // v2.7.1 : aucune pub avant la 12e étape
     if(this._interDone) return Promise.resolve();                                   // une pub est déjà à l'écran
     if(Date.now() - this.lastInter < ADMOB_CONFIG.minSecondsBetweenInterstitials*1000) return Promise.resolve();
     if(!this.interReady || Date.now() - this.interLoadedAt > 55*60*1000){ this.preloadInterstitial(); return Promise.resolve(); }
@@ -8427,7 +8435,7 @@ function shareScore(score, total){
     <div style="font-family:'Aref Ruqaa','Amiri',serif;font-size:3.2rem;color:var(--gold);line-height:1;">اقرأ</div>
     <p class="auth-sub" style="margin-top:6px;">أكمل الآية الكريمة — اختر الكلمة الناقصة</p>
     <div style="text-align:right;margin:14px 0 4px;font-family:Amiri,serif;font-size:1rem;color:var(--text-main);line-height:2.1;">
-      <div><svg class="ic "><use href="#ic-map"/></svg> مسار من مراحل، 20 سؤالاً في كل مرحلة</div>
+      <div><svg class="ic "><use href="#ic-map"/></svg> مسار من مراحل قصيرة، من 5 أسئلة للمبتدئ إلى 20 للمتقدم</div>
       <div><svg class="ic "><use href="#ic-medal"/></svg> نجوم وشارات وشهادة عند الإتمام</div>
       <div><svg class="ic "><use href="#ic-book"/></svg> جزء عمّ كاملاً بدون إنترنت</div>
     </div>
@@ -9080,9 +9088,62 @@ document.addEventListener('resume', refreshPrayerNotifications, false);
 /* ══════════════════════════════════════════════════════════════
    المسار — PARCOURS EN ÉTAPES (20 questions) · badges · diplômes
    ══════════════════════════════════════════════════════════════ */
-const STAGE_SIZE = 20;
+const STAGE_SIZE = 20;   // ancienne taille commune (diplômes anciens)
+/* v2.7.1 — RÉGLAGES DU PARCOURS (à changer ici) */
+const STAGE_SIZES = {easy:5, medium:10, hard:20};          // questions par étape
+function stageSizeOf(level){ return STAGE_SIZES[level] || 20; }
+/* Cadenas : pct = % des étoiles du niveau d'avant ; stars = nombre fixe (remplace pct s'il est mis) */
+const LEVEL_LOCKS = { medium:{from:'easy', pct:75}, hard:{from:'medium', pct:75 /* , stars:150 */} };
+const ADS_FROM_STAGE = 12;   // aucune pub tant que le joueur n'a pas fini 12 étapes
+function levelStars(level){ let t=0; try{ Object.values(Progress.stageData(level).done).forEach(d=>t+=d.s||0); }catch(e){} return t; }
+function levelMaxStars(level){ return stagesTotal(level)*3; }
+function levelLock(level){
+  const R = LEVEL_LOCKS[level]; if(!R) return null;
+  const need = R.stars ? R.stars : Math.ceil(levelMaxStars(R.from) * R.pct / 100);
+  const have = levelStars(R.from);
+  let open = have >= need;
+  // Joueurs qui avaient déjà joué ce niveau : ils gardent l'accès
+  try{ if(!open && (Object.keys(Progress.stageData(level).done).length || Progress.levelInfo(level).answered > 0)) open = true; }catch(e){}
+  try{ if(!open && localStorage.getItem('iqra_lvl_open_'+level)==='1') open = true; }catch(e){}
+  if(open){ try{ localStorage.setItem('iqra_lvl_open_'+level, '1'); }catch(e){} }
+  return {open, have:Math.min(have,need), need, from:R.from};
+}
+function levelOpen(level){ const k = levelLock(level); return !k || k.open; }
+function stagesDoneAll(){ let t=0; ['easy','medium','hard'].forEach(l=>{ try{ t+=Object.keys(Progress.stageData(l).done).length; }catch(e){} }); return t; }
+function adsAllowedYet(){ return stagesDoneAll() >= ADS_FROM_STAGE; }
+function renderLevelLocks(){
+  try{
+    const sz=document.getElementById('stageSizeNote'); if(sz) sz.textContent = ar(stageSizeOf(G.level||'easy'));
+    document.querySelectorAll('.level-select .level-card').forEach(c=>{
+      const m=(c.getAttribute('onclick')||'').match(/'(easy|medium|hard)'/); if(!m) return;
+      const k=levelLock(m[1]); let box=c.querySelector('.lvl-lock');
+      if(!k || k.open){ c.classList.remove('lvl-locked'); if(box) box.remove(); return; }
+      c.classList.add('lvl-locked');
+      if(!box){ box=document.createElement('span'); box.className='lvl-lock'; c.appendChild(box); }
+      box.innerHTML = ic('lock')+' '+ar(k.have)+' / '+ar(k.need)+' '+ic('star','gf')+'<span class="lvl-bar"><i style="width:'+Math.round(100*k.have/k.need)+'%"></i></span>';
+    });
+  }catch(e){}
+}
+function closeLevelLockCard(){ const o=document.getElementById('levelLockCard'); if(o) o.remove(); }
+function playLevelFrom(level){ closeLevelLockCard(); const c=document.querySelector(".level-select .level-card[onclick*=\"'"+level+"'\"]"); if(c) selectLevel(c, level); }
+function showLevelLockCard(level){
+  const k=levelLock(level); if(!k) return;
+  closeLevelLockCard();
+  const o=document.createElement('div'); o.id='levelLockCard'; o.className='auth-overlay'; o.style.display='flex'; o.style.zIndex='3700';
+  o.onclick=e=>{ if(e.target===o) closeLevelLockCard(); };
+  o.innerHTML='<div class="parch-card">'
+    +'<div class="pc-title">'+ic('lock')+' '+LVL_NAME[level]+' مقفل</div>'
+    +'<div class="pc-msg">اجمع <b>'+ar(k.need)+'</b> نجمة في '+LVL_NAME[k.from]+' لفتحه</div>'
+    +'<span class="lvl-bar big"><i style="width:'+Math.round(100*k.have/k.need)+'%"></i></span>'
+    +'<div class="pc-msg">'+ic('star','gf')+' '+ar(k.have)+' من '+ar(k.need)+' — يمكنك إعادة أي مرحلة لتربح نجوماً أكثر</div>'
+    +'<div class="pc-btns">'
+    +'<button class="pc-btn main" onclick="playLevelFrom(\''+k.from+'\')">'+ic('map')+' العب '+LVL_NAME[k.from]+'</button>'
+    +'<button class="pc-btn" onclick="closeLevelLockCard()">حسناً</button>'
+    +'</div></div>';
+  document.body.appendChild(o);
+}
 const LVL_NAME = {easy:'المستوى المبتدئ', medium:'المستوى المتوسط', hard:'المستوى المتقدم'};
-function stagesTotal(level){ return Math.max(1, Math.ceil(Progress.levelInfo(level).total / STAGE_SIZE)); }
+function stagesTotal(level){ return Math.max(1, Math.ceil(Progress.levelInfo(level).total / stageSizeOf(level))); }
 function tierOf(p){ return p>=90?'gold':p>=75?'silver':p>=60?'bronze':'white'; }
 const TIER = {gold:{c1:'#FFF6CF',c2:'#F0CF6B',c3:'#B8862B',m:'ممتاز',e:'🥇'}, silver:{c1:'#FFFFFF',c2:'#DDE3EA',c3:'#8F9AA6',m:'جيد جداً',e:'🥈'},
               bronze:{c1:'#FFE2C2',c2:'#D9955A',c3:'#8A4B22',m:'جيد',e:'🥉'}, white:{c1:'#FFFFFF',c2:'#FBF8F0',c3:'#CFC8B8',m:'إتمام',e:'🎖️'}};
@@ -9181,6 +9242,7 @@ function smoothPath(p){
   return d;
 }
 function renderParchment(mode, keepTop){
+  renderLevelLocks();
   const sc=document.getElementById('parchScroll'), wrap=document.getElementById('parchMap');
   if(!sc||!wrap) return;
   const level=G.level||'easy', S=Progress.stageData(level), N=stagesTotal(level), cur=Math.min(nextStageNum(level),N);
@@ -9352,24 +9414,26 @@ function noLivesUseStars(){ if(stars<SHOP_PRICES.life) return; stars-=SHOP_PRICE
 
 async function startStage(level, n){
   G.level=level;
+  if(!levelOpen(level)){ showLevelLockCard(level); return; }   // v2.7.1 : niveau encore fermé
+  const SZ=stageSizeOf(level);
   const S=Progress.stageData(level), replay=!!S.done[n];
   if(!replay && pathLives()<=0){ showNoLivesCard(level, n); return; }   // v2.6.5 : rejouer une étape réussie reste gratuit
   try{Track('level_start',{level_name:level+'-'+n});}catch(e){}
   let qs=StageStore.get(level,n);
   if(!qs || !qs.length){
-    if(replay){ qs=shuf(dedupQ(questions[level]||qEasy)).slice(0,STAGE_SIZE); }
+    if(replay){ qs=shuf(dedupQ(questions[level]||qEasy)).slice(0,SZ); }
     else {
       const bankL = dedupQ(questions[level]||qEasy);
       const freshL = shuf(bankL.filter(q=>!Progress.verseSeen(level,q)));
       const dueL   = shuf(Progress.dueVerses(level, bankL));
-      const nDue   = Math.min(dueL.length, Math.round(STAGE_SIZE*0.45));
-      qs = dueL.slice(0, nDue).concat(freshL.slice(0, STAGE_SIZE - nDue));
-      if(qs.length < STAGE_SIZE) qs = qs.concat(dueL.slice(nDue, nDue + STAGE_SIZE - qs.length));   // plus de versets neufs → on révise
+      const nDue   = Math.min(dueL.length, Math.round(SZ*0.45));
+      qs = dueL.slice(0, nDue).concat(freshL.slice(0, SZ - nDue));
+      if(qs.length < SZ) qs = qs.concat(dueL.slice(nDue, nDue + SZ - qs.length));   // plus de versets neufs → on révise
       qs = shuf(qs);
-      if(qs.length<STAGE_SIZE){
+      if(qs.length<SZ){
         showLoading('جاري تحضير المرحلة '+n+'...');
         G.qs=qs;
-        try{ const more=await generateInfiniteQuestions(level, STAGE_SIZE-qs.length); qs=qs.concat(more).slice(0,STAGE_SIZE); }catch(e){}
+        try{ const more=await generateInfiniteQuestions(level, SZ-qs.length); qs=qs.concat(more).slice(0,SZ); }catch(e){}
         hideLoading();
       }
       if(!qs.length){

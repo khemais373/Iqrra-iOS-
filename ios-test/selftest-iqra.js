@@ -198,6 +198,45 @@
       clearTimer(); showGameScreen('start'); goPage(2);
       if(!o.length || v < o.length) throw new Error(v+' reponses visibles sur '+o.length);
       return v+' reponses visibles sur '+o.length; });
+    /* v2.7.1 : etapes 5/10/20, cadenas du moyen et du difficile, pas de pub avant la 12e etape */
+    await essai('Etapes par niveau (5, 10 et 20 questions)', async function(){
+      if(stageSizeOf('easy')!==5 || stageSizeOf('medium')!==10 || stageSizeOf('hard')!==20) throw new Error('tailles : '+stageSizeOf('easy')+'/'+stageSizeOf('medium')+'/'+stageSizeOf('hard'));
+      return 'facile '+stagesTotal('easy')+' etapes, moyen '+stagesTotal('medium')+', difficile '+stagesTotal('hard'); });
+    await essai('Pas de pub avant la 12e etape', async function(){
+      var n = stagesDoneAll(), ok = adsAllowedYet();
+      if(n < ADS_FROM_STAGE && ok) throw new Error('pubs permises apres '+n+' etapes seulement');
+      return n+' etape(s) finie(s) : pubs '+(ok ? 'permises' : 'bloquees')+' (a partir de '+ADS_FROM_STAGE+' etapes finies)'; });
+    await essai('Etape facile complete (5 questions) et fin d\'etape', async function(){
+      var carte = document.getElementById('prayerOptIn'); if(carte) carte.style.visibility = 'hidden';
+      try{ clearTimer(); showGameScreen('start'); }catch(e){}
+      goPage(2); var n = nextStageNum('easy'); await startStage('easy', n); await delai(2500);
+      var nq = G.qs.length; if(nq !== 5) throw new Error(nq+' questions dans l\'etape');
+      function bouton(t){ return Array.prototype.filter.call(document.querySelectorAll('#optionsGrid .option-btn'), function(x){ return x.textContent === t && !x.disabled; })[0]; }
+      for(var k=0; k<nq; k++){
+        var q = G.qs[G.idx]; var b = bouton(q.b); if(b) b.click(); await delai(900);
+        if(q.t === 'fill2'){ var b2 = bouton(q.b2); if(b2) b2.click(); await delai(900); }
+        var nb = document.getElementById('nextBtn'); if(nb) nb.click(); await delai(1800);
+      }
+      await delai(2500);
+      var res = document.getElementById('stageResult'); if(!res) throw new Error('pas d\'ecran de fin d\'etape');
+      await capture('fin-etape');
+      var d = Progress.stageData('easy').done[n];
+      res.remove(); try{ showGameScreen('start'); }catch(e){} await delai(800);
+      if(carte && carte.isConnected) carte.style.visibility = '';
+      return 'etape '+n+' : 5 reponses, '+(d ? d.s+' etoile(s)' : 'non reussie'); });
+    await essai('Cadenas du moyen et du difficile', async function(){
+      var km = levelLock('medium'), kh = levelLock('hard');
+      if(km.open) throw new NonVerifiable('moyen deja ouvert sur ce simulateur ('+km.have+'/'+km.need+')');
+      var carte = document.getElementById('prayerOptIn'); if(carte) carte.style.visibility = 'hidden';
+      goPage(2); setGameMode('path'); window.scrollTo(0,0); renderLevelLocks(); await delai(1500);
+      var ls = document.querySelector('.level-select'); if(ls) ls.scrollIntoView({block:'center'}); await delai(800);
+      await capture('cadenas');
+      var cm = document.querySelector(".level-select .level-card[onclick*=\"'medium'\"]"); selectLevel(cm, 'medium'); await delai(1500);
+      if(!document.getElementById('levelLockCard')) throw new Error('pas de carte du cadenas');
+      await capture('carte-cadenas'); closeLevelLockCard(); await delai(500);
+      if(carte && carte.isConnected) carte.style.visibility = '';
+      if(G.level !== 'easy') throw new Error('le niveau ferme a ete choisi : '+G.level);
+      return 'moyen : '+km.have+' / '+km.need+' etoiles ; difficile : '+kh.have+' / '+kh.need+' etoiles du moyen'; });
     await essai('Lancement d\'une partie (quiz)', async function(){
       startGame(); await delai(2500);
       if(!G || !G.qs || !G.qs.length) throw new Error('aucune question chargee'); return 'partie lancee, '+G.qs.length+' questions dans le paquet'; });
